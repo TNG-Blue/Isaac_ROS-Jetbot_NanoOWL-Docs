@@ -1627,7 +1627,8 @@
         }
       ],
       "figures": [
-        "images/figures/object-detection/detection_tracking.png"
+        "images/figures/object-detection/detection_tracking.png",
+        "images/figures/object-detection/detection_nodes.png"
       ],
       "kind": "pytest",
       "not_run": "",
@@ -4198,7 +4199,8 @@
         }
       ],
       "figures": [
-        "images/figures/flight-controller/position_control.png"
+        "images/figures/flight-controller/position_control.png",
+        "images/figures/flight-controller/telemetry_logger.png"
       ],
       "kind": "host",
       "not_run": "trajectory optimizer (CUDA kernel)",
@@ -5036,7 +5038,11 @@
           "skipped": 0
         }
       ],
-      "figures": [],
+      "figures": [
+        "images/figures/lidar-ai/isaac_ros_nodes.png",
+        "images/figures/lidar-ai/arm_pointing_accumulator.png",
+        "images/figures/lidar-ai/coordinator_bridge.png"
+      ],
       "kind": "pytest",
       "not_run": "GPU-marked tests, YUVToRGB (NVIDIA submodule data)",
       "page": "documentation/ros2/lidar-ai/index.md",
@@ -5550,7 +5556,8 @@
         }
       ],
       "figures": [
-        "images/figures/lidar-slam/slam_simulation.png"
+        "images/figures/lidar-slam/slam_simulation.png",
+        "images/figures/lidar-slam/lidar_drivers.png"
       ],
       "kind": "cmake",
       "not_run": "",
@@ -6022,7 +6029,9 @@
           "skipped": 0
         }
       ],
-      "figures": [],
+      "figures": [
+        "images/figures/mcu-emulator/sensor_streams.png"
+      ],
       "kind": "cmake",
       "not_run": "Gazebo launch test",
       "page": "documentation/simulation/mcu-emulator.md",
@@ -6403,7 +6412,8 @@
         }
       ],
       "figures": [
-        "images/figures/mission-planner/mission_executive.png"
+        "images/figures/mission-planner/mission_executive.png",
+        "images/figures/mission-planner/geo_mission.png"
       ],
       "kind": "host",
       "not_run": "",
@@ -6964,7 +6974,9 @@
           "skipped": 0
         }
       ],
-      "figures": [],
+      "figures": [
+        "images/figures/network-bridge/obstacle_distance.png"
+      ],
       "kind": "host",
       "not_run": "",
       "page": "documentation/ros2/network-bridge.md",
@@ -7276,7 +7288,8 @@
         }
       ],
       "figures": [
-        "images/figures/night-vision/thermal_tracking.png"
+        "images/figures/night-vision/thermal_tracking.png",
+        "images/figures/night-vision/night_vision_nodes.png"
       ],
       "kind": "pytest",
       "not_run": "",
@@ -7768,6 +7781,7 @@
         "images/figures/qt-dashboard/vehicle_overview.png",
         "images/figures/qt-dashboard/topic_health.png",
         "images/figures/qt-dashboard/thermal_viewer.png",
+        "images/figures/qt-dashboard/vision_camera.png",
         "images/figures/qt-dashboard/diagnostics.png"
       ],
       "kind": "gui",
@@ -7894,7 +7908,10 @@
           "skipped": 0
         }
       ],
-      "figures": [],
+      "figures": [
+        "images/figures/rf-spectrum/link_security.png",
+        "images/figures/rf-spectrum/spectrum_analyzer.png"
+      ],
       "kind": "pytest",
       "not_run": "",
       "page": "documentation/ros2/rf-spectrum.md",
@@ -8156,7 +8173,8 @@
         }
       ],
       "figures": [
-        "images/figures/stereo/stereo_depth.png"
+        "images/figures/stereo/stereo_depth.png",
+        "images/figures/stereo/stereo_nodes.png"
       ],
       "kind": "cmake",
       "not_run": "node and ROS conversion tests (rclcpp, cv_bridge)",

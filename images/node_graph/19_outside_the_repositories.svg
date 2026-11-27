@@ -30,7 +30,7 @@
 <path d="M231.0,161.0 L287.0,161.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
 <rect x="527.0" y="457.0" width="300.0" height="97.0" rx="8" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
 <text x="538.0" y="477.0" font-size="14" fill="#2A1A4A" text-anchor="start" font-weight="bold">Server_OTA (Go) ·</text>
-<text x="538.0" y="495.0" font-size="14" fill="#2A1A4A" text-anchor="start" font-weight="bold">192.168.10.200:8080</text>
+<text x="538.0" y="495.0" font-size="14" fill="#2A1A4A" text-anchor="start" font-weight="bold">192.168.1.101:8080 via the master</text>
 <text x="538.0" y="515.0" font-size="12.5" fill="#2A1A4A" text-anchor="start" font-weight="normal">/api/ota/manifest · /download (Range) ·</text>
 <text x="538.0" y="531.5" font-size="12.5" fill="#2A1A4A" text-anchor="start" font-weight="normal">/api/ota/report</text>
 <rect x="52.0" y="375.0" width="300.0" height="62.0" rx="8" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>

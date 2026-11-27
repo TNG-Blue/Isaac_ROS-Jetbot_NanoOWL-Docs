@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1905" viewBox="0 0 1920 1905" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2047" viewBox="0 0 1920 2047" font-family="Helvetica, Arial, sans-serif">
 <title>flight_controller_node — ROS 2 node diagram</title>
 <defs>
 <marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
 <marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
 </defs>
-<rect width="1920" height="1905" fill="#FFFFFF"/>
+<rect width="1920" height="2047" fill="#FFFFFF"/>
 <text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">flight_controller_node</text>
 <text x="30" y="76" font-size="15" fill="#555555" text-anchor="start" font-weight="normal">ros2_flight_controller · Control &amp; guidance (Jetson)</text>
 <text x="30" y="100" font-size="12.5" fill="#777777" text-anchor="start" font-weight="normal">Inputs on the left, outputs on the right · topics as chips, services in magenta, topics without a publisher dashed red · links of a closed loop in red · wiring from the System Node Graph</text>
@@ -230,6 +230,15 @@
 <text x="41" y="1815" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /odometry/filtered → nav_map_node → /nav/return_path → flight_controller_node</text>
 <text x="41" y="1831" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. With GNSS distrusted, the camera + LPB40B velocity keeps the ENU estimate (and home) valid; a GNSS attack or</text>
 <text x="41" y="1847" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   lost fix with healthy navigation → RTH along the flown path, σ_h above its bound → LAND (ros2_gnss_denied_nav README)</text>
+<rect x="30" y="1875" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1875" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1897" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1895" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8f · Terrain-referenced navigation</text>
+<text x="41" y="1925" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/range → terrain_nav_node → /trn/fix → uav_state_estimator → /odometry/filtered → flight_controller_node → … → jetowl_fc →</text>
+<text x="41" y="1941" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   vehicle → /range; and terrain_nav_node → /trn/trail_offset → nav_map_node → /nav/return_path → flight_controller_node</text>
+<text x="41" y="1957" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed over terrain with relief: the LPB40B profile matched against a DEM gives absolute horizontal fixes (χ²₂ gate in</text>
+<text x="41" y="1973" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   the ESKF), and matched against the self-map of the outbound leg moves the return path onto the flown ground. Flat ground</text>
+<text x="41" y="1989" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   gives no fix, by theorem (ros2_gnss_denied_nav docs/TRN_DESIGN.md). drag_inekf_node is a shadow estimator outside the loop</text>
 <rect x="960" y="1099" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
 <text x="976" y="1125" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
 <rect x="980" y="1139" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>

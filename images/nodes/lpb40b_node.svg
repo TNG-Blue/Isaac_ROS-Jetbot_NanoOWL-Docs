@@ -36,8 +36,8 @@
 <text x="1610" y="244" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">jetowl_fc</text>
 <text x="1610" y="259" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">lidar_slam_node</text>
 <text x="1610" y="274" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">ground_vo_node</text>
-<text x="1610" y="289" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">sil_pilot</text>
-<text x="1610" y="304" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">+ 3 more</text>
+<text x="1610" y="289" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">terrain_nav_node</text>
+<text x="1610" y="304" font-size="12" fill="#4A2C00" text-anchor="start" font-weight="normal">+ 4 more</text>
 <path d="M 1180 270.5 L 1240 270.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 1570 270.5 L 1600 270.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <text x="350" y="180" font-size="12" fill="#888888" text-anchor="start" font-weight="normal">(no inputs in the graph)</text>
