@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1420" viewBox="0 0 1240 1420">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><linearGradient id="nn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F0FB"/><stop offset="1" stop-color="#BBD7F0"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="620.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">rf_interference Transformer encoder (layout of Vaswani et al. 2017, Figure 1)</text>
+<rect x="96.0" y="70.0" width="664.0" height="1220.0" rx="14" fill="none" stroke="#76B900" stroke-width="3" opacity="1.0" stroke-dasharray="12,6"/>
+<text x="112.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#4C7A00">TensorRT FP16 engine = this box (ONNX opset 17)</text>
+<text x="400.0" y="1330.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Inputs: per-channel statistics x_c (12 features)</text>
+<text x="400.0" y="1350.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">loss, deficit, energy z, CRC, SNR, … of 20 hop channels</text>
+<path d="M400.0,1306.0 L400.0,1262.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="414.0" y="1280.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">[B, 20, 12]</text>
+<rect x="285.0" y="1184.0" width="230.0" height="76.0" rx="8" fill="#FCE4EC" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="400.0" y="1217.6" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Channel Embedding</text>
+<text x="400.0" y="1238.7" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Linear 12 → 32</text>
+<path d="M400.0,1184.0 L400.0,1146.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<circle cx="400" cy="1132" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+<path d="M391.0,1132.0 L409.0,1132.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M400.0,1123.0 L400.0,1141.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="300" cy="1132" r="34" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+<path d="M270,1132 C282,1096 294,1096 300,1132 C306,1168 318,1168 330,1132" fill="none" stroke="#111111" stroke-width="2.5"/>
+<path d="M334.0,1132.0 L386.0,1132.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="248.0" y="1110.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">Frequency</text>
+<text x="248.0" y="1128.8" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">Positional</text>
+<text x="248.0" y="1147.5" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">Encoding</text>
+<text x="248.0" y="1166.2" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">PE(c), c = channel</text>
+<path d="M400.0,1118.0 L400.0,1080.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="414.0" y="1104.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">[B, 20, 32]</text>
+<rect x="225.0" y="610.0" width="350.0" height="468.0" rx="22" fill="#F2F2F2" stroke="#111111" stroke-width="3" opacity="1.0"/>
+<text x="193.0" y="840.0" font-family="Helvetica, Arial, sans-serif" font-size="22" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">N = 2 ×</text>
+<path d="M400.0,1078.0 L400.0,1004.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M400.0,1040.0 L338.0,1040.0 L338.0,1004.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M400.0,1040.0 L462.0,1040.0 L462.0,1004.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="324.0" y="1030.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">V</text>
+<text x="408.0" y="1030.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">K</text>
+<text x="476.0" y="1030.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Q</text>
+<rect x="285.0" y="912.0" width="230.0" height="92.0" rx="8" fill="#FFE0B2" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="400.0" y="943.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Multi-Head</text>
+<text x="400.0" y="964.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Self-Attention</text>
+<text x="400.0" y="985.2" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">h = 4, d_k = 8</text>
+<text x="581.0" y="944.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">softmax(Q Kᵀ / √d_k) V</text>
+<text x="581.0" y="960.2" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">every channel attends to</text>
+<text x="581.0" y="976.5" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">all 20 channels</text>
+<path d="M400.0,912.0 L400.0,890.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="285.0" y="852.0" width="230.0" height="38.0" rx="8" fill="#F0F4C3" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="400.0" y="877.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Add &amp; Norm</text>
+<path d="M400.0,1056.0 L251.0,1056.0 L251.0,871.0 L285.0,871.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M400.0,852.0 L400.0,806.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="285.0" y="724.0" width="230.0" height="82.0" rx="8" fill="#B3E5FC" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="400.0" y="760.6" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Feed Forward</text>
+<text x="400.0" y="781.7" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">32 → 64 → 32, ReLU</text>
+<text x="581.0" y="760.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">per channel (token)</text>
+<text x="581.0" y="776.2" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">LN(x + Sublayer(x))</text>
+<text x="581.0" y="792.5" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">post-LN, as in the</text>
+<text x="581.0" y="808.8" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">paper; LayerNorm FP32</text>
+<path d="M400.0,724.0 L400.0,702.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="285.0" y="664.0" width="230.0" height="38.0" rx="8" fill="#F0F4C3" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="400.0" y="689.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Add &amp; Norm</text>
+<path d="M400.0,828.0 L251.0,828.0 L251.0,683.0 L285.0,683.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M400.0,664.0 L400.0,560.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="414.0" y="590.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">[B, 20, 32]</text>
+<path d="M400.0,560.0 L270.0,560.0 L270.0,520.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M400.0,560.0 L530.0,560.0 L530.0,520.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="170.0" y="470.0" width="200.0" height="50.0" rx="8" fill="#D1D9F0" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="270.0" y="501.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Linear 32 → 1</text>
+<path d="M270.0,470.0 L270.0,436.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="170.0" y="390.0" width="200.0" height="46.0" rx="8" fill="#C8E6C9" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="270.0" y="419.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Sigmoid</text>
+<path d="M270.0,390.0 L270.0,318.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="270.0" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">P(interfered) per channel</text>
+<text x="270.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">p_c, c = 0 … 19</text>
+<text x="270.0" y="302.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">[B, 20]</text>
+<rect x="430.0" y="470.0" width="200.0" height="50.0" rx="8" fill="#E0E0E0" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="530.0" y="501.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Mean over channels</text>
+<path d="M530.0,470.0 L530.0,436.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="430.0" y="386.0" width="200.0" height="50.0" rx="8" fill="#D1D9F0" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="530.0" y="417.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Linear 32 → 6</text>
+<path d="M530.0,386.0 L530.0,352.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="430.0" y="306.0" width="200.0" height="46.0" rx="8" fill="#C8E6C9" stroke="#111111" stroke-width="3.0" opacity="1.0"/>
+<text x="530.0" y="335.1" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Softmax</text>
+<path d="M530.0,306.0 L530.0,268.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="530.0" y="200.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Interference class</text>
+<text x="530.0" y="218.8" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">none, narrowband, wifi,</text>
+<text x="530.0" y="237.5" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">multiple, barrage, sweep</text>
+<text x="530.0" y="256.2" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">[B, 6]</text>
+<rect x="800.0" y="150.0" width="420.0" height="584.0" rx="14" fill="#FAFAFA" stroke="#111111" stroke-width="2.5" opacity="1.0" stroke-dasharray="9,5"/>
+<text x="1010.0" y="180.0" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">After the network: derived, not trained</text>
+<rect x="840.0" y="200.0" width="360.0" height="116.0" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2" opacity="1.0"/>
+<text x="1020.0" y="235.5" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Output stage (posterior.py)</text>
+<text x="1020.0" y="254.1" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Platt + prior removal → ℓ,</text>
+<text x="1020.0" y="272.7" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">HMM filter (T_c, κ by log score),</text>
+<text x="1020.0" y="291.3" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">q_c ≥ τ_post, Pfa = 10⁻³</text>
+<rect x="840.0" y="346.0" width="360.0" height="76.0" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2" opacity="1.0"/>
+<text x="1020.0" y="380.1" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">∨ classical tests at α/L</text>
+<text x="1020.0" y="398.7" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">DEFICIT, ENERGY, CRC (stats.py)</text>
+<rect x="840.0" y="452.0" width="360.0" height="96.0" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2" opacity="1.0"/>
+<text x="1020.0" y="486.8" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Hop-set planner (planner.py)</text>
+<text x="1020.0" y="505.4" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">max J(S), |S| ≥ 15, anchor π[0],</text>
+<text x="1020.0" y="524.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">leases + SPRT, dwell 3 s</text>
+<rect x="840.0" y="578.0" width="360.0" height="76.0" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="2" opacity="1.0"/>
+<text x="1020.0" y="612.1" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">/jetowl/link/hop_advice</text>
+<text x="1020.0" y="630.7" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">→ FC guard → both ends hop on S</text>
+<path d="M1020.0,316.0 L1020.0,346.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1020.0,422.0 L1020.0,452.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M1020.0,548.0 L1020.0,578.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M270.0,238.0 L270.0,120.0 L820.0,120.0 L820.0,258.0 L840.0,258.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="1020.0" y="690.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">feedback: the per-channel PDR on the</text>
+<text x="1020.0" y="706.2" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">new set returns in rf_chan (closed loop)</text>
+<rect x="800.0" y="760.0" width="420.0" height="200.0" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2" opacity="1.0"/>
+<text x="820.0" y="792.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Why only the encoder</text>
+<text x="820.0" y="809.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="820.0" y="827.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The original Transformer adds a decoder (masked</text>
+<text x="820.0" y="844.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">self-attention + cross-attention) to GENERATE a</text>
+<text x="820.0" y="862.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sequence one element at a time. Here the answer is</text>
+<text x="820.0" y="879.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one label per channel, all computed at once, as in</text>
+<text x="820.0" y="897.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">BERT and ViT: a decoder would only add a causal</text>
+<text x="820.0" y="914.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">mask and latency.</text>
+<text x="820.0" y="1000.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Size: d = 32, h = 4, d_ff = 64, N = 2:</text>
+<text x="820.0" y="1017.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">17735 weights. Positions: sinusoids of the channel</text>
+<text x="820.0" y="1035.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">index (§3.5), any plan up to 32 channels.</text>
+<text x="820.0" y="1052.5" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Standardisation (μ, σ of the training set) is inside</text>
+<text x="820.0" y="1070.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the graph: the engine takes the raw features.</text>
+<text x="620.0" y="1395.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">Colours and layout follow Vaswani et al., "Attention Is All You Need", NeurIPS 2017, Fig. 1. Generated by Scripts/diagrams/rf_transformer_diagrams.py from models/interference_transformer.npz.</text>
+</svg>

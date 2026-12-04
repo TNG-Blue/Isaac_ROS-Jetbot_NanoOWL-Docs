@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1190" viewBox="0 0 1680 1190">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ah_D23F31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D23F31"/></marker><linearGradient id="nn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F0FB"/><stop offset="1" stop-color="#BBD7F0"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="840.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Output stage of rf_interference: compensation, posterior filter and decision before the hop advice to the FC</text>
+<rect x="30.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#B3E5FC" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="141.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Transformer</text>
+<text x="141.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(TensorRT FP16 / NumPy)</text>
+<text x="141.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">p_c per channel,</text>
+<text x="141.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">p_g per class</text>
+<text x="141.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">one 5 s window</text>
+<rect x="292.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#FCE4EC" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="403.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">1 Compensation</text>
+<text x="403.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">z = logit p_c</text>
+<text x="403.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">ℓ = 0.916 z +2.111</text>
+<text x="403.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(Platt − prior π₁</text>
+<text x="403.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">= 0.115; class: T = 1.07)</text>
+<path d="M254.0,153.0 L288.0,153.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="554.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#F0F4C3" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="665.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">2 Overlap weight</text>
+<text x="665.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">w = min(1, κ Δt / W)</text>
+<text x="665.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">κ = 5.81, Δt = 0.5 s</text>
+<text x="665.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">→ w = 0.581</text>
+<text x="665.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(κ = 1: overlap lemma)</text>
+<path d="M516.0,153.0 L550.0,153.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="816.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#FFE0B2" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="927.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">3 HMM forward filter</text>
+<text x="927.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">q⁻ = e q⁺ + (1 − e) π₁</text>
+<text x="927.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">logit q⁺ = logit q⁻ + w ℓ</text>
+<text x="927.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">e = exp(−Δt/T_c) = 0.446</text>
+<text x="927.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">T_c = 0.62 s</text>
+<path d="M778.0,153.0 L812.0,153.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1078.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#C8E6C9" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="1189.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">4 Decision</text>
+<text x="1189.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">q⁺ ≥ τ_post</text>
+<text x="1189.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">τ_post = 0.9339</text>
+<text x="1189.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Neyman–Pearson,</text>
+<text x="1189.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">α = 0.001 per evaluation</text>
+<path d="M1040.0,153.0 L1074.0,153.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="1340.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#E0E0E0" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
+<text x="1451.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Hop-set planner</text>
+<text x="1451.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">→ /jetowl/link/</text>
+<text x="1451.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">hop_advice</text>
+<text x="1451.0" y="175.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">→ FC guard</text>
+<text x="1451.0" y="192.8" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(CRC, ≥ 15, TTL)</text>
+<path d="M1302.0,153.0 L1336.0,153.0" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="272.0" y="56.0" width="1048.0" height="186.0" rx="12" fill="none" stroke="#76B900" stroke-width="2" opacity="1.0" stroke-dasharray="9,5"/>
+<text x="284.0" y="72.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#4C7A00">posterior.py — parameters fitted on calibration data (models/interference_posterior_metrics.md), stored in the model file</text>
+<path d="M1451.0,228.0 L1451.0,262.0 L141.0,262.0 L141.0,232.0" fill="none" stroke="#D23F31" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah_D23F31)"/>
+<text x="740.5" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#D23F31">closed loop: both ends hop on the new set; the FC measures the per-channel PDR again (/jetowl/security/rf_chan)</text>
+<text x="70.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">p, q</text>
+<text x="110.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Channel 15: interference from t = 11 s costing 0.18 PDR (shaded: label "interfered")</text>
+<rect x="110.0" y="370.0" width="1440.0" height="230.0" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" opacity="1.0"/>
+<rect x="241.8" y="370" width="1308.2" height="230" fill="#FDE0DC"/>
+<text x="102.0" y="604.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.0</text>
+<text x="102.0" y="489.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.5</text>
+<text x="102.0" y="374.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">1.0</text>
+<text x="110.0" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">0</text>
+<text x="350.0" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">20</text>
+<text x="590.1" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">40</text>
+<text x="830.1" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">60</text>
+<text x="1070.2" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">80</text>
+<text x="1310.2" y="616.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">100</text>
+<path d="M110.0,382.4 L1550.0,382.4" fill="none" stroke="#757575" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M110.0,385.2 L1550.0,385.2" fill="none" stroke="#D23F31" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="115.8,591.2 121.8,597.5 127.8,599.4 133.8,599.9 139.8,600.0 145.8,600.0 151.8,600.0 157.8,600.0 163.8,600.0 169.8,600.0 175.8,600.0 181.8,600.0 187.8,600.0 193.8,600.0 199.8,600.0 205.8,600.0 211.8,600.0 217.8,600.0 223.8,600.0 229.8,600.0 235.8,600.0 241.8,599.8 247.8,599.6 253.8,584.5 259.8,583.7 265.8,535.8 271.8,536.7 277.8,374.1 283.8,373.8 289.8,374.6 295.8,376.3 301.8,375.8 307.8,376.2 313.8,376.4 319.8,375.6 325.8,375.0 331.8,373.6 337.8,376.1 343.8,384.0 349.8,378.4 355.8,373.4 361.8,380.9 367.8,376.8 373.8,372.8 379.8,373.0 385.8,375.6 391.8,377.6 397.8,384.2 403.8,386.8 409.8,383.6 415.8,386.3 421.8,393.7 427.8,410.7 433.8,393.0 439.8,388.6 445.8,379.9 451.8,385.8 457.8,384.0 463.8,383.8 469.8,386.0 475.8,385.3 481.8,377.3 487.8,380.0 493.8,383.8 499.8,382.6 505.8,395.4 511.8,389.3 517.8,377.1 523.8,381.9 529.8,380.3 535.8,378.8 541.8,387.7 547.8,403.8 553.8,399.1 559.8,389.3 565.8,378.2 571.8,377.1 577.8,384.2 583.8,379.0 589.8,379.2 595.8,381.1 601.8,406.1 607.8,409.1 613.8,394.5 619.8,391.1 625.8,411.8 631.8,410.0 637.8,385.7 643.8,389.2 649.8,378.7 655.9,378.5 661.9,374.0 667.9,373.6 673.9,382.2 679.9,380.1 685.9,381.5 691.9,382.0 697.9,388.6 703.9,381.0 709.9,412.7 715.9,424.9 721.9,379.0 727.9,377.5 733.9,380.1 739.9,377.0 745.9,375.3 751.9,378.6 757.9,374.1 763.9,374.1 769.9,378.6 775.9,382.5 781.9,377.7 787.9,378.3 793.9,387.1 799.9,390.3 805.9,387.0 811.9,386.1 817.9,383.2 823.9,381.4 829.9,396.8 835.9,394.9 841.9,442.6 847.9,446.7 853.9,397.6 859.9,390.1 865.9,414.3 871.9,444.4 877.9,434.9 883.9,449.4 889.9,482.1 895.9,475.5 901.9,422.4 907.9,421.5 913.9,452.7 919.9,445.2 925.9,413.8 931.9,411.5 937.9,405.3 943.9,412.5 949.9,376.0 955.9,374.7 961.9,375.3 967.9,374.0 973.9,372.9 979.9,375.6 985.9,377.5 991.9,376.3 997.9,377.0 1003.9,380.6 1009.9,406.6 1015.9,410.4 1021.9,409.4 1027.9,412.4 1033.9,386.6 1039.9,387.7 1045.9,393.6 1051.9,380.7 1057.9,383.8 1063.9,416.2 1069.9,378.1 1075.9,374.8 1081.9,372.0 1087.9,372.5 1093.9,377.1 1099.9,378.9 1105.9,380.7 1111.9,377.1 1117.9,376.1 1123.9,375.9 1129.9,383.5 1135.9,378.5 1141.9,383.4 1147.9,377.8 1153.9,371.9 1159.9,371.9 1165.9,371.5 1171.9,371.7 1177.9,374.0 1183.9,375.0 1189.9,374.4 1195.9,375.0 1201.9,383.1 1207.9,377.0 1213.9,381.2 1219.9,382.8 1225.9,378.3 1231.9,383.4 1237.9,399.1 1243.9,394.8 1249.9,397.8 1256.0,395.5 1262.0,427.2 1268.0,438.2 1274.0,420.9 1280.0,406.2 1286.0,419.7 1292.0,430.2 1298.0,399.3 1304.0,399.8 1310.0,383.5 1316.0,390.2 1322.0,396.2 1328.0,396.3 1334.0,381.7 1340.0,380.9 1346.0,382.1 1352.0,380.9 1358.0,383.9 1364.0,382.5 1370.0,409.2 1376.0,401.0 1382.0,386.8 1388.0,387.0 1394.0,404.6 1400.0,397.6 1406.0,418.7 1412.0,420.4 1418.0,381.9 1424.0,381.1 1430.0,391.8 1436.0,391.3 1442.0,387.0 1448.0,384.9 1454.0,376.8 1460.0,377.3 1466.0,373.4 1472.0,373.8 1478.0,374.8 1484.0,374.7 1490.0,380.7 1496.0,383.3 1502.0,391.5 1508.0,383.9 1514.0,395.2 1520.0,396.4 1526.0,394.4 1532.0,398.6 1538.0,402.3 1544.0,408.7 1550.0,448.6" fill="none" stroke="#9E9E9E" stroke-width="1.6"/>
+<polyline points="115.8,573.6 121.8,591.2 127.8,597.1 133.8,599.0 139.8,599.5 145.8,599.4 151.8,599.5 157.8,599.7 163.8,599.6 169.8,599.6 175.8,599.6 181.8,599.9 187.8,599.8 193.8,599.8 199.8,599.7 205.8,599.7 211.8,599.7 217.8,599.7 223.8,599.7 229.8,599.5 235.8,599.7 241.8,598.7 247.8,598.2 253.8,586.9 259.8,582.1 265.8,557.8 271.8,540.9 277.8,401.5 283.8,379.1 289.8,378.4 295.8,379.9 301.8,379.6 307.8,379.9 313.8,380.1 319.8,379.4 325.8,378.9 331.8,377.4 337.8,379.6 343.8,385.2 349.8,382.1 355.8,377.4 361.8,383.1 367.8,380.7 373.8,376.6 379.8,376.7 385.8,379.2 391.8,381.0 397.8,385.5 403.8,387.5 409.8,385.9 415.8,387.2 421.8,391.3 427.8,399.4 433.8,392.8 439.8,389.4 445.8,383.6 451.8,386.7 457.8,386.0 463.8,385.8 469.8,387.1 475.8,386.8 481.8,381.4 487.8,382.9 493.8,385.5 499.8,385.0 505.8,391.8 511.8,389.7 517.8,381.4 523.8,384.1 529.8,383.4 535.8,382.2 541.8,387.5 547.8,395.9 553.8,395.3 559.8,390.2 565.8,382.4 571.8,380.9 577.8,385.4 583.8,382.6 589.8,382.5 595.8,383.8 601.8,396.2 607.8,399.8 613.8,393.7 619.8,390.9 625.8,399.8 631.8,400.9 637.8,388.8 643.8,389.3 649.8,382.7 655.9,382.0 661.9,378.1 667.9,377.4 673.9,383.9 679.9,383.2 685.9,384.1 691.9,384.5 697.9,388.3 703.9,384.3 709.9,398.9 715.9,406.8 721.9,384.7 727.9,381.4 733.9,383.0 739.9,380.9 745.9,379.2 751.9,381.7 757.9,378.1 763.9,377.9 769.9,381.6 775.9,384.5 781.9,381.6 787.9,381.7 793.9,387.2 799.9,389.6 805.9,388.1 811.9,387.4 817.9,385.6 823.9,384.2 829.9,392.3 835.9,392.7 841.9,411.9 847.9,419.0 853.9,398.8 859.9,391.2 865.9,400.9 871.9,414.9 877.9,415.1 883.9,421.1 889.9,436.9 895.9,440.1 901.9,417.0 907.9,410.0 913.9,420.8 919.9,421.2 925.9,407.6 931.9,403.3 937.9,399.6 943.9,401.9 949.9,381.5 955.9,378.7 961.9,379.0 967.9,377.9 973.9,376.5 979.9,379.2 985.9,380.9 991.9,380.1 997.9,380.6 1003.9,383.2 1009.9,396.3 1015.9,400.3 1021.9,400.8 1027.9,402.2 1033.9,389.6 1039.9,388.5 1045.9,391.4 1051.9,384.4 1057.9,385.6 1063.9,400.5 1069.9,383.3 1075.9,378.9 1081.9,375.4 1087.9,376.0 1093.9,380.4 1099.9,382.1 1105.9,383.5 1111.9,380.9 1117.9,379.9 1123.9,379.7 1129.9,384.9 1135.9,382.2 1141.9,385.1 1147.9,381.7 1153.9,375.4 1159.9,375.2 1165.9,374.6 1171.9,374.9 1177.9,377.6 1183.9,378.7 1189.9,378.2 1195.9,378.7 1201.9,384.6 1207.9,381.0 1213.9,383.7 1219.9,385.0 1225.9,382.0 1231.9,385.1 1237.9,393.4 1243.9,392.8 1249.9,394.1 1256.0,393.2 1262.0,406.3 1268.0,414.0 1274.0,408.9 1280.0,401.1 1286.0,405.3 1292.0,410.6 1298.0,398.1 1304.0,396.0 1310.0,386.8 1316.0,389.5 1322.0,392.8 1328.0,393.4 1334.0,385.3 1340.0,383.9 1346.0,384.5 1352.0,383.8 1358.0,385.6 1364.0,385.0 1370.0,397.6 1376.0,396.5 1382.0,388.9 1388.0,388.0 1394.0,396.3 1400.0,394.6 1406.0,403.4 1412.0,406.1 1418.0,387.0 1424.0,384.2 1430.0,389.9 1436.0,390.5 1442.0,388.3 1448.0,386.7 1454.0,381.0 1460.0,380.9 1466.0,377.3 1472.0,377.6 1478.0,378.5 1484.0,378.5 1490.0,383.1 1496.0,385.2 1502.0,389.9 1508.0,386.3 1514.0,391.8 1520.0,393.3 1526.0,392.6 1532.0,394.4 1538.0,396.5 1544.0,399.7 1550.0,416.1" fill="none" stroke="#D23F31" stroke-width="2.2"/>
+<rect x="277.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="283.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="289.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="295.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="301.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="307.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="313.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="319.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="325.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="331.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="337.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="349.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="355.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="361.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="367.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="373.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="379.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="385.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="391.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="445.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="481.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="487.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="517.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="523.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="529.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="535.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="565.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="571.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="583.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="589.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="595.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="649.8" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="655.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="661.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="667.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="673.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="679.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="685.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="691.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="703.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="721.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="727.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="733.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="739.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="745.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="751.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="757.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="763.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="769.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="781.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="787.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="823.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="949.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="955.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="961.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="967.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="973.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="979.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="985.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="991.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="997.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1003.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1051.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1069.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1075.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1081.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1087.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1093.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1099.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1105.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1111.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1117.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1123.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1135.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1147.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1153.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1159.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1165.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1171.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1177.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1183.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1189.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1195.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1207.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1213.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1225.9" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1334.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1340.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1346.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1352.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1418.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1424.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1454.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1460.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1466.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1472.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1478.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1484.0" y="626" width="6.0" height="10" fill="#757575"/>
+<rect x="1490.0" y="626" width="6.0" height="10" fill="#757575"/>
+<text x="102.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">raw p ≥ τ_seq</text>
+<text x="1556.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">44 changes</text>
+<rect x="283.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="289.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="295.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="301.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="307.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="313.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="319.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="325.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="331.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="337.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="349.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="355.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="361.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="367.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="373.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="379.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="385.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="391.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="445.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="481.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="487.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="499.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="517.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="523.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="529.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="535.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="565.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="571.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="583.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="589.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="595.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="649.8" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="655.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="661.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="667.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="673.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="679.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="685.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="691.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="703.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="721.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="727.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="733.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="739.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="745.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="751.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="757.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="763.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="769.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="775.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="781.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="787.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="823.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="949.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="955.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="961.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="967.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="973.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="979.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="985.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="991.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="997.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1003.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1051.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1069.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1075.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1081.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1087.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1093.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1099.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1105.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1111.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1117.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1123.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1129.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1135.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1141.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1147.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1153.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1159.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1165.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1171.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1177.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1183.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1189.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1195.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1201.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1207.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1213.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1219.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1225.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1231.9" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1340.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1346.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1352.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1364.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1424.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1454.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1460.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1466.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1472.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1478.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1484.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1490.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<rect x="1496.0" y="642" width="6.0" height="10" fill="#D23F31"/>
+<text x="102.0" y="651.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">q⁺ ≥ τ_post</text>
+<text x="1556.0" y="651.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">38 changes</text>
+<text x="110.0" y="666.0" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Channel 9: clean for the whole sequence (highest raw output among the clean channels)</text>
+<rect x="110.0" y="680.0" width="1440.0" height="230.0" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" opacity="1.0"/>
+<text x="102.0" y="914.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.0</text>
+<text x="102.0" y="799.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.5</text>
+<text x="102.0" y="684.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">1.0</text>
+<text x="110.0" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">0</text>
+<text x="350.0" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">20</text>
+<text x="590.1" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">40</text>
+<text x="830.1" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">60</text>
+<text x="1070.2" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">80</text>
+<text x="1310.2" y="926.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">100</text>
+<path d="M110.0,692.4 L1550.0,692.4" fill="none" stroke="#757575" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<path d="M110.0,695.2 L1550.0,695.2" fill="none" stroke="#D23F31" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<polyline points="115.8,894.2 121.8,907.8 127.8,909.6 133.8,909.9 139.8,909.9 145.8,909.9 151.8,910.0 157.8,910.0 163.8,910.0 169.8,910.0 175.8,910.0 181.8,910.0 187.8,910.0 193.8,910.0 199.8,909.9 205.8,909.9 211.8,909.9 217.8,909.9 223.8,909.9 229.8,909.9 235.8,910.0 241.8,910.0 247.8,910.0 253.8,910.0 259.8,910.0 265.8,910.0 271.8,910.0 277.8,910.0 283.8,909.9 289.8,909.9 295.8,910.0 301.8,910.0 307.8,909.9 313.8,909.9 319.8,910.0 325.8,910.0 331.8,909.9 337.8,909.9 343.8,909.9 349.8,910.0 355.8,909.9 361.8,909.9 367.8,909.9 373.8,909.9 379.8,909.9 385.8,909.9 391.8,909.7 397.8,909.9 403.8,909.9 409.8,910.0 415.8,910.0 421.8,909.9 427.8,909.9 433.8,909.9 439.8,909.9 445.8,909.9 451.8,910.0 457.8,909.9 463.8,910.0 469.8,910.0 475.8,909.9 481.8,909.9 487.8,909.9 493.8,909.9 499.8,909.9 505.8,909.9 511.8,909.9 517.8,909.8 523.8,909.9 529.8,909.9 535.8,909.9 541.8,909.9 547.8,910.0 553.8,910.0 559.8,909.8 565.8,909.9 571.8,909.8 577.8,909.9 583.8,909.8 589.8,909.8 595.8,909.7 601.8,909.7 607.8,909.8 613.8,909.6 619.8,909.8 625.8,909.9 631.8,909.9 637.8,909.9 643.8,910.0 649.8,910.0 655.9,910.0 661.9,910.0 667.9,910.0 673.9,910.0 679.9,909.9 685.9,909.9 691.9,910.0 697.9,910.0 703.9,909.9 709.9,910.0 715.9,910.0 721.9,909.9 727.9,909.9 733.9,909.9 739.9,909.9 745.9,909.9 751.9,910.0 757.9,909.9 763.9,909.9 769.9,910.0 775.9,910.0 781.9,910.0 787.9,909.9 793.9,910.0 799.9,910.0 805.9,910.0 811.9,910.0 817.9,909.9 823.9,909.9 829.9,909.9 835.9,910.0 841.9,910.0 847.9,910.0 853.9,910.0 859.9,910.0 865.9,910.0 871.9,910.0 877.9,910.0 883.9,910.0 889.9,910.0 895.9,910.0 901.9,910.0 907.9,910.0 913.9,910.0 919.9,909.9 925.9,909.9 931.9,909.9 937.9,909.9 943.9,909.9 949.9,909.9 955.9,909.9 961.9,909.8 967.9,909.9 973.9,909.9 979.9,909.9 985.9,909.9 991.9,909.9 997.9,910.0 1003.9,910.0 1009.9,909.9 1015.9,909.9 1021.9,909.8 1027.9,909.7 1033.9,909.7 1039.9,909.8 1045.9,909.9 1051.9,909.9 1057.9,909.9 1063.9,910.0 1069.9,909.9 1075.9,910.0 1081.9,910.0 1087.9,910.0 1093.9,910.0 1099.9,910.0 1105.9,910.0 1111.9,910.0 1117.9,909.9 1123.9,909.9 1129.9,910.0 1135.9,910.0 1141.9,910.0 1147.9,910.0 1153.9,910.0 1159.9,910.0 1165.9,909.9 1171.9,909.9 1177.9,910.0 1183.9,909.9 1189.9,909.9 1195.9,909.8 1201.9,909.9 1207.9,909.9 1213.9,909.9 1219.9,909.9 1225.9,909.9 1231.9,910.0 1237.9,910.0 1243.9,910.0 1249.9,910.0 1256.0,909.9 1262.0,910.0 1268.0,909.9 1274.0,909.9 1280.0,909.9 1286.0,909.8 1292.0,909.8 1298.0,909.9 1304.0,910.0 1310.0,910.0 1316.0,910.0 1322.0,910.0 1328.0,910.0 1334.0,910.0 1340.0,909.9 1346.0,910.0 1352.0,910.0 1358.0,910.0 1364.0,909.9 1370.0,909.9 1376.0,909.9 1382.0,909.8 1388.0,909.8 1394.0,909.9 1400.0,909.9 1406.0,909.9 1412.0,909.9 1418.0,909.8 1424.0,909.8 1430.0,909.9 1436.0,909.9 1442.0,910.0 1448.0,910.0 1454.0,909.9 1460.0,910.0 1466.0,910.0 1472.0,909.9 1478.0,909.9 1484.0,909.9 1490.0,909.9 1496.0,909.9 1502.0,909.9 1508.0,909.9 1514.0,909.8 1520.0,909.7 1526.0,909.8 1532.0,909.9 1538.0,909.8 1544.0,909.8 1550.0,909.7" fill="none" stroke="#9E9E9E" stroke-width="1.6"/>
+<polyline points="115.8,889.5 121.8,902.5 127.8,907.9 133.8,909.2 139.8,909.1 145.8,909.2 151.8,909.6 157.8,909.5 163.8,909.6 169.8,909.5 175.8,909.6 181.8,909.6 187.8,909.5 193.8,909.4 199.8,909.2 205.8,909.2 211.8,909.2 217.8,909.0 223.8,908.9 229.8,909.1 235.8,909.4 241.8,909.5 247.8,909.6 253.8,909.5 259.8,909.5 265.8,909.5 271.8,909.7 277.8,909.4 283.8,909.3 289.8,909.3 295.8,909.4 301.8,909.4 307.8,909.1 313.8,909.3 319.8,909.4 325.8,909.4 331.8,909.4 337.8,909.2 343.8,909.4 349.8,909.6 355.8,909.4 361.8,909.4 367.8,909.4 373.8,909.4 379.8,909.2 385.8,909.2 391.8,908.6 397.8,909.0 403.8,909.2 409.8,909.4 415.8,909.4 421.8,909.2 427.8,909.4 433.8,909.3 439.8,909.4 445.8,909.2 451.8,909.4 457.8,909.4 463.8,909.5 469.8,909.5 475.8,909.3 481.8,909.2 487.8,909.1 493.8,909.3 499.8,909.3 505.8,909.3 511.8,909.0 517.8,908.7 523.8,908.9 529.8,908.9 535.8,909.1 541.8,909.3 547.8,909.5 553.8,909.5 559.8,908.9 565.8,909.0 571.8,908.8 577.8,909.0 583.8,908.7 589.8,908.8 595.8,908.5 601.8,908.5 607.8,908.7 613.8,908.1 619.8,908.8 625.8,909.0 631.8,909.1 637.8,909.3 643.8,909.4 649.8,909.4 655.9,909.5 661.9,909.4 667.9,909.4 673.9,909.4 679.9,909.4 685.9,909.2 691.9,909.4 697.9,909.4 703.9,909.3 709.9,909.5 715.9,909.5 721.9,909.3 727.9,909.2 733.9,909.3 739.9,909.3 745.9,909.3 751.9,909.5 757.9,909.3 763.9,909.3 769.9,909.5 775.9,909.5 781.9,909.4 787.9,909.3 793.9,909.5 799.9,909.4 805.9,909.5 811.9,909.5 817.9,909.3 823.9,909.3 829.9,909.3 835.9,909.6 841.9,909.7 847.9,909.7 853.9,909.7 859.9,909.7 865.9,909.6 871.9,909.6 877.9,909.6 883.9,909.7 889.9,909.6 895.9,909.6 901.9,909.5 907.9,909.5 913.9,909.5 919.9,909.3 925.9,909.4 931.9,909.4 937.9,908.9 943.9,909.3 949.9,909.3 955.9,909.1 961.9,908.8 967.9,909.1 973.9,909.1 979.9,909.0 985.9,909.1 991.9,909.1 997.9,909.4 1003.9,909.4 1009.9,909.3 1015.9,909.1 1021.9,908.7 1027.9,908.5 1033.9,908.4 1039.9,908.7 1045.9,909.1 1051.9,909.0 1057.9,909.3 1063.9,909.5 1069.9,909.3 1075.9,909.4 1081.9,909.5 1087.9,909.5 1093.9,909.5 1099.9,909.5 1105.9,909.6 1111.9,909.5 1117.9,909.4 1123.9,909.3 1129.9,909.5 1135.9,909.5 1141.9,909.6 1147.9,909.5 1153.9,909.5 1159.9,909.4 1165.9,909.1 1171.9,909.1 1177.9,909.4 1183.9,909.4 1189.9,909.1 1195.9,908.6 1201.9,909.1 1207.9,909.2 1213.9,909.3 1219.9,909.3 1225.9,909.2 1231.9,909.4 1237.9,909.6 1243.9,909.5 1249.9,909.4 1256.0,909.4 1262.0,909.5 1268.0,909.4 1274.0,909.3 1280.0,909.2 1286.0,908.8 1292.0,908.8 1298.0,909.3 1304.0,909.5 1310.0,909.5 1316.0,909.6 1322.0,909.7 1328.0,909.7 1334.0,909.5 1340.0,909.4 1346.0,909.6 1352.0,909.6 1358.0,909.5 1364.0,909.3 1370.0,909.3 1376.0,909.4 1382.0,908.7 1388.0,908.9 1394.0,909.0 1400.0,909.1 1406.0,909.2 1412.0,909.2 1418.0,908.6 1424.0,908.7 1430.0,909.2 1436.0,909.3 1442.0,909.6 1448.0,909.5 1454.0,909.3 1460.0,909.4 1466.0,909.5 1472.0,909.4 1478.0,909.2 1484.0,909.1 1490.0,909.1 1496.0,909.0 1502.0,909.2 1508.0,909.0 1514.0,908.7 1520.0,908.5 1526.0,908.7 1532.0,909.0 1538.0,908.6 1544.0,908.8 1550.0,908.4" fill="none" stroke="#D23F31" stroke-width="2.2"/>
+<text x="102.0" y="945.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">raw p ≥ τ_seq</text>
+<text x="1556.0" y="945.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0 changes</text>
+<text x="102.0" y="961.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">q⁺ ≥ τ_post</text>
+<text x="1556.0" y="961.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0 changes</text>
+<text x="830.0" y="964.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">t [s] (FC time)</text>
+<path d="M110.0,318.0 L146.0,318.0" fill="none" stroke="#9E9E9E" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="154.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">raw network output p</text>
+<path d="M470.0,318.0 L506.0,318.0" fill="none" stroke="#D23F31" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="514.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">posterior q⁺ of the output stage</text>
+<path d="M830.0,318.0 L866.0,318.0" fill="none" stroke="#757575" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<text x="874.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">τ_seq = 0.9461</text>
+<path d="M1190.0,318.0 L1226.0,318.0" fill="none" stroke="#D23F31" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<text x="1234.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">τ_post = 0.9339</text>
+<text x="110.0" y="1000.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Test sequences (models/interference_posterior_metrics.md): every decision at α = 10⁻³ set on the same calibration sequences</text>
+<text x="110.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">decision</text>
+<text x="560.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Pd</text>
+<text x="680.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">false-alarm episodes / ch-h</text>
+<text x="910.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">decision changes / ch-h</text>
+<text x="1140.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">delay after onset (median / 90 %)</text>
+<text x="1440.0" y="1028.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">log score</text>
+<text x="110.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">raw τ_seq</text>
+<text x="560.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0.658</text>
+<text x="680.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">1.16</text>
+<text x="910.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">24.12</text>
+<text x="1140.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">2.5 / 11.0 s</text>
+<text x="1440.0" y="1052.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0.03629</text>
+<text x="110.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">posterior, fitted</text>
+<text x="560.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">0.657</text>
+<text x="680.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">0.92</text>
+<text x="910.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">21.43</text>
+<text x="1140.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">3.0 / 10.9 s</text>
+<text x="1440.0" y="1074.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">0.03461</text>
+<text x="110.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">posterior, κ = 1, T_c = 30 s (first design)</text>
+<text x="560.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0.572</text>
+<text x="680.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0.32</text>
+<text x="910.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">11.67</text>
+<text x="1140.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">9.0 / 21.0 s</text>
+<text x="1440.0" y="1096.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">0.04806</text>
+<text x="840.0" y="1162.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">Trace: test sequence seed 20000 (wifi) of scripts/calibrate_interference_posterior.py, AFH off; the shipped model (models/interference_transformer.npz) and its model.post. Generated by Scripts/diagrams/rf_transformer_diagrams.py.</text>
+</svg>

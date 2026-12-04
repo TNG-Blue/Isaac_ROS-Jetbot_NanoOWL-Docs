@@ -166,7 +166,7 @@
 <rect x="1390" y="805" width="340" height="58" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <text x="1401" y="825" font-size="13.0" fill="#1E3A10" text-anchor="start" font-weight="bold">ros2_rf_spectrum</text>
 <text x="1401" y="844" font-size="11.5" fill="#1E3A10" text-anchor="start" font-weight="normal">SDR jamming → RF failsafe nav command</text>
-<text x="1401" y="859" font-size="11.5" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security: 10 rules + CUDA MLP → threat</text>
+<text x="1401" y="859" font-size="11.5" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security: 10 rules + causal Transformer (16 s) → threat</text>
 <rect x="1651" y="811" width="71" height="16" rx="8" fill="#EFEFEF" stroke="#555555" stroke-width="0.8"/>
 <text x="1686.6000000000001" y="823" font-size="10.5" fill="#555555" text-anchor="middle" font-weight="normal">500m · 1Gi</text>
 <rect x="1390" y="868" width="340" height="58" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="900" viewBox="0 0 1960 900">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ah_D23F31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D23F31"/></marker><marker id="ah_1F6FB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F6FB2"/></marker><marker id="ah_9E9E9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9E9E9E"/></marker><marker id="ah_2E9E44" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E9E44"/></marker><marker id="ah_E07B00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07B00"/></marker><marker id="ah_7B3FA0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B3FA0"/></marker><linearGradient id="nn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F0FB"/><stop offset="1" stop-color="#BBD7F0"/></linearGradient></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="980.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">link_security Transformer: evidence on held-out synthetic streams (models/link_security_metrics.md)</text>
+<text x="90.0" y="84.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">(a) gnss_spoof: evidence accumulated over tokens, confirmed before the rules</text>
+<rect x="90.0" y="110.0" width="760.0" height="300.0" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" opacity="1.0"/>
+<rect x="413.0" y="110" width="437.0" height="300" fill="#EDE3F3"/>
+<text x="419.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#7B3FA0">spoofer active (label)</text>
+<path d="M90.0,137.2 L850.0,137.2" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<text x="846.0" y="131.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">τ = 0.909</text>
+<polyline points="99.5,406.2 118.5,408.5 137.5,407.4 156.5,408.6 175.5,407.9 194.5,407.1 213.5,408.3 232.5,408.1 251.5,408.4 270.5,408.4 289.5,408.8 308.5,408.3 327.5,408.0 346.5,407.3 365.5,407.8 384.5,407.6 403.5,407.8 422.5,405.7 441.5,403.8 460.5,406.7 479.5,403.6 498.5,361.6 517.5,349.7 536.5,283.0 555.5,299.4 574.5,193.7 593.5,171.3 612.5,151.3 631.5,156.3 650.5,120.8 669.5,135.4 688.5,115.9 707.5,110.8 726.5,112.1 745.5,112.1 764.5,112.1 783.5,113.6 802.5,110.6 821.5,110.3 840.5,111.1" fill="none" stroke="#1F6FB2" stroke-width="3"/>
+<circle cx="650.5" cy="120.8" r="5" fill="#D23F31"/>
+<circle cx="669.5" cy="135.4" r="5" fill="#D23F31"/>
+<circle cx="688.5" cy="115.9" r="5" fill="#D23F31"/>
+<circle cx="707.5" cy="110.8" r="5" fill="#D23F31"/>
+<circle cx="726.5" cy="112.1" r="5" fill="#D23F31"/>
+<circle cx="745.5" cy="112.1" r="5" fill="#D23F31"/>
+<circle cx="764.5" cy="112.1" r="5" fill="#D23F31"/>
+<circle cx="783.5" cy="113.6" r="5" fill="#D23F31"/>
+<circle cx="802.5" cy="110.6" r="5" fill="#D23F31"/>
+<circle cx="821.5" cy="110.3" r="5" fill="#D23F31"/>
+<circle cx="840.5" cy="111.1" r="5" fill="#D23F31"/>
+<path d="M650.5,414.0 L650.5,440.0" fill="none" stroke="#D23F31" stroke-width="2" stroke-linejoin="round"/>
+<text x="650.5" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#D23F31">confirmed 12 s after the onset (k = 1)</text>
+<text x="82.0" y="414.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.0</text>
+<text x="82.0" y="264.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.5</text>
+<text x="82.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">1.0</text>
+<text x="470.0" y="482.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">token (s)</text>
+<text x="90.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">0</text>
+<text x="280.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">10</text>
+<text x="470.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">20</text>
+<text x="660.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">30</text>
+<text x="850.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">40</text>
+<path d="M90.0,510.0 L120.0,510.0" fill="none" stroke="#1F6FB2" stroke-width="3" stroke-linejoin="round"/>
+<text x="128.0" y="514.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Transformer, last 16 tokens</text>
+<text x="90.0" y="538.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">rules (orange ticks): no rule hit · stream seed 50101 (seq_synth.gen_stream)</text>
+<text x="960.0" y="84.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">(b) attack episodes detected (test streams)</text>
+<path d="M960.0,410.0 L1900.0,410.0" fill="none" stroke="#111111" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M960.0,410.0 L1900.0,410.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="952.0" y="414.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.50</text>
+<path d="M960.0,260.0 L1900.0,260.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="952.0" y="264.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">0.75</text>
+<path d="M960.0,110.0 L1900.0,110.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="952.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">1.00</text>
+<rect x="974.0" y="188.0" width="28.2" height="222.0" fill="#E07B00"/>
+<rect x="1006.2" y="167.0" width="28.2" height="243.0" fill="#9E9E9E"/>
+<rect x="1038.3" y="150.2" width="28.2" height="259.8" fill="#1F6FB2"/>
+<rect x="1070.5" y="138.2" width="28.2" height="271.8" fill="#2E9E44"/>
+<text x="1038.3" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">jam 2.4 GHz</text>
+<rect x="1130.7" y="192.2" width="28.2" height="217.8" fill="#E07B00"/>
+<rect x="1162.8" y="168.8" width="28.2" height="241.2" fill="#9E9E9E"/>
+<rect x="1195.0" y="156.8" width="28.2" height="253.2" fill="#1F6FB2"/>
+<rect x="1227.2" y="133.4" width="28.2" height="276.6" fill="#2E9E44"/>
+<text x="1195.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">jam sub-GHz</text>
+<rect x="1287.3" y="110.0" width="28.2" height="300.0" fill="#E07B00"/>
+<rect x="1319.5" y="140.6" width="28.2" height="269.4" fill="#9E9E9E"/>
+<rect x="1351.7" y="111.8" width="28.2" height="298.2" fill="#1F6FB2"/>
+<rect x="1383.8" y="110.0" width="28.2" height="300.0" fill="#2E9E44"/>
+<text x="1351.7" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">injection</text>
+<rect x="1444.0" y="110.0" width="28.2" height="300.0" fill="#E07B00"/>
+<rect x="1476.2" y="138.8" width="28.2" height="271.2" fill="#9E9E9E"/>
+<rect x="1508.3" y="110.0" width="28.2" height="300.0" fill="#1F6FB2"/>
+<rect x="1540.5" y="110.0" width="28.2" height="300.0" fill="#2E9E44"/>
+<text x="1508.3" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">replay</text>
+<rect x="1600.7" y="138.8" width="28.2" height="271.2" fill="#E07B00"/>
+<rect x="1632.8" y="172.4" width="28.2" height="237.6" fill="#9E9E9E"/>
+<rect x="1665.0" y="162.2" width="28.2" height="247.8" fill="#1F6FB2"/>
+<rect x="1697.2" y="138.8" width="28.2" height="271.2" fill="#2E9E44"/>
+<text x="1665.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">GNSS jam</text>
+<rect x="1757.3" y="171.2" width="28.2" height="238.8" fill="#E07B00"/>
+<rect x="1789.5" y="225.2" width="28.2" height="184.8" fill="#9E9E9E"/>
+<rect x="1821.7" y="155.6" width="28.2" height="254.4" fill="#1F6FB2"/>
+<rect x="1853.8" y="150.8" width="28.2" height="259.2" fill="#2E9E44"/>
+<text x="1821.7" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">GNSS spoof</text>
+<rect x="960.0" y="444.0" width="14.0" height="14.0" rx="0" fill="#E07B00" stroke="#E07B00" stroke-width="1" opacity="1.0"/>
+<text x="980.0" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">rules</text>
+<rect x="1195.0" y="444.0" width="14.0" height="14.0" rx="0" fill="#9E9E9E" stroke="#9E9E9E" stroke-width="1" opacity="1.0"/>
+<text x="1215.0" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">per-evaluation network (0.6.0)</text>
+<rect x="1430.0" y="444.0" width="14.0" height="14.0" rx="0" fill="#1F6FB2" stroke="#1F6FB2" stroke-width="1" opacity="1.0"/>
+<text x="1450.0" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Transformer</text>
+<rect x="1665.0" y="444.0" width="14.0" height="14.0" rx="0" fill="#2E9E44" stroke="#2E9E44" stroke-width="1" opacity="1.0"/>
+<text x="1685.0" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">rules OR Transformer</text>
+<text x="960.0" y="484.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">mean over threats: rules 0.930 · per-evaluation network (0.6.0) 0.902 · Transformer 0.948 · rules OR Transformer 0.966</text>
+<text x="960.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">axis from 0.5; per-evaluation network k = 3; both networks at the same false-episode budget, rules at α = 10⁻³ per window</text>
+<text x="90.0" y="570.0" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">(c) false confirmed episodes per hour on benign test streams, 95 % exact Poisson interval (log scale)</text>
+<path d="M300.0,594.0 L300.0,830.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="300.0" y="848.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">0.01 / h</text>
+<path d="M820.0,594.0 L820.0,830.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="820.0" y="848.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">0.1 / h</text>
+<path d="M1340.0,594.0 L1340.0,830.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="1340.0" y="848.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">1 / h</text>
+<path d="M1860.0,594.0 L1860.0,830.0" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="1860.0" y="848.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">10 / h</text>
+<path d="M820.0,594.0 L820.0,830.0" fill="none" stroke="#D23F31" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6,4"/>
+<text x="824.0" y="590.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#D23F31">budget 0.1 / h (validation)</text>
+<text x="286.0" y="623.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">jam 2.4 GHz</text>
+<path d="M1632.8,611.2 L1677.4,611.2" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1655.3" cy="611.2" r="4.5" fill="#E07B00"/>
+<path d="M406.1,619.2 L855.5,619.2" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="663.5" cy="619.2" r="4.5" fill="#9E9E9E"/>
+<path d="M300.0,627.2 L791.1,627.2" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="548.1" cy="627.2" r="4.5" fill="#1F6FB2"/>
+<text x="286.0" y="661.5" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">jam sub-GHz</text>
+<path d="M1380.4,649.5 L1456.4,649.5" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1419.2" cy="649.5" r="4.5" fill="#E07B00"/>
+<path d="M478.1,657.5 L881.0,657.5" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="704.6" cy="657.5" r="4.5" fill="#9E9E9E"/>
+<path d="M300.0,665.5 L745.8,665.5" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="456.5" cy="665.5" r="4.5" fill="#1F6FB2"/>
+<text x="286.0" y="699.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">injection</text>
+<path d="M300.0,687.8 L595.5,687.8" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="683.8" width="8" height="8" fill="#FFFFFF" stroke="#E07B00" stroke-width="2"/>
+<path d="M300.0,695.8 L595.5,695.8" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="691.8" width="8" height="8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="2"/>
+<path d="M300.0,703.8 L745.8,703.8" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="456.5" cy="703.8" r="4.5" fill="#1F6FB2"/>
+<text x="286.0" y="738.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">replay</text>
+<path d="M300.0,726.2 L595.5,726.2" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="722.2" width="8" height="8" fill="#FFFFFF" stroke="#E07B00" stroke-width="2"/>
+<path d="M300.0,734.2 L595.5,734.2" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="730.2" width="8" height="8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="2"/>
+<path d="M736.2,742.2 L1000.1,742.2" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="879.3" cy="742.2" r="4.5" fill="#1F6FB2"/>
+<text x="286.0" y="776.5" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">GNSS jam</text>
+<path d="M1576.5,764.5 L1626.8,764.5" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1602.0" cy="764.5" r="4.5" fill="#E07B00"/>
+<path d="M300.0,772.5 L595.5,772.5" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="768.5" width="8" height="8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="2"/>
+<path d="M300.0,780.5 L595.5,780.5" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="776.5" width="8" height="8" fill="#FFFFFF" stroke="#1F6FB2" stroke-width="2"/>
+<text x="286.0" y="814.8" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#111111">GNSS spoof</text>
+<path d="M1604.6,802.8 L1652.0,802.8" fill="none" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="1628.6" cy="802.8" r="4.5" fill="#E07B00"/>
+<path d="M300.0,810.8 L595.5,810.8" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linejoin="round"/>
+<rect x="296.0" y="806.8" width="8" height="8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="2"/>
+<path d="M300.0,818.8 L791.1,818.8" fill="none" stroke="#1F6FB2" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="548.1" cy="818.8" r="4.5" fill="#1F6FB2"/>
+<path d="M90.0,874.0 L114.0,874.0" fill="none" stroke="#E07B00" stroke-width="3" stroke-linejoin="round"/>
+<text x="120.0" y="878.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">rules (per token)</text>
+<path d="M390.0,874.0 L414.0,874.0" fill="none" stroke="#9E9E9E" stroke-width="3" stroke-linejoin="round"/>
+<text x="420.0" y="878.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">per-eval. (k=3)</text>
+<path d="M690.0,874.0 L714.0,874.0" fill="none" stroke="#1F6FB2" stroke-width="3" stroke-linejoin="round"/>
+<text x="720.0" y="878.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Transformer (k=1, deployed)</text>
+<text x="990.0" y="878.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">□ = zero episodes (whisker: upper bound)</text>
+</svg>

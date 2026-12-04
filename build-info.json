@@ -1,11 +1,11 @@
 {
-  "build_time": "2026-11-29T01:24:03Z",
+  "build_time": "2026-12-04T02:28:50Z",
   "source_repository": "TNG-Blue/Isaac_ROS-Jetbot_NanoOWL",
   "source_branch": "master",
-  "source_commit": "db5a98d6c8d554a9e9c423ff242679443e2aa36e",
-  "commit_message": "Merge pull request #142 from TNG-Blue/ccr-17a73597-qygeec\n\nfeat(claude)!: trim skills and add SkillEvaluator checks",
-  "workflow_run_id": "46210878716",
-  "workflow_run_number": "163",
+  "source_commit": "aa2d98cf781097ad81074a43ab1157c0b0344fdd",
+  "commit_message": "Merge pull request #143 from TNG-Blue/ccr-3b703ff2-196zdv\n\nfeat(rf_spectrum)!: AFH node, Transformer security, research",
+  "workflow_run_id": "47251624665",
+  "workflow_run_number": "165",
   "python_version": "3.10",
   "mkdocs_version": "9.7.7",
   "deployment_type": "automatic_push",
@@ -13,6 +13,6 @@
   "triggered_by": "TNG-Blue",
   "filtered_content": true,
   "excluded_directories": ["flowcharts", "datasheet"],
-  "svg_count": 134,
+  "svg_count": 144,
   "git_lfs_enabled": true
 }
