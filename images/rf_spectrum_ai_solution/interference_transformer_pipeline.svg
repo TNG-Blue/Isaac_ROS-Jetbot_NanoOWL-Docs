@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1060" viewBox="0 0 1980 1060">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><linearGradient id="nn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F0FB"/><stop offset="1" stop-color="#BBD7F0"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
-<text x="990.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Transformer interference detector of the JetOwl 2.4 GHz LoRa command link (ROS2_RF_Spectrum rf_interference)</text>
+<text x="990.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Transformer interference detector of the JetOwl 2.4 GHz LoRa command link (ROS2_RF_Spectrum_AI_Solution, interference stage of rf_spectrum_ai_solution)</text>
 <text x="24.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">A) TRAINING</text>
 <path d="M150,122 L1030,122 L1030,166" fill="none" stroke="#BDBDBD" stroke-width="16"/>
 <path d="M1012,162 L1030,186 L1048,162 Z" fill="#BDBDBD"/>

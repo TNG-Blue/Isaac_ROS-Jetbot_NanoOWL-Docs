@@ -102,25 +102,25 @@
 <text x="2365.0" y="448.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/status</text>
 <text x="2365.0" y="464.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/motor_rpm</text>
 <text x="2365.0" y="480.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/baro/pressure</text>
-<text x="2365.0" y="496.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 11 more</text>
+<text x="2365.0" y="496.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 12 more</text>
 <circle cx="2374.0" cy="505.0" r="8" fill="#C07A12"/>
 <text x="2374.0" y="509.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
 <text x="2387.0" y="509.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to micro-ROS → DDS</text>
+<rect x="1761.0" y="383.0" width="176.0" height="125.0" rx="6" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1773.0" y="404.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/link/hop_advice</text>
+<text x="1773.0" y="420.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/mission/progress</text>
+<text x="1773.0" y="436.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/camera/jpeg</text>
+<text x="1773.0" y="452.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/security/advice</text>
+<text x="1773.0" y="468.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/control/attitude_setpoint</text>
+<text x="1773.0" y="484.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 7 more</text>
+<circle cx="1782.0" cy="493.0" r="8" fill="#C07A12"/>
+<text x="1782.0" y="497.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
+<text x="1795.0" y="497.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from micro-ROS → DDS</text>
 <rect x="2571.0" y="517.0" width="169.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="2583.0" y="538.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/gps/fix</text>
 <circle cx="2592.0" cy="547.0" r="8" fill="#4E8A2E"/>
 <text x="2592.0" y="551.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">4</text>
 <text x="2605.0" y="551.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to ros2_jetowl_bridge</text>
-<rect x="1761.0" y="383.0" width="176.0" height="125.0" rx="6" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1773.0" y="404.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/mission/progress</text>
-<text x="1773.0" y="420.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/camera/jpeg</text>
-<text x="1773.0" y="436.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/security/advice</text>
-<text x="1773.0" y="452.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/control/attitude_setpoint</text>
-<text x="1773.0" y="468.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/control/thrust</text>
-<text x="1773.0" y="484.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 6 more</text>
-<circle cx="1782.0" cy="493.0" r="8" fill="#C07A12"/>
-<text x="1782.0" y="497.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
-<text x="1795.0" y="497.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from micro-ROS → DDS</text>
 <rect x="1505.0" y="359.0" width="167.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="1517.0" y="380.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/range</text>
 <circle cx="1526.0" cy="389.0" r="8" fill="#4E8A2E"/>

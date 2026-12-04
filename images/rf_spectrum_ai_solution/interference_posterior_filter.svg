@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1190" viewBox="0 0 1680 1190">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ah_D23F31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D23F31"/></marker><linearGradient id="nn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F0FB"/><stop offset="1" stop-color="#BBD7F0"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#FFFFFF"/>
-<text x="840.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Output stage of rf_interference: compensation, posterior filter and decision before the hop advice to the FC</text>
+<text x="840.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Output stage of the interference detector (rf_spectrum_ai_solution): compensation, posterior filter and decision before the hop advice to the FC</text>
 <rect x="30.0" y="78.0" width="222.0" height="150.0" rx="8" fill="#B3E5FC" stroke="#111111" stroke-width="2.5" opacity="1.0"/>
 <text x="141.0" y="123.3" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Transformer</text>
 <text x="141.0" y="140.7" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(TensorRT FP16 / NumPy)</text>

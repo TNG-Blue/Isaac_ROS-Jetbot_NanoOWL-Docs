@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1601" viewBox="0 0 1920 1601" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1617" viewBox="0 0 1920 1617" font-family="Helvetica, Arial, sans-serif">
 <title>uav_state_estimator — ROS 2 node diagram</title>
 <defs>
 <marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
 <marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
 </defs>
-<rect width="1920" height="1601" fill="#FFFFFF"/>
+<rect width="1920" height="1617" fill="#FFFFFF"/>
 <text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">uav_state_estimator</text>
 <text x="30" y="76" font-size="15" fill="#555555" text-anchor="start" font-weight="normal">ros2_control_system · Control &amp; guidance (Jetson)</text>
 <text x="30" y="100" font-size="12.5" fill="#777777" text-anchor="start" font-weight="normal">Inputs on the left, outputs on the right · topics as chips, services in magenta, topics without a publisher dashed red · links of a closed loop in red · wiring from the System Node Graph</text>
@@ -74,7 +74,7 @@
 <text x="362" y="639" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Float32MultiArray (19)</text>
 <text x="362" y="654" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ GNSS trust</text>
 <rect x="30" y="603" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="622" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security</text>
+<text x="40" y="622" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 320 637.5 L 350 637.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <path d="M 680 637.5 L 740 637.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <rect x="350" y="686" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
@@ -144,42 +144,43 @@
 <text x="41" y="943" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/imu/data → uav_state_estimator (ESKF) → /odometry/filtered → uav_trajectory_controller (MPC) → /control/attitude_setpoint +</text>
 <text x="41" y="959" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /control/thrust → jetowl_fc → loop 2 → IMU → /imu/data</text>
 <text x="41" y="975" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed, over micro-ROS/UDP</text>
-<rect x="30" y="1003" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1003" width="880" height="146" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
 <rect x="30" y="1003" width="880" height="30" rx="8" fill="#F9E0E4"/>
 <rect x="30" y="1025" width="880" height="8" fill="#F9E0E4"/>
 <text x="41" y="1023" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8b · RF / GNSS link security (JetOwl)</text>
-<text x="41" y="1053" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/security/{rf_link,gnss} → link_security (detection only) → /jetowl/security/threat → flight_controller_node</text>
-<text x="41" y="1069" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   (GNSS attack → LAND, command link jammed and lost → RTH) → /jetowl/security/response → uav_state_estimator (stops fusing a</text>
-<text x="41" y="1085" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   distrusted receiver) → /jetowl/security/advice → jetowl_fc (/gps/fix NO_FIX for that receiver) → next epochs measured again</text>
-<text x="41" y="1101" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC only lowers GNSS trust; every flight decision stays on the Jetson (JetOwl_FlightControl</text>
-<text x="41" y="1117" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   docs/ARCHITECTURE.md §9, docs/SECURITY.md)</text>
-<rect x="30" y="1145" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="1145" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="1167" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="1165" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8e · GNSS-free navigation and return to home</text>
-<text x="41" y="1195" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">ground_vo_node → /vo/twist → uav_state_estimator → /estimator/nav_health → flight_controller_node → flight/setpoint →</text>
-<text x="41" y="1211" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_trajectory_controller → /control/attitude_setpoint → jetowl_fc → … → /imu/data → uav_state_estimator →</text>
-<text x="41" y="1227" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /odometry/filtered → nav_map_node → /nav/return_path → flight_controller_node</text>
-<text x="41" y="1243" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. With GNSS distrusted, the camera + LPB40B velocity keeps the ENU estimate (and home) valid; a GNSS attack or</text>
-<text x="41" y="1259" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   lost fix with healthy navigation → RTH along the flown path, σ_h above its bound → LAND (ros2_gnss_denied_nav README)</text>
-<rect x="30" y="1287" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="1287" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="1309" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="1307" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8f · Terrain-referenced navigation</text>
-<text x="41" y="1337" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/range → terrain_nav_node → /trn/fix → uav_state_estimator → /odometry/filtered → flight_controller_node → … → jetowl_fc →</text>
-<text x="41" y="1353" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   vehicle → /range; and terrain_nav_node → /trn/trail_offset → nav_map_node → /nav/return_path → flight_controller_node</text>
-<text x="41" y="1369" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed over terrain with relief: the LPB40B profile matched against a DEM gives absolute horizontal fixes (χ²₂ gate in</text>
-<text x="41" y="1385" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   the ESKF), and matched against the self-map of the outbound leg moves the return path onto the flown ground. Flat ground</text>
-<text x="41" y="1401" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   gives no fix, by theorem (ros2_gnss_denied_nav docs/TRN_DESIGN.md). drag_inekf_node is a shadow estimator outside the loop</text>
-<rect x="30" y="1429" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="1429" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="1451" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="1449" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 10 · SIL flight in Gazebo (simulation only)</text>
-<text x="41" y="1479" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Gazebo HexacopterSystem → /scan, /lpb40b/scan → lidar_range_adapter → /range, /imu/data → lidar_slam_node (slam/pose) +</text>
-<text x="41" y="1495" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_state_estimator (/odometry/filtered) → sil_pilot (per-axis position/velocity loop) → /hexa/cmd → plugin attitude and</text>
-<text x="41" y="1511" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   climb-rate loops → 12 rotors → body motion → sensors</text>
-<text x="41" y="1527" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed in simulation on the vehicle's own estimates, never on ground truth (slam_gazebo.launch.py, flight:=pilot);</text>
-<text x="41" y="1543" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   design and margins in the header of sil_pilot.py</text>
+<text x="41" y="1053" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/security/{rf_link,gnss} → rf_spectrum_ai_solution link security (detection only) → /jetowl/security/threat</text>
+<text x="41" y="1069" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   → flight_controller_node (GNSS attack → LAND, command link jammed and lost → RTH) → /jetowl/security/response →</text>
+<text x="41" y="1085" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_state_estimator (stops fusing a distrusted receiver) → /jetowl/security/advice → jetowl_fc (/gps/fix NO_FIX for that</text>
+<text x="41" y="1101" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   receiver) → next epochs measured again</text>
+<text x="41" y="1117" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC only lowers GNSS trust; every flight decision stays on the Jetson (JetOwl_FlightControl</text>
+<text x="41" y="1133" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   docs/ARCHITECTURE.md §9, docs/SECURITY.md)</text>
+<rect x="30" y="1161" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1161" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1183" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1181" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8e · GNSS-free navigation and return to home</text>
+<text x="41" y="1211" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">ground_vo_node → /vo/twist → uav_state_estimator → /estimator/nav_health → flight_controller_node → flight/setpoint →</text>
+<text x="41" y="1227" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_trajectory_controller → /control/attitude_setpoint → jetowl_fc → … → /imu/data → uav_state_estimator →</text>
+<text x="41" y="1243" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /odometry/filtered → nav_map_node → /nav/return_path → flight_controller_node</text>
+<text x="41" y="1259" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. With GNSS distrusted, the camera + LPB40B velocity keeps the ENU estimate (and home) valid; a GNSS attack or</text>
+<text x="41" y="1275" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   lost fix with healthy navigation → RTH along the flown path, σ_h above its bound → LAND (ros2_gnss_denied_nav README)</text>
+<rect x="30" y="1303" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1303" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1325" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1323" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8f · Terrain-referenced navigation</text>
+<text x="41" y="1353" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/range → terrain_nav_node → /trn/fix → uav_state_estimator → /odometry/filtered → flight_controller_node → … → jetowl_fc →</text>
+<text x="41" y="1369" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   vehicle → /range; and terrain_nav_node → /trn/trail_offset → nav_map_node → /nav/return_path → flight_controller_node</text>
+<text x="41" y="1385" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed over terrain with relief: the LPB40B profile matched against a DEM gives absolute horizontal fixes (χ²₂ gate in</text>
+<text x="41" y="1401" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   the ESKF), and matched against the self-map of the outbound leg moves the return path onto the flown ground. Flat ground</text>
+<text x="41" y="1417" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   gives no fix, by theorem (ros2_gnss_denied_nav docs/TRN_DESIGN.md). drag_inekf_node is a shadow estimator outside the loop</text>
+<rect x="30" y="1445" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1445" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1467" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1465" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 10 · SIL flight in Gazebo (simulation only)</text>
+<text x="41" y="1495" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Gazebo HexacopterSystem → /scan, /lpb40b/scan → lidar_range_adapter → /range, /imu/data → lidar_slam_node (slam/pose) +</text>
+<text x="41" y="1511" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_state_estimator (/odometry/filtered) → sil_pilot (per-axis position/velocity loop) → /hexa/cmd → plugin attitude and</text>
+<text x="41" y="1527" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   climb-rate loops → 12 rotors → body motion → sensors</text>
+<text x="41" y="1543" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed in simulation on the vehicle's own estimates, never on ground truth (slam_gazebo.launch.py, flight:=pilot);</text>
+<text x="41" y="1559" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   design and margins in the header of sil_pilot.py</text>
 <rect x="960" y="873" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
 <text x="976" y="899" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
 <rect x="980" y="913" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>

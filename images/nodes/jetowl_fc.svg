@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2655" viewBox="0 0 1920 2655" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2671" viewBox="0 0 1920 2671" font-family="Helvetica, Arial, sans-serif">
 <title>jetowl_fc — ROS 2 node diagram</title>
 <defs>
 <marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
 <marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
 </defs>
-<rect width="1920" height="2655" fill="#FFFFFF"/>
+<rect width="1920" height="2671" fill="#FFFFFF"/>
 <text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">jetowl_fc</text>
 <text x="30" y="76" font-size="15" fill="#555555" text-anchor="start" font-weight="normal">JetOwl_FlightControl · STM32N657 · 192.168.10.2</text>
 <text x="30" y="100" font-size="12.5" fill="#777777" text-anchor="start" font-weight="normal">Inputs on the left, outputs on the right · topics as chips, services in magenta, topics without a publisher dashed red · links of a closed loop in red · wiring from the System Node Graph</text>
@@ -50,7 +50,7 @@
 <text x="362" y="405" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ hop set (≥ 15 channels, anchor) → announced</text>
 <text x="362" y="420" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   to Remote_UAV</text>
 <rect x="30" y="354" width="290" height="84" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="373" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_interference</text>
+<text x="40" y="373" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 320 396.0 L 350 396.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <path d="M 680 396.0 L 740 396.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <rect x="350" y="452" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
@@ -170,7 +170,7 @@
 <rect x="1600" y="601" width="290" height="61" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <text x="1610" y="620" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">uav_state_estimator</text>
 <text x="1610" y="635" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_slam_node</text>
-<text x="1610" y="650" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security</text>
+<text x="1610" y="650" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 1180 631.5 L 1240 631.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 1570 631.5 L 1600 631.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1240" y="676" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
@@ -202,7 +202,7 @@
 <text x="1252" y="936" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/jetowl/security/gnss</text>
 <text x="1252" y="953" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Float64MultiArray (42) · per epoch</text>
 <rect x="1600" y="917" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="1610" y="936" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security</text>
+<text x="1610" y="936" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 1180 944.0 L 1240 944.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 1570 944.0 L 1600 944.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1240" y="985" width="330" height="99" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
@@ -212,14 +212,14 @@
 <text x="1252" y="1051" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ slots, receptions, CRC, SNR, GetRssiInst per</text>
 <text x="1252" y="1066" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   hop channel</text>
 <rect x="1600" y="985" width="290" height="99" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="1610" y="1004" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_interference</text>
+<text x="1610" y="1004" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 1180 1034.5 L 1240 1034.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <path d="M 1570 1034.5 L 1600 1034.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
 <rect x="1240" y="1098" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
 <text x="1252" y="1117" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/jetowl/security/rf_link</text>
 <text x="1252" y="1134" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Float32MultiArray (35) · 10 Hz</text>
 <rect x="1600" y="1098" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="1610" y="1117" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">link_security</text>
+<text x="1610" y="1117" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 1180 1125.0 L 1240 1125.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 1570 1125.0 L 1600 1125.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1240" y="1166" width="330" height="91" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
@@ -257,68 +257,69 @@
 <text x="41" y="1587" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/imu/data → uav_state_estimator (ESKF) → /odometry/filtered → uav_trajectory_controller (MPC) → /control/attitude_setpoint +</text>
 <text x="41" y="1603" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /control/thrust → jetowl_fc → loop 2 → IMU → /imu/data</text>
 <text x="41" y="1619" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed, over micro-ROS/UDP</text>
-<rect x="30" y="1647" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1647" width="880" height="146" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
 <rect x="30" y="1647" width="880" height="30" rx="8" fill="#F9E0E4"/>
 <rect x="30" y="1669" width="880" height="8" fill="#F9E0E4"/>
 <text x="41" y="1667" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8b · RF / GNSS link security (JetOwl)</text>
-<text x="41" y="1697" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/security/{rf_link,gnss} → link_security (detection only) → /jetowl/security/threat → flight_controller_node</text>
-<text x="41" y="1713" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   (GNSS attack → LAND, command link jammed and lost → RTH) → /jetowl/security/response → uav_state_estimator (stops fusing a</text>
-<text x="41" y="1729" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   distrusted receiver) → /jetowl/security/advice → jetowl_fc (/gps/fix NO_FIX for that receiver) → next epochs measured again</text>
-<text x="41" y="1745" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC only lowers GNSS trust; every flight decision stays on the Jetson (JetOwl_FlightControl</text>
-<text x="41" y="1761" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   docs/ARCHITECTURE.md §9, docs/SECURITY.md)</text>
-<rect x="30" y="1789" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="1789" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="1811" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="1809" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8c · Remote_UAV RTH button and missions</text>
-<text x="41" y="1839" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">remote → LoRa → jetowl_fc → /jetowl/status rc_rth_request → jetowl_bridge → flight/nav_command RTH (switch AUTO only);</text>
-<text x="41" y="1855" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /jetowl/mission/geo → geo_mission_node → mission/upload_waypoints → mission_planner_node → flight_controller_node → loop 4,</text>
-<text x="41" y="1871" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   progress back on /jetowl/mission/progress → remote</text>
-<text x="41" y="1887" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed through loop 4; the pilot's switch decides whether the Jetson flies (JetOwl_FlightControl docs/ARCHITECTURE.md</text>
-<text x="41" y="1903" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   §9)</text>
-<rect x="30" y="1931" width="880" height="98" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="1931" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="1953" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="1951" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8d · Photo downlink (data, not control)</text>
-<text x="41" y="1981" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/camera/request → snapshot_node → /jetowl/camera/jpeg → jetowl_fc → 2.4 GHz image slot → remote;</text>
-<text x="41" y="1997" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /jetowl/camera/fc_status (bitmap of chunks held) → snapshot_node resends the missing ones</text>
-<text x="41" y="2013" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed by acknowledgement (selective repeat, CRC-32)</text>
-<rect x="30" y="2041" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="2041" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="2063" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="2061" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8e · GNSS-free navigation and return to home</text>
-<text x="41" y="2091" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">ground_vo_node → /vo/twist → uav_state_estimator → /estimator/nav_health → flight_controller_node → flight/setpoint →</text>
-<text x="41" y="2107" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_trajectory_controller → /control/attitude_setpoint → jetowl_fc → … → /imu/data → uav_state_estimator →</text>
-<text x="41" y="2123" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /odometry/filtered → nav_map_node → /nav/return_path → flight_controller_node</text>
-<text x="41" y="2139" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. With GNSS distrusted, the camera + LPB40B velocity keeps the ENU estimate (and home) valid; a GNSS attack or</text>
-<text x="41" y="2155" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   lost fix with healthy navigation → RTH along the flown path, σ_h above its bound → LAND (ros2_gnss_denied_nav README)</text>
-<rect x="30" y="2183" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="2183" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="2205" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="2203" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8f · Terrain-referenced navigation</text>
-<text x="41" y="2233" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/range → terrain_nav_node → /trn/fix → uav_state_estimator → /odometry/filtered → flight_controller_node → … → jetowl_fc →</text>
-<text x="41" y="2249" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   vehicle → /range; and terrain_nav_node → /trn/trail_offset → nav_map_node → /nav/return_path → flight_controller_node</text>
-<text x="41" y="2265" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed over terrain with relief: the LPB40B profile matched against a DEM gives absolute horizontal fixes (χ²₂ gate in</text>
-<text x="41" y="2281" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   the ESKF), and matched against the self-map of the outbound leg moves the return path onto the flown ground. Flat ground</text>
-<text x="41" y="2297" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   gives no fix, by theorem (ros2_gnss_denied_nav docs/TRN_DESIGN.md). drag_inekf_node is a shadow estimator outside the loop</text>
-<rect x="30" y="2325" width="880" height="194" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="2325" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="2347" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="2345" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8g · Adaptive frequency hopping of the 2.4 GHz command link</text>
-<text x="41" y="2375" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc (per-channel slots, receptions, CRC errors, SNR, noise, GetRssiInst) → /jetowl/security/rf_chan → rf_interference (5</text>
-<text x="41" y="2391" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   s window, survivorship-corrected Rayleigh reference, binomial / energy / CRC tests at α/L, Transformer encoder (TensorRT</text>
-<text x="41" y="2407" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   FP16 engine, NumPy reference), output stage (Platt calibration and prior removal, HMM posterior filter with T_c and κ fitted</text>
-<text x="41" y="2423" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   by log score, Neyman–Pearson threshold on the posterior), planner max J(S) over hop sets of at least 15 channels with the</text>
-<text x="41" y="2439" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   anchor, dwell 3 s, leases + SPRT) → /jetowl/link/hop_advice → jetowl_fc guard (CRC, at least 15 channels, anchor; full set</text>
-<text x="41" y="2455" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   after 10 s without advice) → HOPMAP page → Remote_UAV → both ends hop on the new set at the same frame → per-channel PDR</text>
-<text x="41" y="2471" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   measured again</text>
-<text x="41" y="2487" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC executes, the Jetson decides; without the Jetson the link hops on the full set (protocol v4 behaviour).</text>
-<text x="41" y="2503" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   ros2_rf_spectrum README "Interference and adaptive hopping"</text>
-<rect x="30" y="2531" width="880" height="82" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="2531" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="2553" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="2551" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 9 · Relative altitude</text>
-<text x="41" y="2581" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">BMP280 → jetowl_fc → /baro/pressure (σ² = 1.44 Pa²) → ESKF → loop 3</text>
-<text x="41" y="2597" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. Previously there was no barometer source</text>
+<text x="41" y="1697" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/security/{rf_link,gnss} → rf_spectrum_ai_solution link security (detection only) → /jetowl/security/threat</text>
+<text x="41" y="1713" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   → flight_controller_node (GNSS attack → LAND, command link jammed and lost → RTH) → /jetowl/security/response →</text>
+<text x="41" y="1729" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_state_estimator (stops fusing a distrusted receiver) → /jetowl/security/advice → jetowl_fc (/gps/fix NO_FIX for that</text>
+<text x="41" y="1745" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   receiver) → next epochs measured again</text>
+<text x="41" y="1761" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC only lowers GNSS trust; every flight decision stays on the Jetson (JetOwl_FlightControl</text>
+<text x="41" y="1777" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   docs/ARCHITECTURE.md §9, docs/SECURITY.md)</text>
+<rect x="30" y="1805" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1805" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1827" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1825" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8c · Remote_UAV RTH button and missions</text>
+<text x="41" y="1855" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">remote → LoRa → jetowl_fc → /jetowl/status rc_rth_request → jetowl_bridge → flight/nav_command RTH (switch AUTO only);</text>
+<text x="41" y="1871" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /jetowl/mission/geo → geo_mission_node → mission/upload_waypoints → mission_planner_node → flight_controller_node → loop 4,</text>
+<text x="41" y="1887" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   progress back on /jetowl/mission/progress → remote</text>
+<text x="41" y="1903" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed through loop 4; the pilot's switch decides whether the Jetson flies (JetOwl_FlightControl docs/ARCHITECTURE.md</text>
+<text x="41" y="1919" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   §9)</text>
+<rect x="30" y="1947" width="880" height="98" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1947" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1969" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1967" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8d · Photo downlink (data, not control)</text>
+<text x="41" y="1997" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc → /jetowl/camera/request → snapshot_node → /jetowl/camera/jpeg → jetowl_fc → 2.4 GHz image slot → remote;</text>
+<text x="41" y="2013" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /jetowl/camera/fc_status (bitmap of chunks held) → snapshot_node resends the missing ones</text>
+<text x="41" y="2029" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed by acknowledgement (selective repeat, CRC-32)</text>
+<rect x="30" y="2057" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="2057" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="2079" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="2077" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8e · GNSS-free navigation and return to home</text>
+<text x="41" y="2107" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">ground_vo_node → /vo/twist → uav_state_estimator → /estimator/nav_health → flight_controller_node → flight/setpoint →</text>
+<text x="41" y="2123" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   uav_trajectory_controller → /control/attitude_setpoint → jetowl_fc → … → /imu/data → uav_state_estimator →</text>
+<text x="41" y="2139" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /odometry/filtered → nav_map_node → /nav/return_path → flight_controller_node</text>
+<text x="41" y="2155" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. With GNSS distrusted, the camera + LPB40B velocity keeps the ENU estimate (and home) valid; a GNSS attack or</text>
+<text x="41" y="2171" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   lost fix with healthy navigation → RTH along the flown path, σ_h above its bound → LAND (ros2_gnss_denied_nav README)</text>
+<rect x="30" y="2199" width="880" height="130" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="2199" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="2221" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="2219" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8f · Terrain-referenced navigation</text>
+<text x="41" y="2249" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/range → terrain_nav_node → /trn/fix → uav_state_estimator → /odometry/filtered → flight_controller_node → … → jetowl_fc →</text>
+<text x="41" y="2265" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   vehicle → /range; and terrain_nav_node → /trn/trail_offset → nav_map_node → /nav/return_path → flight_controller_node</text>
+<text x="41" y="2281" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed over terrain with relief: the LPB40B profile matched against a DEM gives absolute horizontal fixes (χ²₂ gate in</text>
+<text x="41" y="2297" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   the ESKF), and matched against the self-map of the outbound leg moves the return path onto the flown ground. Flat ground</text>
+<text x="41" y="2313" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   gives no fix, by theorem (ros2_gnss_denied_nav docs/TRN_DESIGN.md). drag_inekf_node is a shadow estimator outside the loop</text>
+<rect x="30" y="2341" width="880" height="194" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="2341" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="2363" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="2361" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8g · Adaptive frequency hopping of the 2.4 GHz command link</text>
+<text x="41" y="2391" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">jetowl_fc (per-channel slots, receptions, CRC errors, SNR, noise, GetRssiInst) → /jetowl/security/rf_chan →</text>
+<text x="41" y="2407" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   rf_spectrum_ai_solution interference stage (5 s window, survivorship-corrected Rayleigh reference, binomial / energy / CRC</text>
+<text x="41" y="2423" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   tests at α/L, Transformer encoder (TensorRT FP16 engine, NumPy reference), output stage (Platt calibration and prior</text>
+<text x="41" y="2439" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   removal, HMM posterior filter with T_c and κ fitted by log score, Neyman–Pearson threshold on the posterior), planner max</text>
+<text x="41" y="2455" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   J(S) over hop sets of at least 15 channels with the anchor, dwell 3 s, leases + SPRT, a probe held while the SDR stage sees</text>
+<text x="41" y="2471" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   energy on that channel) → /jetowl/link/hop_advice → jetowl_fc guard (CRC, at least 15 channels, anchor; full set after 10 s</text>
+<text x="41" y="2487" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   without advice) → HOPMAP page → Remote_UAV → both ends hop on the new set at the same frame → per-channel PDR measured again</text>
+<text x="41" y="2503" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. The FC executes, the Jetson decides; without the Jetson the link hops on the full set (protocol v4 behaviour).</text>
+<text x="41" y="2519" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   ros2_rf_spectrum_ai_solution README "Interference and adaptive hopping"</text>
+<rect x="30" y="2547" width="880" height="82" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="2547" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="2569" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="2567" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 9 · Relative altitude</text>
+<text x="41" y="2597" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">BMP280 → jetowl_fc → /baro/pressure (σ² = 1.44 Pa²) → ESKF → loop 3</text>
+<text x="41" y="2613" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed. Previously there was no barometer source</text>
 <rect x="960" y="1517" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
 <text x="976" y="1543" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
 <rect x="980" y="1557" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>

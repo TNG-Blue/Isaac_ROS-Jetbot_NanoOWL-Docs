@@ -59,7 +59,7 @@
 <text x="40" y="456" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ld19_node</text>
 <text x="40" y="471" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lpb40b_node</text>
 <text x="40" y="486" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_slam_node</text>
-<text x="40" y="501" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">+ 24 more</text>
+<text x="40" y="501" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">+ 25 more</text>
 <path d="M 320 467.5 L 350 467.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 467.5 L 740 467.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="350" y="527" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
@@ -345,14 +345,14 @@
 <text x="362" y="3316" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">rf_failsafe/active</text>
 <text x="362" y="3333" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Bool (transient local)</text>
 <rect x="30" y="3297" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="3316" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">failsafe_controller</text>
+<text x="40" y="3316" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 320 3324.0 L 350 3324.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 3324.0 L 740 3324.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="350" y="3365" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
 <text x="362" y="3384" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">rf_threat_alert</text>
-<text x="362" y="3401" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">String</text>
+<text x="362" y="3401" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">String (dashboards only)</text>
 <rect x="30" y="3365" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="3384" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">spectrum_analyzer_cuda</text>
+<text x="40" y="3384" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">rf_spectrum_ai_solution</text>
 <path d="M 320 3392.0 L 350 3392.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 3392.0 L 740 3392.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="350" y="3433" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>

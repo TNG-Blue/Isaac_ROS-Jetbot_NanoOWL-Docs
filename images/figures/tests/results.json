@@ -7679,54 +7679,160 @@
     "suites": 1,
     "suites_passed": 1
   },
-  "ROS2_RF_Spectrum": {
+  "ROS2_RF_Spectrum_AI_Solution": {
     "area": "ROS 2",
     "cases_failed": 0,
-    "cases_passed": 11,
-    "cases_skipped": 0,
+    "cases_passed": 165,
+    "cases_skipped": 3,
     "details": [
       {
         "cases": [
           {
-            "name": "test_sweep_band_uses_num_freq",
+            "name": "test_lengths_match_firmware",
             "status": "passed",
-            "time": 0.012
+            "time": 0.001
+          },
+          {
+            "name": "test_rf_golden",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_gnss_golden",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_wrong_length_or_version_refused",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_crc8_and_advice_golden",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_estimator_source_golden",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_rf_chan_golden",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_rf_chan_refusals",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_hop_advice_golden",
+            "status": "passed",
+            "time": 0.0
           }
         ],
         "checks": null,
         "failed": 0,
-        "name": "test_band_sweeper",
+        "name": "test_fc_layout",
         "ok": true,
-        "passed": 1,
-        "seconds": 0.012,
+        "passed": 9,
+        "seconds": 0.001,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "name": "test_classify_matches_analyzer_alert_text",
+            "name": "test_random_inputs_keep_the_size_invariant_and_the_dwell_time",
+            "status": "passed",
+            "time": 0.265
+          },
+          {
+            "name": "test_confirmation_objective_and_anchor",
             "status": "passed",
             "time": 0.0
           },
           {
-            "name": "test_jamming_returns_home_spoofing_lands",
+            "name": "test_lease_then_sprt_accepts_a_clean_probe",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_sprt_rejects_a_bad_probe_and_doubles_the_lease",
+            "status": "passed",
+            "time": 0.028
+          },
+          {
+            "name": "test_more_bad_channels_than_the_budget_backs_off",
+            "status": "passed",
+            "time": 0.163
+          },
+          {
+            "name": "test_band_hint_when_no_set_is_good_enough",
             "status": "passed",
             "time": 0.0
           },
           {
-            "name": "test_latched_until_reset",
+            "name": "test_sixteen_channel_plan_allows_one_exclusion",
             "status": "passed",
             "time": 0.0
           },
           {
-            "name": "test_unknown_alert_is_conservative_and_actions_validated",
+            "name": "test_sdr_evidence_defers_a_due_probe_and_reports_it_once",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "test_sdr_deferral_is_capped_at_the_longest_lease",
+            "status": "passed",
+            "time": 0.016
+          },
+          {
+            "name": "test_sdr_evidence_on_other_channels_or_none_changes_nothing",
+            "status": "passed",
+            "time": 0.005
+          },
+          {
+            "name": "test_sdr_evidence_never_excludes_and_keeps_the_invariants_on_random_input",
+            "status": "passed",
+            "time": 0.779
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_hop_planner",
+        "ok": true,
+        "passed": 11,
+        "seconds": 1.261,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_golden_permutation_and_channels",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_full_set_is_plain_permutation",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_validity_rules",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_uniform_load_and_unchanged_slots",
             "status": "passed",
             "time": 0.001
           }
         ],
         "checks": null,
         "failed": 0,
-        "name": "test_failsafe_policy",
+        "name": "test_hopset",
         "ok": true,
         "passed": 4,
         "seconds": 0.001,
@@ -7735,72 +7841,894 @@
       {
         "cases": [
           {
-            "name": "test_next_band_cycles_through_bands",
+            "name": "test_clean_band_changes_nothing",
             "status": "passed",
-            "time": 0.0
+            "time": 1.059
+          },
+          {
+            "name": "test_wifi_raises_the_command_pdr",
+            "status": "passed",
+            "time": 1.047
+          },
+          {
+            "name": "test_two_tones_removed",
+            "status": "passed",
+            "time": 0.253
+          },
+          {
+            "name": "test_barrage_is_reported_not_chased",
+            "status": "passed",
+            "time": 0.485
+          },
+          {
+            "name": "test_advice_is_what_the_fc_accepts",
+            "status": "passed",
+            "time": 0.426
           }
         ],
         "checks": null,
         "failed": 0,
-        "name": "test_frequency_hopping",
+        "name": "test_interference_closed_loop",
         "ok": true,
-        "passed": 1,
-        "seconds": 0.0,
+        "passed": 5,
+        "seconds": 3.27,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "name": "test_detect_replay_true_when_duplicate_in_window",
+            "name": "test_fewer_hop_channels_after_an_exclusion_does_not_crash",
             "status": "passed",
-            "time": 0.0
+            "time": 0.024
           },
           {
-            "name": "test_detect_replay_false_when_duplicate_outside_window",
+            "name": "test_new_anchor_withdraws_the_old_hop_map_until_the_new_plan_is_evaluated",
+            "status": "passed",
+            "time": 0.024
+          },
+          {
+            "name": "test_confidence_is_the_posterior_that_excluded_the_channel",
+            "status": "passed",
+            "time": 0.09
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_interference_detector",
+        "ok": true,
+        "passed": 3,
+        "seconds": 0.138,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_prediction_is_the_exact_resampling_chain[pi0]",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_prediction_is_the_exact_resampling_chain[pi1]",
             "status": "passed",
             "time": 0.001
           },
           {
-            "name": "test_detect_replay_with_unique_frames",
+            "name": "test_overlap_weight_counts_every_block_once",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "test_evidence_weight_scales_with_kappa_and_never_exceeds_one_window",
             "status": "passed",
             "time": 0.0
+          },
+          {
+            "name": "test_temporal_fit_recovers_the_model_and_matches_the_filter",
+            "status": "passed",
+            "time": 8.028
+          },
+          {
+            "name": "test_unobserved_channel_relaxes_to_the_prior",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_log_odds_stay_bounded",
+            "status": "passed",
+            "time": 0.029
+          },
+          {
+            "name": "test_an_output_equal_to_the_prior_carries_no_evidence",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_platt_and_temperature_fits_recover_the_truth",
+            "status": "passed",
+            "time": 0.358
+          },
+          {
+            "name": "test_neyman_pearson_threshold_sets_the_false_alarm_rate",
+            "status": "passed",
+            "time": 0.108
+          },
+          {
+            "name": "test_fc_reboot_restarts_the_filter",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_parameters_travel_with_the_model_file",
+            "status": "passed",
+            "time": 0.009
+          },
+          {
+            "name": "test_detector_reports_the_posterior_and_keeps_it_across_the_engine_hand_over",
+            "status": "passed",
+            "time": 0.144
           }
         ],
         "checks": null,
         "failed": 0,
-        "name": "test_replay_detector",
+        "name": "test_interference_posterior",
         "ok": true,
-        "passed": 3,
-        "seconds": 0.001,
+        "passed": 13,
+        "seconds": 8.684,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "name": "test_decode_strong_signal",
+            "name": "test_scaled_e1[0.01]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_scaled_e1[0.5]",
             "status": "passed",
             "time": 0.0
           },
           {
-            "name": "test_decode_weak_signal",
+            "name": "test_scaled_e1[1.0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_scaled_e1[2.0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_scaled_e1[5.0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_scaled_e1[20.0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_scaled_e1[100.0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_survivorship_corrected_rayleigh_reference[0.02]",
+            "status": "passed",
+            "time": 0.006
+          },
+          {
+            "name": "test_survivorship_corrected_rayleigh_reference[0.1]",
+            "status": "passed",
+            "time": 0.006
+          },
+          {
+            "name": "test_survivorship_corrected_rayleigh_reference[0.5]",
+            "status": "passed",
+            "time": 0.007
+          },
+          {
+            "name": "test_survivorship_corrected_rayleigh_reference[1.0]",
+            "status": "passed",
+            "time": 0.008
+          },
+          {
+            "name": "test_clean_band_raises_nothing",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_strong_interferer_is_interfered_not_fading",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_deficit_without_energy_is_fading",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_clean_synthetic_windows_false_alarm_rate",
+            "status": "passed",
+            "time": 1.456
+          },
+          {
+            "name": "test_window_drops_old_blocks_and_resets_on_fc_reboot",
             "status": "passed",
             "time": 0.0
           }
         ],
         "checks": null,
         "failed": 0,
-        "name": "test_signal_decoder",
+        "name": "test_interference_stats",
         "ok": true,
-        "passed": 2,
-        "seconds": 0.0,
+        "passed": 16,
+        "seconds": 1.49,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_gradient_matches_central_differences",
+            "status": "passed",
+            "time": 1.211
+          },
+          {
+            "name": "test_positional_encoding_is_a_rotation_of_relative_position",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_without_positions_the_encoder_is_permutation_equivariant",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "test_any_number_of_channels_up_to_the_table",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_learns_and_neyman_pearson_threshold",
+            "status": "passed",
+            "time": 9.259
+          },
+          {
+            "name": "test_onnx_graph_equals_the_numpy_model",
+            "status": "skipped",
+            "time": 0.001
+          },
+          {
+            "name": "test_engine_fallback_keeps_the_reference",
+            "status": "passed",
+            "time": 0.007
+          },
+          {
+            "name": "test_shipped_model",
+            "status": "passed",
+            "time": 0.047
+          },
+          {
+            "name": "test_layer_norm_nodes_have_the_names_the_build_constrains",
+            "status": "skipped",
+            "time": 0.002
+          },
+          {
+            "name": "test_engine_acceptance_quantities",
+            "status": "passed",
+            "time": 0.079
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_interference_transformer",
+        "ok": true,
+        "passed": 8,
+        "seconds": 10.613,
+        "skipped": 2
+      },
+      {
+        "cases": [
+          {
+            "name": "test_engine_current_needs_record_version_and_graph",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_build_or_load_builds_once_then_reuses",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_refused_or_failed_engine_is_deleted_and_reference_kept",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_missing_cupy_keeps_a_valid_engine",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_without_tensorrt_or_onnx_the_reference_serves",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_background_build_hands_the_engine_to_the_detector",
+            "status": "passed",
+            "time": 0.003
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_interference_trt_build",
+        "ok": true,
+        "passed": 6,
+        "seconds": 0.009,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_rf_jamming_is_confirmed_and_held",
+            "status": "passed",
+            "time": 0.032
+          },
+          {
+            "name": "test_remote_switched_off_is_not_jamming",
+            "status": "passed",
+            "time": 0.024
+          },
+          {
+            "name": "test_gnss_spoofing_marks_both_receivers",
+            "status": "passed",
+            "time": 0.004
+          },
+          {
+            "name": "test_with_network_clean_link_stays_quiet",
+            "status": "passed",
+            "time": 0.052
+          },
+          {
+            "name": "test_network_sees_one_token_per_renewed_window_and_the_last_16",
+            "status": "passed",
+            "time": 0.03
+          },
+          {
+            "name": "test_negative_k_confirm_is_refused",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_fc_reboot_is_not_a_utc_jump",
+            "status": "passed",
+            "time": 0.006
+          },
+          {
+            "name": "test_stale_dead_reckoning_is_not_spoofing",
+            "status": "passed",
+            "time": 0.007
+          },
+          {
+            "name": "test_fc_reboot_or_feed_gap_restarts_the_token_stream",
+            "status": "passed",
+            "time": 0.029
+          },
+          {
+            "name": "test_gnss_one_off_evidence_enters_exactly_one_token",
+            "status": "passed",
+            "time": 0.066
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_link_detector",
+        "ok": true,
+        "passed": 10,
+        "seconds": 0.25,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_gradient_matches_finite_differences",
+            "status": "passed",
+            "time": 0.008
+          },
+          {
+            "name": "test_learns_a_separable_multilabel_problem",
+            "status": "passed",
+            "time": 0.085
+          },
+          {
+            "name": "test_missing_model_file_gives_none",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_link_mlp",
+        "ok": true,
+        "passed": 3,
+        "seconds": 0.093,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_binomial_and_poisson_closed_forms",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_rayleigh_arrival_probability",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_chi2_wilson_hilferty_close_to_tables",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_inject_threshold",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_jamming_vs_silent_transmitter",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_reactive_jamming_by_crc_excess",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_noise_rise_rule",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_inject_and_replay_rules",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_gnss_rules",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_displacement_and_utc_wrap",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_benign_false_alarm_rate_of_the_rules",
+            "status": "passed",
+            "time": 20.399
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_link_rules",
+        "ok": true,
+        "passed": 11,
+        "seconds": 20.399,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_streams_are_finite_and_labelled_0_1",
+            "status": "passed",
+            "time": 0.64
+          },
+          {
+            "name": "test_benign_streams_carry_no_attack_and_rare_rule_hits",
+            "status": "passed",
+            "time": 1.013
+          },
+          {
+            "name": "test_attacks_persist_and_a_spoofer_stays",
+            "status": "passed",
+            "time": 5.568
+          },
+          {
+            "name": "test_benign_episode_arrivals_are_poisson_at_the_stated_rate",
+            "status": "passed",
+            "time": 0.03
+          },
+          {
+            "name": "test_shadowing_is_gauss_markov_with_the_drawn_sigma_and_correlation",
+            "status": "passed",
+            "time": 2.199
+          },
+          {
+            "name": "test_confirm_requires_k_consecutive_tokens",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_episodes_count_new_confirmations_outside_the_hold",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_onset_delays_skip_episodes_that_began_before_the_stream",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_link_seq_synth",
+        "ok": true,
+        "passed": 8,
+        "seconds": 9.452,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_gradient_matches_finite_differences",
+            "status": "passed",
+            "time": 1.024
+          },
+          {
+            "name": "test_output_at_t_depends_only_on_tokens_up_to_t",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_stream_outputs_equal_the_window_outputs_of_the_detector",
+            "status": "passed",
+            "time": 0.015
+          },
+          {
+            "name": "test_temporal_context_beats_the_one_token_bayes_bound",
+            "status": "passed",
+            "time": 1.532
+          },
+          {
+            "name": "test_save_load_round_trip",
+            "status": "passed",
+            "time": 0.005
+          },
+          {
+            "name": "test_shipped_model_matches_the_feature_vector_and_its_self_test",
+            "status": "passed",
+            "time": 0.003
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_link_transformer",
+        "ok": true,
+        "passed": 6,
+        "seconds": 2.581,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_shared_values_reach_every_stage",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_jam_size_follows_the_planner_size_invariant",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_sdr_follows_the_fc_plan_and_keeps_its_baseline",
+            "status": "passed",
+            "time": 0.05
+          },
+          {
+            "name": "test_plan_change_while_learning_keeps_the_partial_baseline",
+            "status": "passed",
+            "time": 0.004
+          },
+          {
+            "name": "test_unusable_header_plan_is_refused_and_counted",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_sdr_evidence_needs_a_fresh_evaluated_frame_on_the_same_plan",
+            "status": "passed",
+            "time": 0.044
+          },
+          {
+            "name": "test_probe_of_an_excluded_channel_waits_while_the_sdr_sees_energy_on_it",
+            "status": "passed",
+            "time": 0.291
+          },
+          {
+            "name": "test_sdr_jam_reaches_the_threat_report_in_process",
+            "status": "passed",
+            "time": 0.048
+          },
+          {
+            "name": "test_no_sdr_stage_publishes_no_sdr_report",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_health_is_stale_without_inputs_and_ok_with_them",
+            "status": "passed",
+            "time": 0.076
+          },
+          {
+            "name": "test_refused_fc_messages_do_not_count_as_received",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_health_reports_learning_and_all_rejected_periods",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_bad_blocks_give_no_decision[data0-odd]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_bad_blocks_give_no_decision[data1-fft_size]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_bad_blocks_give_no_decision[data2-NaN]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_bad_blocks_give_no_decision[data3-all-zero]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_clipped_block_is_shown_but_neither_learned_nor_evaluated",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_interference_config_is_not_mutated_by_resolution",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_pipeline",
+        "ok": true,
+        "passed": 18,
+        "seconds": 0.525,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_parameter_file_matches_the_declared_parameters",
+            "status": "passed",
+            "time": 0.007
+          },
+          {
+            "name": "test_launch_overrides_name_declared_parameters",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_one_executable",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_node_turns_the_fc_feed_into_valid_advice",
+            "status": "skipped",
+            "time": 0.001
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_rf_spectrum_ai_solution_node",
+        "ok": true,
+        "passed": 3,
+        "seconds": 0.01,
+        "skipped": 1
+      },
+      {
+        "cases": [
+          {
+            "name": "test_tail_is_the_f_and_chi2_tail[16-3200-2.4]",
+            "status": "passed",
+            "time": 0.396
+          },
+          {
+            "name": "test_tail_is_the_f_and_chi2_tail[16-inf-2.4]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_tail_is_the_f_and_chi2_tail[1-50-5.0]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_tail_is_the_f_and_chi2_tail[4-200-3.0]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_tail_is_the_f_and_chi2_tail[16-160-1.3]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_tail_limit_and_monotone",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_threshold_inverts_the_tail_and_matches_chi2_quantile",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "test_tail_against_monte_carlo",
+            "status": "passed",
+            "time": 0.023
+          },
+          {
+            "name": "test_frame_alpha_meets_the_budget_and_is_the_largest",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_welch_psd_level_and_chi2_spread",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_tone_power_and_calibration_round_trip",
+            "status": "passed",
+            "time": 0.004
+          },
+          {
+            "name": "test_coverage_and_jam_size",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_noise_only_false_alarms_within_bonferroni_bound",
+            "status": "passed",
+            "time": 1.004
+          },
+          {
+            "name": "test_wideband_jammer_confirmed_after_k_frames_narrowband_is_not_a_jam",
+            "status": "passed",
+            "time": 0.064
+          },
+          {
+            "name": "test_partial_coverage_never_declares_a_jam",
+            "status": "passed",
+            "time": 0.057
+          },
+          {
+            "name": "test_rate_gate_bound_and_skipped_frames",
+            "status": "passed",
+            "time": 0.004
+          },
+          {
+            "name": "test_bad_input_gives_no_decision",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_frame_layout_round_trip_and_refusals",
+            "status": "passed",
+            "time": 0.055
+          },
+          {
+            "name": "test_baseline_save_load",
+            "status": "passed",
+            "time": 0.058
+          },
+          {
+            "name": "test_spectrum_db_calibration_offset",
+            "status": "passed",
+            "time": 0.002
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_sdr_cfar",
+        "ok": true,
+        "passed": 20,
+        "seconds": 1.681,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_defaults_are_the_stated_requirements",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_no_frame_is_stale_without_jam",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_jam_held_for_hold_s_after_the_last_confirmation",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_stale_analyser_keeps_the_hold_but_reports_stale",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_learning_and_blind_status",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_default_report_is_decodable",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_seq_increments_every_report",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_golden_vector_and_round_trip",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_refusals_match_decode_sdr_threat",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_analyser_to_threat_message_chain",
+            "status": "passed",
+            "time": 0.181
+          },
+          {
+            "name": "test_node_commands_nothing",
+            "status": "passed",
+            "time": 0.001
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_sdr_threat",
+        "ok": true,
+        "passed": 11,
+        "seconds": 0.182,
         "skipped": 0
       }
     ],
     "kind": "pytest",
     "not_run": "",
-    "seconds": 0.014,
-    "suites": 5,
-    "suites_passed": 5
+    "seconds": 60.64,
+    "suites": 18,
+    "suites_passed": 18
   },
   "ROS2_Stereo": {
     "area": "ROS 2",
