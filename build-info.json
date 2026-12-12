@@ -1,11 +1,11 @@
 {
-  "build_time": "2026-12-10T14:48:45Z",
+  "build_time": "2026-12-12T09:36:00Z",
   "source_repository": "TNG-Blue/Isaac_ROS-Jetbot_NanoOWL",
   "source_branch": "master",
-  "source_commit": "2f1ccac82d7bbf4ce2196c5e099859446c08e792",
-  "commit_message": "Merge pull request #145 from TNG-Blue/claude/ros2-control-flight-controller-77v0c0\n\nfeat(mission): NanoOWL target search, shared geofence",
-  "workflow_run_id": "48571977101",
-  "workflow_run_number": "173",
+  "source_commit": "6fbdfff6d37ca695372c6041bc5428fa6265aefc",
+  "commit_message": "Merge pull request #146 from TNG-Blue/claude/charming-mayer-hkk7z4\n\ndocs(control): design landing, BMS, ground effect",
+  "workflow_run_id": "48958432143",
+  "workflow_run_number": "175",
   "python_version": "3.10",
   "mkdocs_version": "9.7.7",
   "deployment_type": "automatic_push",
@@ -13,6 +13,6 @@
   "triggered_by": "TNG-Blue",
   "filtered_content": true,
   "excluded_directories": ["flowcharts", "datasheet"],
-  "svg_count": 140,
+  "svg_count": 120,
   "git_lfs_enabled": true
 }

@@ -99,7 +99,7 @@
 <rect x="350" y="845" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
 <text x="362" y="864" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/tracked/markers</text>
 <rect x="30" y="845" width="290" height="46" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="864" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">object_tracker_node</text>
+<text x="40" y="864" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_ai_solution (object_tracker)</text>
 <path d="M 320 868.0 L 350 868.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 868.0 L 740 868.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="350" y="905" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>

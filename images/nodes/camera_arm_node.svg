@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="964" viewBox="0 0 1920 964" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="979" viewBox="0 0 1920 979" font-family="Helvetica, Arial, sans-serif">
 <title>camera_arm_node — ROS 2 node diagram</title>
 <defs>
 <marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
 <marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
 </defs>
-<rect width="1920" height="964" fill="#FFFFFF"/>
+<rect width="1920" height="979" fill="#FFFFFF"/>
 <text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">camera_arm_node</text>
 <text x="30" y="76" font-size="15" fill="#555555" text-anchor="start" font-weight="normal">ros2_jetbot_actuator · ROS2_Jetbot_NanoOWL_Actuator)</text>
 <text x="30" y="100" font-size="12.5" fill="#777777" text-anchor="start" font-weight="normal">Inputs on the left, outputs on the right · topics as chips, services in magenta, topics without a publisher dashed red · links of a closed loop in red · wiring from the System Node Graph</text>
 <text x="350" y="136" font-size="13" fill="#334155" text-anchor="start" font-weight="bold">Subscribes · serves · receives</text>
 <text x="1240" y="136" font-size="13" fill="#334155" text-anchor="start" font-weight="bold">Publishes · calls · sends</text>
-<rect x="740" y="150" width="440" height="460" rx="12" fill="#E6F4DE" stroke="#4E8A2E" stroke-width="2.2"/>
+<rect x="740" y="150" width="440" height="475" rx="12" fill="#E6F4DE" stroke="#4E8A2E" stroke-width="2.2"/>
 <text x="754" y="178" font-size="16" fill="#1E3A10" text-anchor="start" font-weight="bold">camera_arm_node</text>
 <text x="754" y="218" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">CUDA multi-start IK · IMU horizon hold · gaze tracking</text>
 <text x="754" y="234" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   (SIMC PI)</text>
@@ -27,52 +27,53 @@
 <text x="40" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">panorama_node</text>
 <path d="M 320 184.5 L 350 184.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 184.5 L 740 184.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="350" y="233" width="330" height="61" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
+<rect x="350" y="233" width="330" height="76" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
 <text x="362" y="252" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/camera_arm/look_at · aim_at</text>
 <text x="362" y="269" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">PointStamped</text>
-<rect x="30" y="233" width="290" height="61" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<rect x="30" y="233" width="290" height="76" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <text x="40" y="252" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">arm_look_at_node</text>
 <text x="40" y="267" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">mission_planner_node</text>
-<text x="40" y="282" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_arm_pointing_node</text>
-<path d="M 320 263.5 L 350 263.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
-<path d="M 680 263.5 L 740 263.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
-<rect x="350" y="308" width="330" height="76" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
-<text x="362" y="327" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/object_detections</text>
-<text x="362" y="344" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Detection2DArray</text>
-<text x="362" y="359" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ gaze tracking</text>
-<rect x="30" y="308" width="290" height="76" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="327" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">yolov5_decoder_node</text>
-<text x="40" y="342" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_decoder_node</text>
-<text x="40" y="357" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">nano_owl_decoder_node</text>
-<text x="40" y="372" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_detector_node</text>
-<path d="M 320 346.0 L 350 346.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<path d="M 680 346.0 L 740 346.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="350" y="398" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
-<text x="362" y="417" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">camera_arm/joint_command · target_pose ·</text>
-<text x="362" y="434" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   target_point · jog · step</text>
-<text x="362" y="449" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">JointState · PoseStamped · PointStamped ·</text>
-<text x="362" y="464" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   Twist (operator)</text>
-<rect x="30" y="398" width="290" height="84" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="40" y="417" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
-<path d="M 320 440.0 L 350 440.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<path d="M 680 440.0 L 740 440.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="30" y="496" width="290" height="46" rx="8" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
-<text x="40" y="515" font-size="12" fill="#2A1A4A" text-anchor="start" font-weight="normal">PCA9685 → 6 servos · MPU-6050 on the</text>
-<text x="40" y="530" font-size="12" fill="#2A1A4A" text-anchor="start" font-weight="normal">   camera plate</text>
-<path d="M 320 519.0 L 740 519.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<text x="515.0" y="512.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">I²C: servo PWM · IMU</text>
-<rect x="350" y="556" width="330" height="54" rx="4" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.2"/>
-<text x="362" y="575" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">camera_arm/horizon_hold · tracking (SetBool)</text>
-<text x="362" y="592" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">+ Trigger services</text>
-<rect x="30" y="556" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="40" y="575" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">(no other client)</text>
-<path d="M 320 583.0 L 350 583.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
-<path d="M 680 583.0 L 740 583.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<text x="40" y="282" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_ai_solution</text>
+<text x="40" y="297" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">   (isaac_ros_arm_pointing)</text>
+<path d="M 320 271.0 L 350 271.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<path d="M 680 271.0 L 740 271.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<rect x="350" y="323" width="330" height="76" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="342" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/object_detections</text>
+<text x="362" y="359" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Detection2DArray</text>
+<text x="362" y="374" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ gaze tracking</text>
+<rect x="30" y="323" width="290" height="76" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="40" y="342" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">yolov5_decoder_node</text>
+<text x="40" y="357" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_decoder_node</text>
+<text x="40" y="372" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">nano_owl_decoder_node</text>
+<text x="40" y="387" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_detector_node</text>
+<path d="M 320 361.0 L 350 361.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 361.0 L 740 361.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="413" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="362" y="432" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">camera_arm/joint_command · target_pose ·</text>
+<text x="362" y="449" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   target_point · jog · step</text>
+<text x="362" y="464" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">JointState · PoseStamped · PointStamped ·</text>
+<text x="362" y="479" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   Twist (operator)</text>
+<rect x="30" y="413" width="290" height="84" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="432" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
+<path d="M 320 455.0 L 350 455.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 455.0 L 740 455.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="30" y="511" width="290" height="46" rx="8" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
+<text x="40" y="530" font-size="12" fill="#2A1A4A" text-anchor="start" font-weight="normal">PCA9685 → 6 servos · MPU-6050 on the</text>
+<text x="40" y="545" font-size="12" fill="#2A1A4A" text-anchor="start" font-weight="normal">   camera plate</text>
+<path d="M 320 534.0 L 740 534.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<text x="515.0" y="527.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">I²C: servo PWM · IMU</text>
+<rect x="350" y="571" width="330" height="54" rx="4" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.2"/>
+<text x="362" y="590" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">camera_arm/horizon_hold · tracking (SetBool)</text>
+<text x="362" y="607" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">+ Trigger services</text>
+<rect x="30" y="571" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="590" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">(no other client)</text>
+<path d="M 320 598.0 L 350 598.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<path d="M 680 598.0 L 740 598.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
 <rect x="1240" y="150" width="330" height="61" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
 <text x="1252" y="169" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/diagnostics</text>
 <text x="1252" y="186" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DiagnosticArray ← every 📊 node</text>
 <rect x="1600" y="150" width="290" height="61" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="1610" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">pipeline_coordinator_node</text>
+<text x="1610" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_ai_solution (pipeline_coordinator)</text>
 <text x="1610" y="184" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_monitoring_py</text>
 <text x="1610" y="199" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_dashboard_node</text>
 <path d="M 1180 180.5 L 1240 180.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
@@ -88,47 +89,47 @@
 <text x="1610" y="357" font-size="12" fill="#2A1A4A" text-anchor="start" font-weight="normal">   camera plate</text>
 <path d="M 1180 346.0 L 1600 346.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <text x="1405.0" y="339.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">I²C: servo PWM · IMU</text>
-<text x="30" y="640" font-size="14" fill="#C8364A" text-anchor="start" font-weight="bold">Closed loops through this node (System Node Graph, section 2)</text>
-<rect x="30" y="650" width="880" height="98" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="650" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="672" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="670" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 6a · Camera arm gaze</text>
-<text x="41" y="700" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">2 × IMX477 → panorama_node → detector → object_detections → arm_look_at_node → /camera_arm/look_at → camera_arm_node (IK, SIMC</text>
-<text x="41" y="716" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   PI on the detection offset) → PCA9685 servos → camera moves → detection moves; MPU-6050 → horizon hold</text>
-<text x="41" y="732" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the image and on the plate IMU</text>
-<rect x="30" y="760" width="880" height="162" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
-<rect x="30" y="760" width="880" height="30" rx="8" fill="#F9E0E4"/>
-<rect x="30" y="782" width="880" height="8" fill="#F9E0E4"/>
-<text x="41" y="780" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8h · NanoOWL target search (search.enabled)</text>
-<text x="41" y="810" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">mission_planner_node lays the sweep from the camera footprint → flight/waypoints → flight_controller_node → loop 4 → vehicle</text>
-<text x="41" y="826" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   moves; mission_planner_node → /camera_arm/aim_at (search pose) → camera_arm_node; camera → nano_owl_detector_node (prompts</text>
-<text x="41" y="842" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   on input_query from the planner) → output_detections → mission_planner_node (geolocation with /range and /odometry/filtered,</text>
-<text x="41" y="858" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   Schmidt–Kalman tracker, GNN, M-of-N) → confirmed target → orbit waypoints → loop 4 → the camera sees the same ground again</text>
-<text x="41" y="874" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the image and on the estimated pose: later looks and the orbit re-observe each target before</text>
-<text x="41" y="890" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   search/target_report. The planner commands only waypoints and an aim point; no usable detector frame for detector_timeout_s</text>
-<text x="41" y="906" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   (2 s) on a search leg → return home, rtl_on_detector_loss (ros2_mission_planner README "Target search with NanoOWL")</text>
-<rect x="960" y="630" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
-<text x="976" y="656" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
-<rect x="980" y="670" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="1020" y="684" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">ROS 2 node</text>
-<rect x="980" y="700" width="30" height="18" rx="4" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.4"/>
-<text x="1020" y="714" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">MCU firmware (micro-ROS)</text>
-<rect x="980" y="730" width="30" height="18" rx="4" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
-<text x="1020" y="744" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Non-ROS process</text>
-<rect x="980" y="760" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1020" y="774" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">External / planned (dashed)</text>
-<rect x="980" y="790" width="30" height="18" rx="4" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.4"/>
-<text x="1020" y="804" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Hardware, topic as neighbour</text>
-<rect x="1390" y="670" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
-<text x="1430" y="684" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic</text>
-<rect x="1390" y="700" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="5 3"/>
-<text x="1430" y="714" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic without publisher</text>
-<rect x="1390" y="730" width="30" height="18" rx="3" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
-<text x="1430" y="744" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Service</text>
-<path d="M 1390 768 L 1420 768" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<text x="1430" y="772" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Data / command link (dashed: service, optional)</text>
-<path d="M 1390 798 L 1420 798" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
-<text x="1430" y="802" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Link of a closed loop</text>
-<rect x="1399" y="818" width="12" height="12" fill="#4E8A2E"/>
-<text x="1430" y="829" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Pod pinned to Jetson #1 (master)</text>
+<text x="30" y="655" font-size="14" fill="#C8364A" text-anchor="start" font-weight="bold">Closed loops through this node (System Node Graph, section 2)</text>
+<rect x="30" y="665" width="880" height="98" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="665" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="687" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="685" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 6a · Camera arm gaze</text>
+<text x="41" y="715" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">2 × IMX477 → panorama_node → detector → object_detections → arm_look_at_node → /camera_arm/look_at → camera_arm_node (IK, SIMC</text>
+<text x="41" y="731" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   PI on the detection offset) → PCA9685 servos → camera moves → detection moves; MPU-6050 → horizon hold</text>
+<text x="41" y="747" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the image and on the plate IMU</text>
+<rect x="30" y="775" width="880" height="162" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="775" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="797" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="795" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 8h · NanoOWL target search (search.enabled)</text>
+<text x="41" y="825" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">mission_planner_node lays the sweep from the camera footprint → flight/waypoints → flight_controller_node → loop 4 → vehicle</text>
+<text x="41" y="841" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   moves; mission_planner_node → /camera_arm/aim_at (search pose) → camera_arm_node; camera → nano_owl_detector_node (prompts</text>
+<text x="41" y="857" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   on input_query from the planner) → output_detections → mission_planner_node (geolocation with /range and /odometry/filtered,</text>
+<text x="41" y="873" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   Schmidt–Kalman tracker, GNN, M-of-N) → confirmed target → orbit waypoints → loop 4 → the camera sees the same ground again</text>
+<text x="41" y="889" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the image and on the estimated pose: later looks and the orbit re-observe each target before</text>
+<text x="41" y="905" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   search/target_report. The planner commands only waypoints and an aim point; no usable detector frame for detector_timeout_s</text>
+<text x="41" y="921" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   (2 s) on a search leg → return home, rtl_on_detector_loss (ros2_mission_planner README "Target search with NanoOWL")</text>
+<rect x="960" y="645" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="976" y="671" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
+<rect x="980" y="685" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1020" y="699" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">ROS 2 node</text>
+<rect x="980" y="715" width="30" height="18" rx="4" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.4"/>
+<text x="1020" y="729" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">MCU firmware (micro-ROS)</text>
+<rect x="980" y="745" width="30" height="18" rx="4" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
+<text x="1020" y="759" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Non-ROS process</text>
+<rect x="980" y="775" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1020" y="789" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">External / planned (dashed)</text>
+<rect x="980" y="805" width="30" height="18" rx="4" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.4"/>
+<text x="1020" y="819" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Hardware, topic as neighbour</text>
+<rect x="1390" y="685" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="1430" y="699" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic</text>
+<rect x="1390" y="715" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1430" y="729" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic without publisher</text>
+<rect x="1390" y="745" width="30" height="18" rx="3" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
+<text x="1430" y="759" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Service</text>
+<path d="M 1390 783 L 1420 783" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<text x="1430" y="787" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Data / command link (dashed: service, optional)</text>
+<path d="M 1390 813 L 1420 813" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<text x="1430" y="817" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Link of a closed loop</text>
+<rect x="1399" y="833" width="12" height="12" fill="#4E8A2E"/>
+<text x="1430" y="844" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Pod pinned to Jetson #1 (master)</text>
 </svg>

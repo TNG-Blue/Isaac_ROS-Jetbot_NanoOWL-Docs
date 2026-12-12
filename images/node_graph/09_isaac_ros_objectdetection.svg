@@ -186,47 +186,47 @@
 <circle cx="363.0" cy="592.0" r="8" fill="#4E8A2E"/>
 <text x="363.0" y="596.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">4</text>
 <text x="376.0" y="596.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from ros2_jetowl_bridge</text>
-<rect x="1228.0" y="887.0" width="176.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1240.0" y="908.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">bevfusion_node</text>
+<rect x="1228.0" y="887.0" width="186.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1240.0" y="908.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">bevfusion</text>
 <circle cx="1249.0" cy="917.0" r="8" fill="#4E8A2E"/>
 <text x="1249.0" y="921.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="1262.0" y="921.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · full pipeline</text>
-<rect x="3391.0" y="294.0" width="176.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="3403.0" y="315.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">bevfusion_node</text>
+<text x="1262.0" y="921.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · default stages</text>
+<rect x="3391.0" y="294.0" width="186.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="3403.0" y="315.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">bevfusion</text>
 <circle cx="3412.0" cy="324.0" r="8" fill="#4E8A2E"/>
 <text x="3412.0" y="328.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="3425.0" y="328.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · full pipeline</text>
-<rect x="3035.0" y="609.0" width="232.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="3047.0" y="630.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_fusion_node</text>
+<text x="3425.0" y="328.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · default stages</text>
+<rect x="3035.0" y="609.0" width="196.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="3047.0" y="630.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_fusion</text>
 <circle cx="3056.0" cy="639.0" r="8" fill="#4E8A2E"/>
 <text x="3056.0" y="643.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
 <text x="3069.0" y="643.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · semantic fusion</text>
-<rect x="3035.0" y="360.0" width="232.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="3047.0" y="381.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_fusion_node</text>
-<text x="3047.0" y="397.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_arm_pointing_node</text>
+<rect x="3035.0" y="360.0" width="196.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="3047.0" y="381.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_fusion</text>
+<text x="3047.0" y="397.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_arm_pointing</text>
 <circle cx="3056.0" cy="406.0" r="8" fill="#4E8A2E"/>
 <text x="3056.0" y="410.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
 <text x="3069.0" y="410.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · semantic fusion</text>
-<rect x="872.0" y="636.0" width="239.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="884.0" y="657.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_overlay_node</text>
+<rect x="872.0" y="636.0" width="202.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="884.0" y="657.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_semantic_overlay</text>
 <circle cx="893.0" cy="666.0" r="8" fill="#4E8A2E"/>
 <text x="893.0" y="670.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
 <text x="906.0" y="670.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · semantic fusion</text>
-<rect x="2754.0" y="418.0" width="211.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="2766.0" y="439.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_arm_pointing_node</text>
-<circle cx="2775.0" cy="448.0" r="8" fill="#4E8A2E"/>
-<text x="2775.0" y="452.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
-<text x="2788.0" y="452.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · semantic fusion</text>
-<rect x="3391.0" y="683.0" width="166.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="3403.0" y="704.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">detection_lifter_node</text>
+<rect x="2757.0" y="418.0" width="208.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="2769.0" y="439.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">isaac_ros_arm_pointing</text>
+<circle cx="2778.0" cy="448.0" r="8" fill="#4E8A2E"/>
+<text x="2778.0" y="452.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
+<text x="2791.0" y="452.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · semantic fusion</text>
+<rect x="3391.0" y="683.0" width="192.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="3403.0" y="704.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">detection_lifter</text>
 <circle cx="3412.0" cy="713.0" r="8" fill="#4E8A2E"/>
 <text x="3412.0" y="717.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">12</text>
-<text x="3425.0" y="717.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · lifted 3-D</text>
-<rect x="3035.0" y="252.0" width="166.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="3047.0" y="273.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">detection_lifter_node</text>
+<text x="3425.0" y="717.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · detection_lifter</text>
+<rect x="3035.0" y="252.0" width="192.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="3047.0" y="273.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">detection_lifter</text>
 <circle cx="3056.0" cy="282.0" r="8" fill="#4E8A2E"/>
 <text x="3056.0" y="286.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">12</text>
-<text x="3069.0" y="286.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · lifted 3-D</text>
+<text x="3069.0" y="286.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · detection_lifter</text>
 <rect x="284.0" y="727.0" width="240.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="296.0" y="748.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">panorama_node (rclcpp component)</text>
 <circle cx="305.0" cy="757.0" r="8" fill="#4E8A2E"/>

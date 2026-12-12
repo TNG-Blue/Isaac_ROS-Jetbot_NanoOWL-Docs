@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2207" viewBox="0 0 1920 2207" font-family="Helvetica, Arial, sans-serif">
+<title>lidar_ai_solution — ROS 2 node diagram</title>
+<defs>
+<marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
+<marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
+</defs>
+<rect width="1920" height="2207" fill="#FFFFFF"/>
+<text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">lidar_ai_solution</text>
+<text x="30" y="76" font-size="15" fill="#555555" text-anchor="start" font-weight="normal">ros2_lidar_ai_solution · node lidar_ai_solution: default stages + cuPCL tools (lidar_ai_solution.launch.py)</text>
+<text x="30" y="100" font-size="12.5" fill="#777777" text-anchor="start" font-weight="normal">Inputs on the left, outputs on the right · topics as chips, services in magenta, topics without a publisher dashed red · links of a closed loop in red · wiring from the System Node Graph</text>
+<text x="350" y="136" font-size="13" fill="#334155" text-anchor="start" font-weight="bold">Subscribes · serves · receives</text>
+<text x="1240" y="136" font-size="13" fill="#334155" text-anchor="start" font-weight="bold">Publishes · calls · sends</text>
+<rect x="740" y="150" width="440" height="1757" rx="12" fill="#E6F4DE" stroke="#4E8A2E" stroke-width="2.2"/>
+<text x="754" y="178" font-size="16" fill="#1E3A10" text-anchor="start" font-weight="bold">lidar_ai_solution</text>
+<rect x="754" y="192" width="102" height="17" rx="8" fill="#FFF1D6" stroke="#8A5A00" stroke-width="0.8"/>
+<text x="805.1" y="205" font-size="10.5" fill="#8A5A00" text-anchor="middle" font-weight="normal">high · 1 · 1536Mi</text>
+<text x="754" y="234" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">pointcloud_preprocessor validity · range · ROI · intensity</text>
+<text x="754" y="250" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   · radius outlier (GPU)</text>
+<text x="754" y="266" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">ground_plane RANSAC ground plane</text>
+<text x="754" y="282" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">cupcl_filter cuPCL passthrough / voxel filter</text>
+<text x="754" y="298" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">centerpoint CenterPoint 3-D detection (TensorRT)</text>
+<text x="754" y="314" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">pointpillars PointPillars 3-D detection (TensorRT)</text>
+<text x="754" y="330" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">bevfusion LiDAR + camera</text>
+<text x="754" y="346" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">detection_fusion IoU association</text>
+<text x="754" y="362" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">object_tracker CV Kalman per track · χ² gate · Hungarian ·</text>
+<text x="754" y="378" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   M/N logic</text>
+<text x="754" y="394" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">costmap_generator log-odds occupancy + track footprints ·</text>
+<text x="754" y="410" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   EDT inflation</text>
+<text x="754" y="426" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">safety_zone clearance · TTC · zones → stop latch + watchdog</text>
+<text x="754" y="442" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">pointcloud_accumulator tf2 registration · ring buffer ·</text>
+<text x="754" y="458" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   voxel centroid</text>
+<text x="754" y="474" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">pipeline_coordinator /diagnostics health aggregation ·</text>
+<text x="754" y="490" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   remote parameters</text>
+<text x="754" y="506" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">cupcl_cluster · cupcl_octree · cupcl_segmentation</text>
+<text x="754" y="522" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   pointcloud_relay · pointcloud_stats standalone cuPCL</text>
+<text x="754" y="538" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   tools · cloud relay and statistics</text>
+<text x="754" y="554" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">bev_segmentation geometric BEV labels · traversability</text>
+<text x="754" y="570" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">cupcl_icp · cupcl_ndt cuPCL ICP / NDT registration →</text>
+<text x="754" y="586" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   transform</text>
+<text x="754" y="602" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_semantic_fusion 3-D track ↔ 2-D box projection</text>
+<text x="754" y="618" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_semantic_overlay draws projected boxes + labels</text>
+<text x="754" y="634" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   on the image (GPU)</text>
+<text x="754" y="650" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_detection_bridge internal messages → vision_msgs</text>
+<text x="754" y="666" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   Detection3DArray</text>
+<text x="754" y="682" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_arm_pointing arm camera aimed at a lidar track</text>
+<text x="754" y="698" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   (use_arm, optional)</text>
+<text x="754" y="714" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_target_follower filter + range/bearing estimate →</text>
+<text x="754" y="730" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   following control</text>
+<text x="754" y="746" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal"></text>
+<text x="754" y="762" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Package: ros2_lidar_ai_solution</text>
+<text x="754" y="778" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Directory: Source/ROS2_Lidar_AI_Solution</text>
+<text x="754" y="794" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Pod lidar-ai: high · 1 / 1536Mi · GPU · any</text>
+<rect x="350" y="150" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="169" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/camera/color/camera_info</text>
+<text x="362" y="186" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">CameraInfo every frame: size · K (0 =</text>
+<text x="362" y="201" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   uncalibrated)</text>
+<text x="362" y="216" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ camera layer</text>
+<rect x="30" y="150" width="290" height="84" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="40" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">panorama_node</text>
+<path d="M 320 192.0 L 350 192.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 192.0 L 740 192.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="248" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="267" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/camera/color/image_raw</text>
+<text x="362" y="284" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Image (camera layer: panorama_node)</text>
+<text x="362" y="299" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ camera layer</text>
+<rect x="30" y="248" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="40" y="267" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">panorama_node</text>
+<path d="M 320 282.5 L 350 282.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 282.5 L 740 282.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="331" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="350" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/centerpoint/detections ·</text>
+<text x="362" y="367" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   /pointpillars/detections</text>
+<text x="362" y="382" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DetectionResult (+ …/markers, …/latency_ms)</text>
+<path d="M 680 365.5 L 740 365.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="414" width="330" height="91" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="433" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/diagnostics</text>
+<text x="362" y="450" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DiagnosticArray ← every 📊 node</text>
+<rect x="30" y="414" width="290" height="91" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="40" y="433" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">camera_arm_node</text>
+<text x="40" y="448" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ld19_node</text>
+<text x="40" y="463" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lpb40b_node</text>
+<text x="40" y="478" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_slam_node</text>
+<text x="40" y="493" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">+ 11 more</text>
+<path d="M 320 459.5 L 350 459.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 459.5 L 740 459.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="519" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="538" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/filtered_points</text>
+<path d="M 680 542.0 L 740 542.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="579" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="598" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/fused/detections</text>
+<text x="362" y="615" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DetectionResult</text>
+<path d="M 680 606.0 L 740 606.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="647" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="666" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/ground_points · /ground_plane/info</text>
+<path d="M 680 670.0 L 740 670.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="707" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="726" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/ground_removed_points</text>
+<path d="M 680 730.0 L 740 730.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="767" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="362" y="786" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/detections_3d_in</text>
+<text x="362" y="803" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Detection3DArray</text>
+<rect x="30" y="767" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="786" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
+<path d="M 320 794.0 L 350 794.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 794.0 L 740 794.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="835" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="854" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/semantic_objects</text>
+<text x="362" y="871" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">SemanticObjectArray</text>
+<path d="M 680 862.0 L 740 862.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="903" width="330" height="76" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="922" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/object_detections</text>
+<text x="362" y="939" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Detection2DArray</text>
+<rect x="30" y="903" width="290" height="76" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="40" y="922" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">yolov5_decoder_node</text>
+<text x="40" y="937" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_decoder_node</text>
+<text x="40" y="952" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">nano_owl_decoder_node</text>
+<text x="40" y="967" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ssd_mobilenet_detector_node</text>
+<path d="M 320 941.0 L 350 941.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 941.0 L 740 941.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="993" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="362" y="1012" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/odom</text>
+<text x="362" y="1029" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Odometry</text>
+<rect x="30" y="993" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="1012" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
+<path d="M 320 1020.0 L 350 1020.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 1020.0 L 740 1020.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1061" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="362" y="1080" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/points</text>
+<text x="362" y="1097" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">PointCloud2 (external 3-D LiDAR)</text>
+<rect x="30" y="1061" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="1080" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
+<path d="M 320 1088.0 L 350 1088.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 1088.0 L 740 1088.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1129" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="362" y="1148" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/points_source · /points_target</text>
+<rect x="30" y="1129" width="290" height="46" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="1148" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">external: driver, hardware or operator</text>
+<path d="M 320 1152.0 L 350 1152.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 680 1152.0 L 740 1152.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1189" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="1208" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/preprocessed/points</text>
+<path d="M 680 1212.0 L 740 1212.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1249" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="1268" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/safety/emergency_stop</text>
+<text x="362" y="1285" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Bool</text>
+<path d="M 680 1276.0 L 740 1276.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1317" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="1336" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/tf · /tf_static</text>
+<text x="362" y="1353" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ tf2: cloud frame → fixed_frame (fixed_frame</text>
+<text x="362" y="1368" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   set)</text>
+<rect x="30" y="1317" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="1336" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">static_transform_publisher</text>
+<text x="40" y="1351" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">robot_state_publisher</text>
+<path d="M 320 1351.5 L 350 1351.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<path d="M 680 1351.5 L 740 1351.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<rect x="350" y="1400" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="362" y="1419" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/tracked/objects</text>
+<text x="362" y="1436" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">TrackedObjectArray</text>
+<path d="M 680 1427.0 L 740 1427.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="350" y="1468" width="330" height="69" rx="4" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.2"/>
+<text x="362" y="1487" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/lidar_ai_solution/</text>
+<text x="362" y="1504" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">get_pipeline_status · enable_node ·</text>
+<text x="362" y="1519" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   set_node_param</text>
+<rect x="30" y="1468" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="40" y="1487" font-size="12" fill="#555555" text-anchor="start" font-weight="normal">(no other client)</text>
+<path d="M 320 1502.5 L 350 1502.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<path d="M 680 1502.5 L 740 1502.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<rect x="1240" y="150" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="169" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/accumulated/points</text>
+<rect x="1600" y="150" width="290" height="46" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_dashboard_node</text>
+<path d="M 1180 173.0 L 1240 173.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 173.0 L 1600 173.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="210" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="229" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/bevfusion/markers</text>
+<path d="M 1180 233.0 L 1240 233.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="270" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="289" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/camera_arm/look_at · aim_at</text>
+<text x="1252" y="306" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">PointStamped</text>
+<text x="1252" y="321" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ aim_at</text>
+<rect x="1600" y="270" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="289" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">camera_arm_node</text>
+<path d="M 1180 304.5 L 1240 304.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 304.5 L 1600 304.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="353" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="372" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/centerpoint/detections ·</text>
+<text x="1252" y="389" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   /pointpillars/detections</text>
+<text x="1252" y="404" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DetectionResult (+ …/markers, …/latency_ms)</text>
+<path d="M 1180 387.5 L 1240 387.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="436" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
+<text x="1252" y="455" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/cmd_vel</text>
+<text x="1252" y="472" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Twist, heading frame (REP-103)</text>
+<rect x="1600" y="436" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="455" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">flight_controller_node</text>
+<path d="M 1180 463.0 L 1240 463.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<path d="M 1570 463.0 L 1600 463.0" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<rect x="1240" y="504" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="523" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/cupcl/cluster/* · /cupcl/octree/* ·</text>
+<text x="1252" y="540" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   /cupcl/segmentation/*</text>
+<text x="1252" y="555" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">/relay/points · /points/stats/*</text>
+<path d="M 1180 538.5 L 1240 538.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="587" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="606" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/cupcl/icp/transform · /cupcl/ndt/transform</text>
+<text x="1252" y="623" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">TransformStamped</text>
+<path d="M 1180 614.0 L 1240 614.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="655" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="674" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/diagnostics</text>
+<text x="1252" y="691" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DiagnosticArray ← every 📊 node</text>
+<rect x="1600" y="655" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="674" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_monitoring_py</text>
+<text x="1610" y="689" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_dashboard_node</text>
+<path d="M 1180 682.0 L 1240 682.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 682.0 L 1600 682.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="723" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="742" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/filtered_points</text>
+<path d="M 1180 746.0 L 1240 746.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="783" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="802" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/fused/detections</text>
+<text x="1252" y="819" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">DetectionResult</text>
+<rect x="1600" y="783" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="802" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">detection_lifter (detection_visualizer)</text>
+<path d="M 1180 810.0 L 1240 810.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 810.0 L 1600 810.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="851" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="870" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/fused/markers</text>
+<text x="1252" y="887" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">MarkerArray</text>
+<path d="M 1180 878.0 L 1240 878.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="919" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="938" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/ground_points · /ground_plane/info</text>
+<path d="M 1180 942.0 L 1240 942.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="979" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="998" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/ground_removed_points</text>
+<path d="M 1180 1002.0 L 1240 1002.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1039" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1058" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/detections_3d ·</text>
+<text x="1252" y="1075" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   detections_from_vision</text>
+<text x="1252" y="1090" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">bridge_markers · vision_info</text>
+<path d="M 1180 1073.5 L 1240 1073.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1122" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1141" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/follower_markers</text>
+<path d="M 1180 1145.0 L 1240 1145.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1182" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1201" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/semantic_detections_3d ·</text>
+<text x="1252" y="1218" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   semantic_markers · projected_boxes</text>
+<path d="M 1180 1209.0 L 1240 1209.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1250" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1269" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/semantic_objects</text>
+<text x="1252" y="1286" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">SemanticObjectArray</text>
+<path d="M 1180 1277.0 L 1240 1277.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1318" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1337" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/isaac_ros/semantic_overlay</text>
+<text x="1252" y="1354" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Image</text>
+<path d="M 1180 1345.0 L 1240 1345.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1386" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1405" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/perception/bev_labels · bev_labels_color ·</text>
+<text x="1252" y="1422" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">   traversability</text>
+<text x="1252" y="1437" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Image · Image · OccupancyGrid</text>
+<path d="M 1180 1420.5 L 1240 1420.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1469" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1488" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/perception/costmap</text>
+<text x="1252" y="1505" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">OccupancyGrid</text>
+<path d="M 1180 1496.0 L 1240 1496.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1537" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1556" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/pipeline/status</text>
+<text x="1252" y="1573" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">String</text>
+<path d="M 1180 1564.0 L 1240 1564.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1605" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1624" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/preprocessed/points</text>
+<path d="M 1180 1628.0 L 1240 1628.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1665" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1684" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/safety/emergency_stop</text>
+<text x="1252" y="1701" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Bool</text>
+<rect x="1600" y="1665" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="1684" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">ros2_dashboard_node</text>
+<path d="M 1180 1692.0 L 1240 1692.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 1692.0 L 1600 1692.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1733" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1752" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/safety/status · /safety/markers</text>
+<path d="M 1180 1756.0 L 1240 1756.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1793" width="330" height="46" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1812" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/tracked/markers</text>
+<rect x="1600" y="1793" width="290" height="46" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1610" y="1812" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">uav_trajectory_controller</text>
+<text x="1610" y="1827" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">matlab_jetowl_viz</text>
+<path d="M 1180 1816.0 L 1240 1816.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M 1570 1816.0 L 1600 1816.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1240" y="1853" width="330" height="54" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<text x="1252" y="1872" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/tracked/objects</text>
+<text x="1252" y="1889" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">TrackedObjectArray</text>
+<path d="M 1180 1880.0 L 1240 1880.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<text x="30" y="1937" font-size="14" fill="#C8364A" text-anchor="start" font-weight="bold">Closed loops through this node (System Node Graph, section 2)</text>
+<rect x="30" y="1947" width="880" height="114" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="1947" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="1969" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="1967" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 7 · Target following</text>
+<text x="41" y="1997" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">lidar_ai_solution (isaac_ros_target_follower stage) → /cmd_vel (heading frame) → flight_controller_node (MANUAL mode,</text>
+<text x="41" y="2013" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   manual.source: cmd_vel, v_w = R_z(ψ̂) v_h) → loop 4</text>
+<text x="41" y="2029" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the UAV when the follower reads odom_topic:=/odometry/filtered. On the Jetbot, the base driver (subscribes</text>
+<text x="41" y="2045" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /cmd_vel, publishes /odom) is outside the three repositories</text>
+<rect x="960" y="1927" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="976" y="1953" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
+<rect x="980" y="1967" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
+<text x="1020" y="1981" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">ROS 2 node</text>
+<rect x="980" y="1997" width="30" height="18" rx="4" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.4"/>
+<text x="1020" y="2011" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">MCU firmware (micro-ROS)</text>
+<rect x="980" y="2027" width="30" height="18" rx="4" fill="#F3EEFB" stroke="#6B4FA0" stroke-width="1.4"/>
+<text x="1020" y="2041" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Non-ROS process</text>
+<rect x="980" y="2057" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1020" y="2071" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">External / planned (dashed)</text>
+<rect x="980" y="2087" width="30" height="18" rx="4" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.4"/>
+<text x="1020" y="2101" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Hardware, topic as neighbour</text>
+<rect x="1390" y="1967" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="1430" y="1981" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic</text>
+<rect x="1390" y="1997" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="1430" y="2011" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Topic without publisher</text>
+<rect x="1390" y="2027" width="30" height="18" rx="3" fill="#FFFFFF" stroke="#A21CAF" stroke-width="1.4"/>
+<text x="1430" y="2041" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Service</text>
+<path d="M 1390 2065 L 1420 2065" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<text x="1430" y="2069" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Data / command link (dashed: service, optional)</text>
+<path d="M 1390 2095 L 1420 2095" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<text x="1430" y="2099" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Link of a closed loop</text>
+<rect x="1399" y="2115" width="12" height="12" fill="#4E8A2E"/>
+<text x="1430" y="2126" font-size="12.5" fill="#222" text-anchor="start" font-weight="normal">Pod pinned to Jetson #1 (master)</text>
+</svg>

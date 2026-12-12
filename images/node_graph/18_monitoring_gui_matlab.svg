@@ -84,10 +84,10 @@
 <text x="691.0" y="140.0" font-size="12.5" fill="#555555" text-anchor="middle" font-weight="bold">/input_topic → /output_topic</text>
 <text x="691.0" y="154.0" font-size="11" fill="#5B6573" text-anchor="middle" font-weight="normal">Float64</text>
 <rect x="1312.0" y="258.0" width="186.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1324.0" y="279.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">pipeline_coordinator_node</text>
+<text x="1324.0" y="279.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">pipeline_coordinator</text>
 <circle cx="1333.0" cy="288.0" r="8" fill="#4E8A2E"/>
 <text x="1333.0" y="292.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="1346.0" y="292.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · full pipeline</text>
+<text x="1346.0" y="292.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to lidar AI · default stages</text>
 <rect x="936.0" y="367.0" width="296.0" height="93.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="948.0" y="388.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/stereo/points</text>
 <text x="948.0" y="404.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/stereo/disparity</text>
@@ -96,12 +96,12 @@
 <circle cx="957.0" cy="445.0" r="8" fill="#4E8A2E"/>
 <text x="957.0" y="449.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">6</text>
 <text x="970.0" y="449.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from ros2_stereo</text>
-<rect x="1044.0" y="480.0" width="188.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1056.0" y="501.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/accumulated/points</text>
-<text x="1056.0" y="517.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/safety/emergency_stop</text>
-<circle cx="1065.0" cy="526.0" r="8" fill="#4E8A2E"/>
-<text x="1065.0" y="530.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="1078.0" y="530.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · full pipeline</text>
+<rect x="1033.0" y="480.0" width="199.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1045.0" y="501.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/accumulated/points</text>
+<text x="1045.0" y="517.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/safety/emergency_stop</text>
+<circle cx="1054.0" cy="526.0" r="8" fill="#4E8A2E"/>
+<text x="1054.0" y="530.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
+<text x="1067.0" y="530.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · default stages</text>
 <rect x="987.0" y="561.0" width="245.0" height="125.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="999.0" y="582.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/odometry/filtered</text>
 <text x="999.0" y="598.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">control/disturbance</text>
@@ -236,11 +236,11 @@
 <circle cx="115.0" cy="724.0" r="8" fill="#4E8A2E"/>
 <text x="115.0" y="728.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">5</text>
 <text x="128.0" y="728.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from ros2_lidar_slam</text>
-<rect x="148.0" y="759.0" width="188.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="160.0" y="780.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/tracked/markers</text>
-<circle cx="169.0" cy="789.0" r="8" fill="#4E8A2E"/>
-<text x="169.0" y="793.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="182.0" y="793.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · full pipeline</text>
+<rect x="137.0" y="759.0" width="199.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="149.0" y="780.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/tracked/markers</text>
+<circle cx="158.0" cy="789.0" r="8" fill="#4E8A2E"/>
+<text x="158.0" y="793.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
+<text x="171.0" y="793.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from lidar AI · default stages</text>
 <rect x="752.0" y="500.0" width="163.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="764.0" y="521.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">flight/nav_command</text>
 <text x="764.0" y="537.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">flight/waypoints</text>

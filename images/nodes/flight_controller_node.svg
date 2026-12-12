@@ -28,8 +28,9 @@
 <text x="362" y="186" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">Twist, heading frame (REP-103)</text>
 <text x="362" y="201" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ MANUAL, manual.source = cmd_vel</text>
 <rect x="30" y="150" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
-<text x="40" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">isaac_ros_target_follower_node</text>
-<text x="40" y="184" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">joystick_controller</text>
+<text x="40" y="169" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">lidar_ai_solution</text>
+<text x="40" y="184" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">   (isaac_ros_target_follower)</text>
+<text x="40" y="199" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">joystick_controller</text>
 <path d="M 320 184.5 L 350 184.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#loop-e)"/>
 <path d="M 680 184.5 L 740 184.5" fill="none" stroke="#C8364A" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#loop-e)"/>
 <rect x="350" y="233" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>
@@ -214,8 +215,8 @@
 <rect x="30" y="1364" width="880" height="30" rx="8" fill="#F9E0E4"/>
 <rect x="30" y="1386" width="880" height="8" fill="#F9E0E4"/>
 <text x="41" y="1384" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 7 · Target following</text>
-<text x="41" y="1414" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">isaac_ros_target_follower_node → /cmd_vel (heading frame) → flight_controller_node (MANUAL mode, manual.source: cmd_vel, v_w =</text>
-<text x="41" y="1430" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   R_z(ψ̂) v_h) → loop 4</text>
+<text x="41" y="1414" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">lidar_ai_solution (isaac_ros_target_follower stage) → /cmd_vel (heading frame) → flight_controller_node (MANUAL mode,</text>
+<text x="41" y="1430" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   manual.source: cmd_vel, v_w = R_z(ψ̂) v_h) → loop 4</text>
 <text x="41" y="1446" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed on the UAV when the follower reads odom_topic:=/odometry/filtered. On the Jetbot, the base driver (subscribes</text>
 <text x="41" y="1462" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /cmd_vel, publishes /odom) is outside the three repositories</text>
 <rect x="30" y="1490" width="880" height="114" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>

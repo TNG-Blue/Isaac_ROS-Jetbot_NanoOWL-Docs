@@ -7,7 +7,7 @@
 </defs>
 <rect x="0" y="0" width="4114" height="1286" fill="#FFFFFF"/>
 <text x="40.0" y="58.0" font-size="36" fill="#111" text-anchor="start" font-weight="bold">ROS 2 node graph — the panels</text>
-<text x="40.0" y="94.0" font-size="17" fill="#555555" text-anchor="start" font-weight="normal">76 ROS 2 nodes · 143 topics · 453 links in 22 panels of JetOwl_FlightControl, JetOwl_Vision and Isaac_ROS-Jetbot_NanoOWL · data flows left → right · closed loops in red</text>
+<text x="40.0" y="94.0" font-size="17" fill="#555555" text-anchor="start" font-weight="normal">76 ROS 2 nodes · 146 topics · 456 links in 22 panels of JetOwl_FlightControl, JetOwl_Vision and Isaac_ROS-Jetbot_NanoOWL · data flows left → right · closed loops in red</text>
 <text x="40.0" y="118.0" font-size="17" fill="#555555" text-anchor="start" font-weight="normal">Each numbered panel is drawn alone in the files next to this one (NN_*.svg) and all together in Docs/images/ros2_node_graph.svg</text>
 <rect x="40.0" y="180.0" width="340.0" height="560.0" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
 <text x="56.0" y="206.0" font-size="16" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
@@ -306,7 +306,7 @@
 <rect x="2063.0" y="908.0" width="230.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <circle cx="2083.0" cy="928.0" r="12" fill="#4E8A2E"/>
 <text x="2083.0" y="932.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">10</text>
-<text x="2103.0" y="933.0" font-size="13" fill="#1E3A10" text-anchor="start" font-weight="bold">lidar AI · full pipeline</text>
+<text x="2103.0" y="933.0" font-size="13" fill="#1E3A10" text-anchor="start" font-weight="bold">lidar AI · default stages</text>
 <rect x="3383.0" y="984.0" width="230.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <circle cx="3403.0" cy="1004.0" r="12" fill="#4E8A2E"/>
 <text x="3403.0" y="1008.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">11</text>
@@ -314,7 +314,7 @@
 <rect x="2535.5" y="804.0" width="230.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <circle cx="2555.5" cy="824.0" r="12" fill="#4E8A2E"/>
 <text x="2555.5" y="828.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">12</text>
-<text x="2575.5" y="829.0" font-size="13" fill="#1E3A10" text-anchor="start" font-weight="bold">lidar AI · lifted 3-D</text>
+<text x="2575.5" y="829.0" font-size="13" fill="#1E3A10" text-anchor="start" font-weight="bold">lidar AI · detection_lifter</text>
 <rect x="2994.0" y="670.0" width="230.0" height="40.0" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <circle cx="3014.0" cy="690.0" r="12" fill="#4E8A2E"/>
 <text x="3014.0" y="694.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">13</text>

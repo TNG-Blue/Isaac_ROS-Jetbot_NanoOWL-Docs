@@ -33,7 +33,7 @@ featuring advanced AI perception, real-time SLAM, and production-ready deploymen
     OD --&gt; VIS["yolov5_visualizer_node&lt;br/&gt;ApproximateTime(detections, image)"]
     CAM --&gt; VIS
     VIS --&gt; OUT[/"yolov5_processed_image"/]
-    OD --&gt; FUS["isaac_ros_semantic_fusion_node&lt;br/&gt;(ros2_lidar_ai_solution)"]
+    OD --&gt; FUS["lidar_ai_solution · isaac_ros_semantic_fusion stage&lt;br/&gt;(ros2_lidar_ai_solution)"]
     OD --&gt; ARM
     ARM --&gt; LOOK[/"/camera_arm/look_at · aim_at"/]
 
