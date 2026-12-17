@@ -931,7 +931,7 @@
   "Isaac_ROS-Object_Detection": {
     "area": "ROS 2",
     "cases_failed": 0,
-    "cases_passed": 114,
+    "cases_passed": 174,
     "cases_skipped": 0,
     "details": [
       {
@@ -939,12 +939,12 @@
           {
             "name": "test_format_conversions_are_inverse",
             "status": "passed",
-            "time": 0.012
+            "time": 0.001
           },
           {
             "name": "test_xywh_to_xyxy_values",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_iou_of_identical_boxes_is_one",
@@ -954,27 +954,27 @@
           {
             "name": "test_iou_of_disjoint_boxes_is_zero",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_iou_known_value",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_iou_is_symmetric",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_iou_of_degenerate_boxes_is_zero",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_iou_handles_empty_inputs",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_box_areas_clamps_inverted_boxes",
@@ -984,7 +984,7 @@
           {
             "name": "test_clip_boxes_bounds_to_the_image",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_nms_suppresses_overlapping_boxes",
@@ -994,52 +994,52 @@
           {
             "name": "test_nms_keeps_overlaps_below_the_threshold",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_nms_returns_indices_in_descending_score_order",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_nms_on_empty_input",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_batched_nms_never_suppresses_across_classes",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_batched_nms_class_agnostic_suppresses_across_classes",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_scale_boxes_letterbox_inverts_the_padded_resize",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_scale_boxes_letterbox_roundtrip",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_scale_boxes_stretch_mode",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_scale_boxes_rejects_degenerate_shapes",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_scale_boxes_on_empty_input",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           }
         ],
         "checks": null,
@@ -1047,7 +1047,335 @@
         "name": "test_box_ops",
         "ok": true,
         "passed": 21,
-        "seconds": 0.034,
+        "seconds": 0.006,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_fixed_size_ignores_camera_info",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_follows_camera_info_when_zero",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_rejects_empty_camera_info",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_invalid_sizes[size0]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_invalid_sizes[size1]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_invalid_sizes[size2]",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_camera_source",
+        "ok": true,
+        "passed": 6,
+        "seconds": 0.0,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_central_quantiles_match_tables[10-0.99-23.2093]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_central_quantiles_match_tables[10-0.95-18.307]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_central_quantiles_match_tables[10-0.05-3.9403]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_central_quantiles_match_tables[100-0.99-135.8067]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_central_quantiles_match_tables[100-0.01-70.0649]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_central_quantiles_match_tables[1000-0.999-1143.9171]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_central_quantiles_match_tables[1000-0.001-867.4791]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_noncentral_quantiles_match_scipy_values[50-100-0.99-206.062]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_noncentral_quantiles_match_scipy_values[50-100-0.01-102.177]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_noncentral_quantiles_match_scipy_values[400-1000-0.995-1583.754]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_noncentral_quantiles_match_scipy_values[400-1000-0.005-1226.89]",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_quantile_errs_on_the_safe_side_against_scipy",
+            "status": "passed",
+            "time": 1.765
+          },
+          {
+            "name": "test_quantile_rejects_invalid_arguments",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_fit_recovers_an_exact_plane",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_fit_flags_collinear_points_and_too_few",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_cost_is_chi_square_on_a_plane[0.5-0.0]",
+            "status": "passed",
+            "time": 0.117
+          },
+          {
+            "name": "test_cost_is_chi_square_on_a_plane[1.0-30.0]",
+            "status": "passed",
+            "time": 0.125
+          },
+          {
+            "name": "test_cost_is_chi_square_on_a_plane[2.0-60.0]",
+            "status": "passed",
+            "time": 0.12
+          },
+          {
+            "name": "test_flat_planes_are_flat_and_never_real",
+            "status": "passed",
+            "time": 0.37
+          },
+          {
+            "name": "test_worst_flat_surface_is_called_real_at_most_alpha[sigma_scale_min]",
+            "status": "passed",
+            "time": 0.493
+          },
+          {
+            "name": "test_worst_flat_surface_is_called_real_at_most_alpha[sigma_scale_max]",
+            "status": "passed",
+            "time": 0.489
+          },
+          {
+            "name": "test_least_relief_object_is_called_flat_at_most_beta[sigma_scale_min]",
+            "status": "passed",
+            "time": 0.611
+          },
+          {
+            "name": "test_least_relief_object_is_called_flat_at_most_beta[sigma_scale_max]",
+            "status": "passed",
+            "time": 0.599
+          },
+          {
+            "name": "test_object_in_front_of_a_wall_is_real[1.5-1.0]",
+            "status": "passed",
+            "time": 0.081
+          },
+          {
+            "name": "test_object_in_front_of_a_wall_is_real[3.0-2.0]",
+            "status": "passed",
+            "time": 0.077
+          },
+          {
+            "name": "test_ball_in_front_of_a_wall_is_real",
+            "status": "passed",
+            "time": 0.005
+          },
+          {
+            "name": "test_relief_estimate_matches_the_geometry",
+            "status": "passed",
+            "time": 0.183
+          },
+          {
+            "name": "test_planar_scan_line_flat_wall_and_corner",
+            "status": "passed",
+            "time": 0.063
+          },
+          {
+            "name": "test_undecided_paths",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "test_thresholds_and_decidable_relief",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_bonferroni_share_raises_the_real_threshold",
+            "status": "passed",
+            "time": 0.002
+          },
+          {
+            "name": "test_fusion_rules",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_config_validation",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_vote_needs_m_of_n_and_forgets",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_vote_bounds_and_arguments",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_depth_check_flatness",
+        "ok": true,
+        "passed": 35,
+        "seconds": 5.111,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "test_pinhole_projection",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_plumb_bob_projection_and_fold_back_limit",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_distortion_models",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_quaternion_matrix",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_depth_image_points_back_projects_with_noise_along_the_ray",
+            "status": "passed",
+            "time": 0.034
+          },
+          {
+            "name": "test_scan_points_and_gates",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_cloud_gates_sigma_and_decimation",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_box_selection_scales_about_the_centre",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_support_removes_isolated_spikes_and_keeps_thin_surfaces[True]",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "test_support_removes_isolated_spikes_and_keeps_thin_surfaces[False]",
+            "status": "passed",
+            "time": 0.005
+          },
+          {
+            "name": "test_support_brute_force_and_kdtree_agree",
+            "status": "passed",
+            "time": 0.006
+          },
+          {
+            "name": "test_depth_image_decoding_with_padding_and_byte_order",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_pointcloud2_decoding",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_printed_picture_with_mismatches_is_flat",
+            "status": "passed",
+            "time": 0.211
+          },
+          {
+            "name": "test_mismatches_without_the_support_test_make_a_picture_look_real",
+            "status": "passed",
+            "time": 0.016
+          },
+          {
+            "name": "test_person_in_front_of_a_wall_is_real_for_both_sensors",
+            "status": "passed",
+            "time": 0.075
+          },
+          {
+            "name": "test_no_depth_in_the_box_is_undecided",
+            "status": "passed",
+            "time": 0.011
+          },
+          {
+            "name": "test_checker_config_validation",
+            "status": "passed",
+            "time": 0.0
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_depth_check_pipeline",
+        "ok": true,
+        "passed": 18,
+        "seconds": 0.361,
         "skipped": 0
       },
       {
@@ -1055,17 +1383,17 @@
           {
             "name": "test_ssd_layout_is_denormalized_and_reordered",
             "status": "passed",
-            "time": 0.003
+            "time": 0.002
           },
           {
             "name": "test_owl_layout_keeps_corner_order",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_absolute_boxes_are_not_rescaled",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_padding_rows_beyond_the_count_are_dropped",
@@ -1075,7 +1403,7 @@
           {
             "name": "test_confidence_threshold_filters",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_results_are_sorted_by_descending_score_and_capped",
@@ -1085,32 +1413,32 @@
           {
             "name": "test_boxes_are_clipped_to_the_image",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_inverted_corners_are_normalized",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_batched_boxes_are_squeezed",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_missing_count_tensor_uses_every_row",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_zero_detections_returns_an_empty_result",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_too_few_tensors_raises",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_unknown_layout_raises",
@@ -1123,7 +1451,7 @@
         "name": "test_detection_head",
         "ok": true,
         "passed": 13,
-        "seconds": 0.018,
+        "seconds": 0.006,
         "skipped": 0
       },
       {
@@ -1135,6 +1463,11 @@
           },
           {
             "name": "test_build_detection_accepts_an_explicit_id",
+            "status": "passed",
+            "time": 0.0
+          },
+          {
+            "name": "test_prompt_class_id_names_the_prompt_by_index_or_text",
             "status": "passed",
             "time": 0.0
           },
@@ -1151,15 +1484,15 @@
           {
             "name": "test_tracks_carry_their_identifier_into_the_message",
             "status": "passed",
-            "time": 0.458
+            "time": 0.002
           }
         ],
         "checks": null,
         "failed": 0,
         "name": "test_detection_utils",
         "ok": true,
-        "passed": 5,
-        "seconds": 0.458,
+        "passed": 6,
+        "seconds": 0.002,
         "skipped": 0
       },
       {
@@ -1167,7 +1500,7 @@
           {
             "name": "test_ray_and_misalignment_follow_the_pinhole_model",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_range_from_height_and_its_propagated_sigma",
@@ -1187,22 +1520,22 @@
           {
             "name": "test_aim_only_without_a_usable_range_then_settles",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_look_at_when_the_range_is_tighter_than_the_depth_of_field",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_aim_only_look_and_move_contracts_with_the_derived_ratio[0.15]",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_aim_only_look_and_move_contracts_with_the_derived_ratio[0.3]",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_aim_only_look_and_move_contracts_with_the_derived_ratio[0.5]",
@@ -1217,7 +1550,7 @@
           {
             "name": "test_aim_only_look_and_move_contracts_with_the_derived_ratio[3.0]",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_exact_range_converges_in_one_cycle",
@@ -1230,7 +1563,7 @@
         "name": "test_look_at_planner",
         "ok": true,
         "passed": 12,
-        "seconds": 0.006,
+        "seconds": 0.0,
         "skipped": 0
       },
       {
@@ -1238,22 +1571,22 @@
           {
             "name": "test_float32_roundtrip",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_float64_roundtrip",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_integer_codes_follow_the_nitros_enum[1-int8]",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_integer_codes_follow_the_nitros_enum[2-uint8]",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_integer_codes_follow_the_nitros_enum[3-int16]",
@@ -1288,7 +1621,7 @@
           {
             "name": "test_class_id_tensor_is_not_misread",
             "status": "passed",
-            "time": 0.0
+            "time": 0.001
           },
           {
             "name": "test_unknown_type_returns_none",
@@ -1331,7 +1664,7 @@
         "name": "test_tensor_utils",
         "ok": true,
         "passed": 18,
-        "seconds": 0.011,
+        "seconds": 0.008,
         "skipped": 0
       },
       {
@@ -1339,52 +1672,52 @@
           {
             "name": "test_transition_matrix_propagates_position_by_velocity",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_process_noise_is_positive_semi_definite",
             "status": "passed",
-            "time": 0.006
+            "time": 0.0
           },
           {
             "name": "test_process_noise_follows_the_cwna_blocks",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_covariance_stays_symmetric_and_psd_through_many_updates",
             "status": "passed",
-            "time": 0.015
+            "time": 0.006
           },
           {
             "name": "test_prediction_inflates_and_update_shrinks_the_covariance",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_velocity_converges_to_the_true_motion",
             "status": "passed",
-            "time": 0.007
+            "time": 0.001
           },
           {
             "name": "test_filter_attenuates_measurement_noise",
             "status": "passed",
-            "time": 0.011
+            "time": 0.004
           },
           {
             "name": "test_mahalanobis_distance_grows_with_the_residual",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_predict_ignores_non_positive_intervals",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_extents_stay_positive_during_a_long_coast",
             "status": "passed",
-            "time": 0.013
+            "time": 0.003
           },
           {
             "name": "test_track_is_confirmed_only_after_min_hits",
@@ -1394,32 +1727,32 @@
           {
             "name": "test_track_id_is_stable_across_frames",
             "status": "passed",
-            "time": 0.003
+            "time": 0.001
           },
           {
             "name": "test_track_survives_a_short_dropout_then_expires",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_two_targets_keep_separate_identities",
             "status": "passed",
-            "time": 0.003
+            "time": 0.001
           },
           {
             "name": "test_class_change_starts_a_new_track_when_matching_classes",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_distant_detection_is_not_associated",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_state_labels_progress_through_the_lifecycle",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_reset_clears_tracks_and_identifiers",
@@ -1437,7 +1770,7 @@
         "name": "test_tracking",
         "ok": true,
         "passed": 19,
-        "seconds": 0.069,
+        "seconds": 0.018,
         "skipped": 0
       },
       {
@@ -1445,12 +1778,12 @@
           {
             "name": "test_label_manager_reads_a_file",
             "status": "passed",
-            "time": 0.003
+            "time": 0.002
           },
           {
             "name": "test_label_manager_tolerates_a_missing_file",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_label_manager_tolerates_no_path",
@@ -1465,42 +1798,42 @@
           {
             "name": "test_drawer_renders_a_box",
             "status": "passed",
-            "time": 0.285
+            "time": 0.002
           },
           {
             "name": "test_drawer_leaves_the_source_frame_untouched",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_drawer_skips_degenerate_boxes",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_drawer_skips_detections_without_a_hypothesis",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_drawer_handles_non_numeric_class_ids",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_drawer_handles_a_box_flush_against_the_top_edge",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_drawer_clips_boxes_extending_past_the_frame",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_drawer_shows_the_track_id_when_one_is_present",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           }
         ],
         "checks": null,
@@ -1508,7 +1841,7 @@
         "name": "test_visualization",
         "ok": true,
         "passed": 12,
-        "seconds": 0.301,
+        "seconds": 0.007,
         "skipped": 0
       },
       {
@@ -1516,62 +1849,62 @@
           {
             "name": "test_single_detection_is_decoded",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "test_confidence_is_the_product_of_objectness_and_class_probability",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_low_confidence_rows_are_dropped",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_duplicate_boxes_of_one_class_are_suppressed",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_overlapping_boxes_of_different_classes_both_survive",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_class_agnostic_nms_suppresses_across_classes",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_max_detections_caps_the_output",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_results_are_ordered_by_descending_score",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_boxes_are_rescaled_into_the_source_frame",
             "status": "passed",
-            "time": 0.002
+            "time": 0.0
           },
           {
             "name": "test_unbatched_head_is_accepted",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_malformed_head_raises",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_empty_head_returns_an_empty_result",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_decode_tensor_accepts_a_nitros_message",
@@ -1581,7 +1914,7 @@
           {
             "name": "test_decode_tensor_tolerates_a_malformed_message",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           }
         ],
         "checks": null,
@@ -1589,15 +1922,15 @@
         "name": "test_yolov5_postprocess",
         "ok": true,
         "passed": 14,
-        "seconds": 0.02,
+        "seconds": 0.002,
         "skipped": 0
       }
     ],
     "kind": "pytest",
     "not_run": "",
-    "seconds": 0.917,
-    "suites": 8,
-    "suites_passed": 8
+    "seconds": 5.521,
+    "suites": 11,
+    "suites_passed": 11
   },
   "JetOwl_FlightControl": {
     "area": "Firmware",
