@@ -1,11 +1,11 @@
 {
-  "build_time": "2026-12-19T01:11:58Z",
+  "build_time": "2026-12-19T06:40:08Z",
   "source_repository": "TNG-Blue/Isaac_ROS-Jetbot_NanoOWL",
   "source_branch": "master",
-  "source_commit": "c769e0adf30b85f8f55178e2ee244f45f2a75603",
-  "commit_message": "Merge pull request #148 from TNG-Blue/claude/youthful-dijkstra-3plvy1\n\nfeat(utilities)(skills)!: add JetbotOWL API and RPi compat",
-  "workflow_run_id": "50423395873",
-  "workflow_run_number": "179",
+  "source_commit": "10ac31dde3deb9a6ab83b64ec4022460d495be66",
+  "commit_message": "Merge pull request #149 from TNG-Blue/claude/charming-ritchie-y1zb9c\n\ndocs(site): refresh firmware snapshots, utilities",
+  "workflow_run_id": "50455411838",
+  "workflow_run_number": "181",
   "python_version": "3.10",
   "mkdocs_version": "9.7.7",
   "deployment_type": "automatic_push",
@@ -13,6 +13,6 @@
   "triggered_by": "TNG-Blue",
   "filtered_content": true,
   "excluded_directories": ["flowcharts", "datasheet"],
-  "svg_count": 121,
+  "svg_count": 128,
   "git_lfs_enabled": true
 }

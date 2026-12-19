@@ -205,6 +205,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/examples/jetbotowl/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/examples/jetson-gpio-compat/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -326,6 +330,10 @@
     </url>
     <url>
          <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/firmware/vision/micro-ros/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/firmware/vision/optical-flow/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
