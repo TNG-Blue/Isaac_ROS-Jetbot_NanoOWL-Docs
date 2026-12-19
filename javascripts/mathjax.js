@@ -23,6 +23,11 @@
  * MathJax (~1 MB) is loaded on demand, only when the current page contains maths,
  * and pages reached through instant navigation are re-typeset after the swap.
  * Configuration follows the Material for MkDocs reference setup.
+ *
+ * Every page is typeset exactly once, by typeset() below. MathJax's own startup
+ * typeset is switched off: with it, the first page was typeset twice, and the
+ * second pass found the hidden assistive MathML of the first (the MathML input
+ * of tex-mml-chtml reads <math>) and rendered every formula again inside it.
  * ============================================================================= */
 
 window.MathJax = {
@@ -35,6 +40,9 @@ window.MathJax = {
   options: {
     ignoreHtmlClass: '.*|',
     processHtmlClass: 'arithmatex'
+  },
+  startup: {
+    typeset: false
   }
 };
 
