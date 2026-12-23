@@ -2,7 +2,7 @@
   "CUDA": {
     "area": "GPU",
     "cases_failed": 0,
-    "cases_passed": 12,
+    "cases_passed": 66,
     "cases_skipped": 0,
     "details": [
       {
@@ -38,6 +38,11 @@
             "time": null
           },
           {
+            "name": "pid_design_coefficients",
+            "status": "passed",
+            "time": null
+          },
+          {
             "name": "common_structs",
             "status": "passed",
             "time": null
@@ -47,14 +52,19 @@
         "failed": 0,
         "name": "cu_test_pid_utils",
         "ok": true,
-        "passed": 7,
-        "seconds": 0.004,
+        "passed": 8,
+        "seconds": 0.003,
         "skipped": 0
       },
       {
         "cases": [
           {
             "name": "update_vehicle_state",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "vehicle_drives_arc",
             "status": "passed",
             "time": null
           },
@@ -77,112 +87,331 @@
             "name": "spline_trajectory",
             "status": "passed",
             "time": null
+          },
+          {
+            "name": "spline_geometry",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "bryson_weights",
+            "status": "passed",
+            "time": null
           }
         ],
         "checks": null,
         "failed": 0,
         "name": "cu_test_mpc_utils",
         "ok": true,
-        "passed": 5,
+        "passed": 8,
+        "seconds": 0.002,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "pool_accounting",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "pool_bounded_waste",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "pool_rejects_foreign_pointers",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "pool_limit",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "pool_random_use",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "pinned_pool",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "device_pool",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "guard_copies",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "stream_flags",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "versions",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "out_of_memory",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "scoped_device",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "no_device",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "no_leaks",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cu_test_core",
+        "ok": true,
+        "passed": 14,
         "seconds": 0.005,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "integral",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "filtered_derivative",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "no_setpoint_kick",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "back_calculation",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "integral_limits",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "velocity_form",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "bumpless_gain_change",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "setpoint_ramp",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "deadband",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "reset_and_enable",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "many_channels",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "closed_loop",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "history",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "bad_measurement",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "configuration_checks",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "stream_and_move",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "failed_construction",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "no_leaks",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cu_test_pid_controller",
+        "ok": true,
+        "passed": 18,
+        "seconds": 0.053,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "model_is_exact",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "jacobians",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "equals_lqr",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "equals_scipy",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "state_limits",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "unreachable_limits",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "closed_loop_circle",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "closed_loop_path",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "reverse",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "invariances",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "short_and_long_references",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "path_spacing",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "warm_start",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "prediction",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "configuration_checks",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "stream_and_move",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "schedule_independence",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "no_leaks",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cu_test_mpc_controller",
+        "ok": true,
+        "passed": 18,
+        "seconds": 2.629,
         "skipped": 0
       }
     ],
     "kind": "host",
-    "not_run": "kernels and VPI (need a Jetson)",
-    "seconds": 0.009,
-    "suites": 2,
-    "suites_passed": 2
+    "not_run": "VPI image processor (needs VPI 3); the kernels run on the CPU stand-in, not on a GPU",
+    "run": {
+      "commit": "6696b72",
+      "generated_utc": "2026-12-23 06:04"
+    },
+    "seconds": 2.691,
+    "suites": 5,
+    "suites_passed": 5
   },
   "CUDA_Kernels_sm_87": {
     "area": "GPU",
     "cases_failed": 0,
-    "cases_passed": 73,
+    "cases_passed": 71,
     "cases_skipped": 0,
     "details": [
       {
         "cases": [
           {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_scaled_add",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_element_multiply",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "8 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_copy_values",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_saturate",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "26 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_pid_all",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_backcalc_antiwindup",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "6 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_clear_integral",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_reset_channel",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "16 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_update_history",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_ramp_setpoint",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "20 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_pid_output",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "18 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_derivative",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "18 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_accumulate_integral",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "14 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_pid_error",
+            "info": "33 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "cjn::kernels::kernel_pid_step",
             "status": "passed",
             "time": null
           }
@@ -191,93 +420,39 @@
         "failed": 0,
         "name": "CUDA/kernels/pid_control_kernels.cu",
         "ok": true,
-        "passed": 14,
-        "seconds": 1.665,
+        "passed": 1,
+        "seconds": 0.792,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "info": "10 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_gradient_descent_step",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_vector_add",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "8 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_matrix_transpose",
+            "info": "232 registers, 0 B static shared memory, 0 B spilled, occupancy 17 % at 256 threads (registers)",
+            "name": "cjn::kernels::kernel_mpc_solve_qp",
             "status": "passed",
             "time": null
           },
           {
             "info": "40 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_matrix_multiply",
+            "name": "cjn::kernels::kernel_mpc_normal_equations",
             "status": "passed",
             "time": null
           },
           {
             "info": "40 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_cost",
+            "name": "cjn::kernels::kernel_mpc_sensitivity",
             "status": "passed",
             "time": null
           },
           {
-            "info": "24 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_predict_trajectory",
+            "info": "50 registers, 0 B static shared memory, 0 B spilled, occupancy 67 % at 256 threads (registers)",
+            "name": "cjn::kernels::kernel_mpc_linearize",
             "status": "passed",
             "time": null
           },
           {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_apply_state_constraints",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "12 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_apply_input_constraints",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "8 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_gradient",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "14 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_hessian",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "14 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_build_cost_matrices",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "27 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_linearize_dynamics",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "20 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_compute_tracking_error",
-            "status": "passed",
-            "time": null
-          },
-          {
-            "info": "25 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
-            "name": "cjn::cuda::kernel_update_vehicle_kinematic",
+            "info": "56 registers, 0 B static shared memory, 0 B spilled, occupancy 67 % at 256 threads (registers)",
+            "name": "cjn::kernels::kernel_mpc_rollout",
             "status": "passed",
             "time": null
           }
@@ -286,8 +461,8 @@
         "failed": 0,
         "name": "CUDA/kernels/mpc_control_kernels.cu",
         "ok": true,
-        "passed": 14,
-        "seconds": 1.789,
+        "passed": 5,
+        "seconds": 2.538,
         "skipped": 0
       },
       {
@@ -323,7 +498,7 @@
             "time": null
           },
           {
-            "info": "38 registers, 2048 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "info": "37 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
             "name": "cjn::dnn::kernels::kernel_gemm",
             "status": "passed",
             "time": null
@@ -337,10 +512,10 @@
         ],
         "checks": null,
         "failed": 0,
-        "name": "DeepLearning/kernels/nn_kernels.cu",
+        "name": "DeepLearning/images/kernels/nn_kernels.cu",
         "ok": true,
         "passed": 7,
-        "seconds": 1.745,
+        "seconds": 1.1,
         "skipped": 0
       },
       {
@@ -408,16 +583,16 @@
         ],
         "checks": null,
         "failed": 0,
-        "name": "DeepLearning/kernels/image_kernels.cu",
+        "name": "DeepLearning/images/kernels/image_kernels.cu",
         "ok": true,
         "passed": 10,
-        "seconds": 2.063,
+        "seconds": 2.077,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "info": "34 registers, 1280 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "info": "34 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
             "name": "cjn::dnn::kernels::kernel_nms_mask",
             "status": "passed",
             "time": null
@@ -437,10 +612,10 @@
         ],
         "checks": null,
         "failed": 0,
-        "name": "DeepLearning/kernels/detection_kernels.cu",
+        "name": "DeepLearning/images/kernels/detection_kernels.cu",
         "ok": true,
         "passed": 3,
-        "seconds": 2.076,
+        "seconds": 1.339,
         "skipped": 0
       },
       {
@@ -472,10 +647,152 @@
         ],
         "checks": null,
         "failed": 0,
-        "name": "DeepLearning/kernels/descriptor_kernels.cu",
+        "name": "DeepLearning/images/kernels/descriptor_kernels.cu",
         "ok": true,
         "passed": 4,
-        "seconds": 1.826,
+        "seconds": 1.06,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "info": "35 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::adamw_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "38 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::position_grad_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "24 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::fill_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "28 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::output_grad_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "35 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::residual_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "24 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::output_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "29 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::silu_grad_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "30 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::silu_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "48 registers, 0 B static shared memory, 0 B spilled, occupancy 83 % at 256 threads (registers)",
+            "name": "jetowl_pilot::attention_grad_key_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "48 registers, 0 B static shared memory, 0 B spilled, occupancy 83 % at 256 threads (registers)",
+            "name": "jetowl_pilot::attention_grad_query_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "46 registers, 0 B static shared memory, 0 B spilled, occupancy 83 % at 256 threads (registers)",
+            "name": "jetowl_pilot::attention_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "24 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::add_bias_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "40 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::layer_norm_grad_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "40 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::layer_norm_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "32 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::embed_kernel",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "DeepLearning/pilot/kernels/pilot_net.cu",
+        "ok": true,
+        "passed": 15,
+        "seconds": 3.766,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "info": "36 registers, 0 B static shared memory, 0 B spilled, occupancy 100 % at 256 threads (warps)",
+            "name": "jetowl_pilot::batch_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "47 registers, 0 B static shared memory, 0 B spilled, occupancy 83 % at 256 threads (registers)",
+            "name": "jetowl_pilot::act_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "48 registers, 0 B static shared memory, 0 B spilled, occupancy 83 % at 256 threads (registers)",
+            "name": "jetowl_pilot::sense_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "60 registers, 0 B static shared memory, 0 B spilled, occupancy 67 % at 256 threads (registers)",
+            "name": "jetowl_pilot::collect_kernel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "info": "255 registers, 0 B static shared memory, 2448 B spilled, occupancy 17 % at 256 threads (registers)",
+            "name": "jetowl_pilot::reset_kernel",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "DeepLearning/pilot/kernels/pilot_env.cu",
+        "ok": true,
+        "passed": 5,
+        "seconds": 5.034,
         "skipped": 0
       },
       {
@@ -498,7 +815,7 @@
         "name": "Source/ROS2_Control_System/src/cuda/mppi_cuda.cu",
         "ok": true,
         "passed": 2,
-        "seconds": 8.512,
+        "seconds": 5.328,
         "skipped": 0
       },
       {
@@ -545,13 +862,13 @@
         "name": "Source/ROS2_Flight_Controller/kernels/src/trajectory_optimizer.cu",
         "ok": true,
         "passed": 6,
-        "seconds": 2.278,
+        "seconds": 1.414,
         "skipped": 0
       },
       {
         "cases": [
           {
-            "info": "200 registers, 0 B static shared memory, 0 B spilled, occupancy 17 % at 256 threads (registers)",
+            "info": "202 registers, 0 B static shared memory, 0 B spilled, occupancy 17 % at 256 threads (registers)",
             "name": "jetbot_actuator::multistart_kernel",
             "status": "passed",
             "time": null
@@ -568,7 +885,7 @@
         "name": "Source/ROS2_Jetbot_NanoOWL_Actuator/src/cuda/kinematics_batch.cu",
         "ok": true,
         "passed": 2,
-        "seconds": 4.278,
+        "seconds": 2.792,
         "skipped": 0
       },
       {
@@ -591,7 +908,7 @@
         "name": "Source/ROS2_Lidar_SLAM/cuda/lidar_processing.cu",
         "ok": true,
         "passed": 2,
-        "seconds": 22.029,
+        "seconds": 17.401,
         "skipped": 0
       },
       {
@@ -656,20 +973,24 @@
         "name": "Source/ROS2_Night_Vision_OWL/src/night_vison_owl_detection/cuda_kernels/thermal_kernels.cu",
         "ok": true,
         "passed": 9,
-        "seconds": 1.829,
+        "seconds": 1.146,
         "skipped": 0
       }
     ],
     "kind": "nvcc",
     "not_run": "kernel execution (compiled for the Jetson only)",
-    "seconds": 50.09,
-    "suites": 11,
-    "suites_passed": 11
+    "run": {
+      "commit": "6696b72",
+      "generated_utc": "2026-12-23 06:04"
+    },
+    "seconds": 45.788,
+    "suites": 13,
+    "suites_passed": 13
   },
   "DFRobot_I2C_Multiplexer": {
     "area": "Utilities",
-    "cases_failed": 2,
-    "cases_passed": 17,
+    "cases_failed": 0,
+    "cases_passed": 41,
     "cases_skipped": 2,
     "details": [
       {
@@ -677,17 +998,17 @@
           {
             "name": "TestCLI.test_cli_scan_all_ports",
             "status": "passed",
-            "time": 0.003
+            "time": 0.002
           },
           {
             "name": "TestCLI.test_cli_scan_specific_port",
             "status": "passed",
-            "time": 0.002
+            "time": 0.004
           },
           {
             "name": "TestCLI.test_cli_custom_bus_and_addr",
             "status": "passed",
-            "time": 0.002
+            "time": 0.001
           },
           {
             "name": "TestCLI.test_cli_invalid_port",
@@ -697,10 +1018,15 @@
           {
             "name": "TestCLI.test_cli_connection_error",
             "status": "passed",
-            "time": 0.01
+            "time": 0.002
           },
           {
             "name": "TestCLI.test_cli_keyboard_interrupt",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
+            "name": "TestCLI.test_cli_version",
             "status": "passed",
             "time": 0.001
           }
@@ -709,8 +1035,8 @@
         "failed": 0,
         "name": "test_cli",
         "ok": true,
-        "passed": 6,
-        "seconds": 0.019,
+        "passed": 7,
+        "seconds": 0.012,
         "skipped": 0
       },
       {
@@ -728,7 +1054,7 @@
           {
             "name": "TestI2CMultiplexerInit.test_init_bus_open_error",
             "status": "passed",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "TestI2CMultiplexerInit.test_init_device_not_found",
@@ -738,7 +1064,7 @@
           {
             "name": "TestSelectPort.test_select_valid_port",
             "status": "passed",
-            "time": 0.003
+            "time": 0.002
           },
           {
             "name": "TestSelectPort.test_select_all_ports",
@@ -756,14 +1082,29 @@
             "time": 0.001
           },
           {
+            "name": "TestSelectPort.test_each_port_sets_its_own_control_bit",
+            "status": "passed",
+            "time": 0.012
+          },
+          {
+            "name": "TestSelectPort.test_failed_selection_claims_no_channel",
+            "status": "passed",
+            "time": 0.003
+          },
+          {
+            "name": "TestSelectPort.test_closed_multiplexer_is_an_error",
+            "status": "passed",
+            "time": 0.001
+          },
+          {
             "name": "TestScan.test_scan_port_no_devices",
-            "status": "failed",
-            "time": 0.002
+            "status": "passed",
+            "time": 0.014
           },
           {
             "name": "TestScan.test_scan_port_with_devices",
-            "status": "failed",
-            "time": 0.002
+            "status": "passed",
+            "time": 0.014
           },
           {
             "name": "TestScan.test_scan_invalid_port",
@@ -782,11 +1123,11 @@
           }
         ],
         "checks": null,
-        "failed": 2,
+        "failed": 0,
         "name": "test_core",
-        "ok": false,
-        "passed": 11,
-        "seconds": 0.018,
+        "ok": true,
+        "passed": 16,
+        "seconds": 0.056,
         "skipped": 0
       },
       {
@@ -794,12 +1135,12 @@
           {
             "name": "test_initialization",
             "status": "skipped",
-            "time": 0.001
+            "time": 0.0
           },
           {
             "name": "test_context_manager",
             "status": "skipped",
-            "time": 0.001
+            "time": 0.0
           }
         ],
         "checks": null,
@@ -807,15 +1148,120 @@
         "name": "test_multiplexer",
         "ok": true,
         "passed": 0,
-        "seconds": 0.002,
+        "seconds": 0.0,
         "skipped": 2
+      },
+      {
+        "cases": [
+          {
+            "name": "opens_bus_and_probes_multiplexer",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "missing_bus_is_reported",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "missing_multiplexer_is_reported_and_bus_closed",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "address_refused_by_kernel_is_reported_and_bus_closed",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "each_port_sets_its_own_control_bit",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "disabling_all_ports_clears_the_control_register",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "invalid_port_sends_nothing",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "failed_selection_claims_no_channel",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "scan_finds_the_devices_of_that_port",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "scan_leaves_out_the_multiplexer_and_kernel_devices",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "port_can_be_selected_after_a_scan",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "write_and_read_back_on_the_selected_port",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "block_size_is_limited_to_32_bytes",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "short_read_is_an_error",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "selection_after_a_failed_write_reaches_the_multiplexer",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "selection_after_a_failed_read_reaches_the_multiplexer",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "destructor_disconnects_all_ports_and_closes_the_bus",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "destructor_survives_a_lost_multiplexer",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "test_i2c_multiplexer",
+        "ok": true,
+        "passed": 18,
+        "seconds": 0.095,
+        "skipped": 0
       }
     ],
     "kind": "pytest",
-    "not_run": "C++ binding (needs the L4T i2c.h)",
-    "seconds": 0.039,
-    "suites": 3,
-    "suites_passed": 2
+    "not_run": "real multiplexer; the C++ driver runs on a software one",
+    "run": {
+      "commit": "494dda7",
+      "generated_utc": "2026-12-23 06:28"
+    },
+    "seconds": 0.163,
+    "suites": 4,
+    "suites_passed": 4
   },
   "DeepLearning": {
     "area": "GPU",
@@ -4011,7 +4457,7 @@
   "ROS2_Control_System": {
     "area": "ROS 2",
     "cases_failed": 0,
-    "cases_passed": 23,
+    "cases_passed": 80,
     "cases_skipped": 0,
     "details": [
       {
@@ -4040,14 +4486,39 @@
             "name": "closed_loop_offset_free",
             "status": "passed",
             "time": null
+          },
+          {
+            "name": "actuator_model_matches_the_continuous_cascade",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "actuator_model_unconstrained_mpc_equals_lqr",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "hover_is_offset_free_with_tilt_misalignment",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "observer_is_held_while_the_loop_is_open",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "actuator_model_step_response_and_box",
+            "status": "passed",
+            "time": null
           }
         ],
         "checks": null,
         "failed": 0,
         "name": "cs_test_linear_mpc",
         "ok": true,
-        "passed": 5,
-        "seconds": 0.035,
+        "passed": 10,
+        "seconds": 0.254,
         "skipped": 0
       },
       {
@@ -4076,14 +4547,29 @@
             "name": "mppi_avoids_obstacle",
             "status": "passed",
             "time": null
+          },
+          {
+            "name": "philox_known_answers",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "philox_normal_moments",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "mppi_cpu_threads_do_not_change_the_result",
+            "status": "passed",
+            "time": null
           }
         ],
         "checks": null,
         "failed": 0,
         "name": "cs_test_mppi_thrust",
         "ok": true,
-        "passed": 5,
-        "seconds": 1.81,
+        "passed": 8,
+        "seconds": 1.231,
         "skipped": 0
       },
       {
@@ -4117,14 +4603,39 @@
             "name": "eskf_observability",
             "status": "passed",
             "time": null
+          },
+          {
+            "name": "eskf_body_velocity_jacobian",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "eskf_attitude_consistent_in_turns",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "eskf_gnss_outage_vo_aided",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "eskf_dr_consistency_check",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "nav_health_layout",
+            "status": "passed",
+            "time": null
           }
         ],
         "checks": null,
         "failed": 0,
         "name": "cs_test_eskf",
         "ok": true,
-        "passed": 6,
-        "seconds": 0.14,
+        "passed": 11,
+        "seconds": 22.258,
         "skipped": 0
       },
       {
@@ -4140,6 +4651,11 @@
             "time": null
           },
           {
+            "name": "moving_start_is_not_a_stop",
+            "status": "passed",
+            "time": null
+          },
+          {
             "name": "yaw_shortest_arc",
             "status": "passed",
             "time": null
@@ -4149,8 +4665,8 @@
         "failed": 0,
         "name": "cs_test_reference_buffer",
         "ok": true,
-        "passed": 3,
-        "seconds": 0.004,
+        "passed": 4,
+        "seconds": 0.003,
         "skipped": 0
       },
       {
@@ -4181,15 +4697,305 @@
         "name": "cs_test_obstacle_geometry",
         "ok": true,
         "passed": 4,
-        "seconds": 0.058,
+        "seconds": 0.045,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "parse_golden_vector",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "parse_rejects_bad_messages",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "reconcile_adopts_fc_limits",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "fit_restores_margins_behind_fc_attitude_loop",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "heading_alignment",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "achieved_acceleration",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "contract_adoption_gate",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_fc_link",
+        "ok": true,
+        "passed": 7,
+        "seconds": 0.154,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "crc8_and_advice_golden_vector",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "decoding_refuses_malformed_messages",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "gnss_distrust_follows_suspects_and_holds",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "own_chi2_evidence_confirms_both_receivers",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "advice_combines_detector_flight_and_estimator",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "advice_carries_the_cause_of_an_sdr_only_response",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_security_advice",
+        "ok": true,
+        "passed": 6,
+        "seconds": 0.004,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "chi2_quantiles_and_tails",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "ncx2_matches_monte_carlo",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "ljung_box_size_and_power",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "cusum_markov_chain_matches_monte_carlo",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "design_follows_the_budget",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "deviation_map_carries_a_perturbation_like_the_filter",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "glrt_statistic_is_chi2_3_under_h0",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "false_alarms_stay_within_the_budget",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_gnss_integrity",
+        "ok": true,
+        "passed": 8,
+        "seconds": 246.134,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "dryden_spectra_integrate_to_variance_and_match_filters",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "dryden_low_altitude_values",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "dryden_generator_variance_and_correlation",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "l1_estimator_is_the_dob_scaled_by_its_predictor_decay",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "constant_disturbance_dob_offset_free_l1_biased",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "unconstrained_mpc_law_is_lqr_minus_estimate",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "exact_margins_match_the_inner_loop_model_without_estimator",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "loop_statistics_match_monte_carlo",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "loop_statistics_match_the_no...",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_gust_rejection",
+        "ok": true,
+        "passed": 9,
+        "seconds": 32.047,
+        "skipped": 0
+      },
+      {
+        "cases": [],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_runtime_assurance",
+        "ok": true,
+        "passed": 1,
+        "seconds": 7.068,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "limits_pick_the_point_covering_the_preferred_tilt",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "limits_refuse_what_they_cannot_certify",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "per_axis_jerk_keeps_the_vector_bound",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "jerk_limit_bounds_the_attitude_step",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "altitude_reserve_matches_the_mpc",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "altitude_reserve_with_the_actuator_model",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_fault_envelope",
+        "ok": true,
+        "passed": 6,
+        "seconds": 0.057,
+        "skipped": 0
+      },
+      {
+        "cases": [
+          {
+            "name": "flow_model_matches_projective_geometry",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "models_match_the_firmware_golden_vector",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "jacobians_match_finite_differences",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "eskf_with_range_and_flow_is_consistent",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "relief_state_keeps_the_filter_consistent",
+            "status": "passed",
+            "time": null
+          },
+          {
+            "name": "flight_over_obstacles",
+            "status": "passed",
+            "time": null
+          }
+        ],
+        "checks": null,
+        "failed": 0,
+        "name": "cs_test_ground_aiding",
+        "ok": true,
+        "passed": 6,
+        "seconds": 68.375,
         "skipped": 0
       }
     ],
     "kind": "host",
     "not_run": "",
-    "seconds": 2.047,
-    "suites": 5,
-    "suites_passed": 5
+    "run": {
+      "commit": "6696b72",
+      "generated_utc": "2026-12-23 06:04"
+    },
+    "seconds": 377.629,
+    "suites": 12,
+    "suites_passed": 12
   },
   "ROS2_Flight_Controller": {
     "area": "ROS 2",

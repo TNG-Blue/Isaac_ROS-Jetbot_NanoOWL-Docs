@@ -39,6 +39,7 @@
 <text x="362" y="299" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">→ rays below the horizon</text>
 <rect x="30" y="248" width="290" height="69" rx="8" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>
 <text x="40" y="267" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">panorama_node</text>
+<text x="40" y="282" font-size="12" fill="#1E3A10" text-anchor="start" font-weight="normal">vehicle_sensors</text>
 <path d="M 320 282.5 L 350 282.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M 680 282.5 L 740 282.5" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="350" y="331" width="330" height="69" rx="14" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.8"/>

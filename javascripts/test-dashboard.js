@@ -181,7 +181,8 @@
       el('p', {class: 'td-card__stats'}, [
         el('strong', {text: p.cases_passed + '/' + total(p)}), ' cases · ',
         p.suites_passed + '/' + p.suites + ' suites',
-        p.seconds ? ' · ' + fmtSeconds(p.seconds) : ''
+        p.seconds ? ' · ' + fmtSeconds(p.seconds) : '',
+        p.run ? ' · run again ' + p.run.generated_utc.slice(0, 10) + ' at ' + p.run.commit : ''
       ]),
       p.not_run ? el('p', {class: 'td-card__notrun'}, [
         el('span', {class: 'td-muted', text: 'Not run on the host: '}), p.not_run]) : null,

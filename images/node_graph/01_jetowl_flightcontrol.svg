@@ -18,44 +18,47 @@
 <path d="M3583.0,219.0 L3596.0,219.0 Q3603.0,219.0 3603.0,212.0 L3603.0,172.0 Q3603.0,165.0 3610.0,165.0 L3639.0,165.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M3639.0,149.0 L389.0,149.0 Q382.0,149.0 382.0,156.0 L382.0,176.0 Q382.0,183.0 375.0,183.0 L352.0,183.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <path d="M1316.0,185.0 L1329.0,185.0 Q1336.0,185.0 1336.0,178.0 L1336.0,171.0 Q1336.0,164.0 1343.0,164.0 L2884.0,164.0 Q2891.0,164.0 2891.0,171.0 L2891.0,192.0 Q2891.0,199.0 2898.0,199.0 L2927.0,199.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="2112.0" y="168.0" width="62.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
-<text x="2143.0" y="181.0" font-size="11" fill="#5B6573" text-anchor="middle">filtered ω</text>
+<rect x="2116.0" y="168.0" width="62.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
+<text x="2147.0" y="181.0" font-size="11" fill="#5B6573" text-anchor="middle">filtered ω</text>
 <path d="M352.0,170.0 L365.0,170.0 Q372.0,170.0 372.0,163.0 L372.0,141.0 Q372.0,134.0 379.0,134.0 L3639.0,134.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
 <rect x="1754.5" y="112.0" width="156.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="1832.5" y="125.0" font-size="11" fill="#5B6573" text-anchor="middle">RPM — rotor loop feedback</text>
 <path d="M352.0,195.0 L660.0,195.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="408.0" y="199.0" width="196.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="506.0" y="212.0" font-size="11" fill="#5B6573" text-anchor="middle">thrust → body motion feedback thr…</text>
-<path d="M1672.0,225.0 L1960.0,225.0 Q1967.0,225.0 1967.0,232.0 L1967.0,280.0 Q1967.0,287.0 1974.0,287.0 L1993.0,287.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M1672.0,225.0 L1970.0,225.0 Q1977.0,225.0 1977.0,232.0 L1977.0,323.0 Q1977.0,330.0 1984.0,330.0 L1997.0,330.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1751.0" y="229.0" width="163.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="1832.5" y="242.0" font-size="11" fill="#5B6573" text-anchor="middle">q̂, ω (NED/FRD → ENU/FLU)</text>
-<path d="M352.0,208.0 L365.0,208.0 Q372.0,208.0 372.0,215.0 L372.0,255.0 Q372.0,262.0 379.0,262.0 L1950.0,262.0 Q1957.0,262.0 1957.0,269.0 L1957.0,291.0 Q1957.0,298.0 1964.0,298.0 L1993.0,298.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M352.0,208.0 L365.0,208.0 Q372.0,208.0 372.0,215.0 L372.0,255.0 Q372.0,262.0 379.0,262.0 L1960.0,262.0 Q1967.0,262.0 1967.0,269.0 L1967.0,332.0 Q1967.0,339.0 1974.0,339.0 L1997.0,339.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1148.0" y="266.0" width="36.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="1166.0" y="279.0" font-size="11" fill="#5B6573" text-anchor="middle">rpm</text>
-<path d="M2293.0,287.0 L2306.0,287.0 Q2313.0,287.0 2313.0,280.0 L2313.0,239.0 Q2313.0,232.0 2320.0,232.0 L2571.0,232.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M2297.0,331.0 L2310.0,331.0 Q2317.0,331.0 2317.0,324.0 L2317.0,239.0 Q2317.0,232.0 2324.0,232.0 L2571.0,232.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="2397.0" y="236.0" width="74.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="2434.0" y="249.0" font-size="11" fill="#5B6573" text-anchor="middle">q_sp, T [N]</text>
-<path d="M2293.0,298.0 L2316.0,298.0 Q2323.0,298.0 2323.0,291.0 L2323.0,285.0 Q2323.0,278.0 2330.0,278.0 L3240.0,278.0 Q3247.0,278.0 3247.0,271.0 L3247.0,236.0 Q3247.0,229.0 3254.0,229.0 L3283.0,229.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M2297.0,342.0 L2320.0,342.0 Q2327.0,342.0 2327.0,335.0 L2327.0,285.0 Q2327.0,278.0 2334.0,278.0 L3240.0,278.0 Q3247.0,278.0 3247.0,271.0 L3247.0,236.0 Q3247.0,229.0 3254.0,229.0 L3283.0,229.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="2680.0" y="282.0" width="82.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="2721.0" y="295.0" font-size="11" fill="#5B6573" text-anchor="middle">arm / disarm</text>
-<path d="M2293.0,308.0 L2326.0,308.0 Q2333.0,308.0 2333.0,315.0 L2333.0,345.0 Q2333.0,352.0 2340.0,352.0 L2571.0,352.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M2297.0,352.0 L2571.0,352.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="2385.5" y="356.0" width="97.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="2434.0" y="369.0" font-size="11" fill="#5B6573" text-anchor="middle">ota start / apply</text>
-<path d="M1672.0,308.0 L1993.0,308.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<path d="M1672.0,308.0 L1950.0,308.0 Q1957.0,308.0 1957.0,315.0 L1957.0,341.0 Q1957.0,348.0 1964.0,348.0 L1997.0,348.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <rect x="1766.5" y="312.0" width="132.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="1832.5" y="325.0" font-size="11" fill="#5B6573" text-anchor="middle">p [Pa], σ² = 1.44 Pa²</text>
 <path d="M2871.0,352.0 L3283.0,352.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-start="url(#link-e)" marker-end="url(#link-e)"/>
 <rect x="2991.0" y="356.0" width="172.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
 <text x="3077.0" y="369.0" font-size="11" fill="#5B6573" text-anchor="middle">HTTP via the Jetson gateway</text>
-<path d="M2293.0,329.0 L2306.0,329.0 Q2313.0,329.0 2313.0,336.0 L2313.0,533.0 Q2313.0,540.0 2320.0,540.0 L2571.0,540.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="2364.5" y="544.0" width="139.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
-<text x="2434.0" y="557.0" font-size="11" fill="#5B6573" text-anchor="middle">GNSS A + B, gnss_dual</text>
-<path d="M1672.0,382.0 L1685.0,382.0 Q1692.0,382.0 1692.0,375.0 L1692.0,347.0 Q1692.0,340.0 1699.0,340.0 L1950.0,340.0 Q1957.0,340.0 1957.0,333.0 L1957.0,325.0 Q1957.0,318.0 1964.0,318.0 L1993.0,318.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
-<rect x="1728.0" y="344.0" width="209.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
-<text x="1832.5" y="357.0" font-size="11" fill="#5B6573" text-anchor="middle">LPB40B height → navigation withou…</text>
+<path d="M1672.0,382.0 L1685.0,382.0 Q1692.0,382.0 1692.0,375.0 L1692.0,363.0 Q1692.0,356.0 1699.0,356.0 L1997.0,356.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#link-e)"/>
+<rect x="1728.0" y="360.0" width="209.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
+<text x="1832.5" y="373.0" font-size="11" fill="#5B6573" text-anchor="middle">LPB40B height → navigation withou…</text>
+<path d="M1672.0,447.0 L1685.0,447.0 Q1692.0,447.0 1692.0,440.0 L1692.0,395.0 Q1692.0,388.0 1699.0,388.0 L1950.0,388.0 Q1957.0,388.0 1957.0,381.0 L1957.0,372.0 Q1957.0,365.0 1964.0,365.0 L1997.0,365.0" fill="none" stroke="#5B6573" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#link-e)"/>
+<rect x="1775.0" y="392.0" width="115.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#5B6573" stroke-width="0.8"/>
+<text x="1832.5" y="405.0" font-size="11" fill="#5B6573" text-anchor="middle">SIL: runs this node</text>
 <path d="M1316.0,205.0 L1331.0,205.0 Q1336.0,205.0 1336.0,210.0 L1336.0,210.0 Q1336.0,215.0 1341.0,215.0 L1372.0,215.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#loop-e)"/>
-<path d="M2293.0,318.0 L2316.0,318.0 Q2323.0,318.0 2323.0,325.0 L2323.0,451.0 Q2323.0,458.0 2330.0,458.0 L2353.0,458.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-start="url(#loop-e)" marker-end="url(#loop-e)"/>
-<path d="M1937.0,446.0 L1960.0,446.0 Q1967.0,446.0 1967.0,439.0 L1967.0,336.0 Q1967.0,329.0 1974.0,329.0 L1993.0,329.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<path d="M2297.0,362.0 L2320.0,362.0 Q2327.0,362.0 2327.0,369.0 L2327.0,451.0 Q2327.0,458.0 2334.0,458.0 L2353.0,458.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-start="url(#loop-e)" marker-end="url(#loop-e)"/>
+<path d="M1937.0,494.0 L1960.0,494.0 Q1967.0,494.0 1967.0,487.0 L1967.0,381.0 Q1967.0,374.0 1974.0,374.0 L1997.0,374.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<path d="M2297.0,373.0 L2310.0,373.0 Q2317.0,373.0 2317.0,380.0 L2317.0,533.0 Q2317.0,540.0 2324.0,540.0 L2571.0,540.0" fill="none" stroke="#C8364A" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#loop-e)"/>
+<rect x="2364.5" y="544.0" width="139.0" height="18.0" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#C8364A" stroke-width="0.8"/>
+<text x="2434.0" y="557.0" font-size="11" fill="#C8364A" text-anchor="middle">GNSS A + B, gnss_dual</text>
 <rect x="660.0" y="164.0" width="300.0" height="62.0" rx="8" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.4"/>
 <text x="671.0" y="184.0" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">BNO08x 200 Hz + BNO055 100 Hz</text>
 <text x="671.0" y="204.0" font-size="12.5" fill="#222222" text-anchor="start" font-weight="normal">(I2C1 · task imu_acq)</text>
@@ -84,9 +87,9 @@
 <rect x="1372.0" y="277.0" width="300.0" height="62.0" rx="8" fill="#F4F4F4" stroke="#6B6B6B" stroke-width="1.4"/>
 <text x="1383.0" y="297.0" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">BMP280 (module SEN0253)</text>
 <text x="1383.0" y="317.0" font-size="12.5" fill="#222222" text-anchor="start" font-weight="normal">×4 / IIR 2 · read at 25 Hz</text>
-<rect x="1993.0" y="277.0" width="300.0" height="62.0" rx="8" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.8"/>
-<text x="2004.0" y="297.0" font-size="14" fill="#4A2C00" text-anchor="start" font-weight="bold">jetowl_fc</text>
-<text x="2004.0" y="317.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="normal">node micro-ROS (rclc · FreeRTOS)</text>
+<rect x="1997.0" y="321.0" width="300.0" height="62.0" rx="8" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.8"/>
+<text x="2008.0" y="341.0" font-size="14" fill="#4A2C00" text-anchor="start" font-weight="bold">jetowl_fc</text>
+<text x="2008.0" y="361.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="normal">node micro-ROS (rclc · FreeRTOS)</text>
 <rect x="2571.0" y="321.0" width="300.0" height="62.0" rx="8" fill="#FFF3DE" stroke="#C07A12" stroke-width="1.4"/>
 <text x="2582.0" y="341.0" font-size="14" fill="#4A2C00" text-anchor="start" font-weight="bold">task ota</text>
 <text x="2582.0" y="361.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="normal">A/B · XSPI2 NOR · IWDG on trial boot</text>
@@ -106,17 +109,17 @@
 <circle cx="2374.0" cy="505.0" r="8" fill="#C07A12"/>
 <text x="2374.0" y="509.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
 <text x="2387.0" y="509.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">to micro-ROS → DDS</text>
-<rect x="1761.0" y="383.0" width="176.0" height="125.0" rx="6" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="1773.0" y="404.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/link/hop_advice</text>
-<text x="1773.0" y="420.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/mission/progress</text>
-<text x="1773.0" y="436.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/camera/jpeg</text>
-<text x="1773.0" y="452.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/security/advice</text>
-<text x="1773.0" y="468.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/control/attitude_setpoint</text>
-<text x="1773.0" y="484.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 7 more</text>
-<circle cx="1782.0" cy="493.0" r="8" fill="#C07A12"/>
-<text x="1782.0" y="497.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
-<text x="1795.0" y="497.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from micro-ROS → DDS</text>
-<rect x="2571.0" y="517.0" width="169.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="1761.0" y="431.0" width="176.0" height="125.0" rx="6" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1773.0" y="452.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/link/hop_advice</text>
+<text x="1773.0" y="468.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/mission/progress</text>
+<text x="1773.0" y="484.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/camera/jpeg</text>
+<text x="1773.0" y="500.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/jetowl/security/advice</text>
+<text x="1773.0" y="516.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">/control/attitude_setpoint</text>
+<text x="1773.0" y="532.0" font-size="12.5" fill="#4A2C00" text-anchor="start" font-weight="bold">+ 7 more</text>
+<circle cx="1782.0" cy="541.0" r="8" fill="#C07A12"/>
+<text x="1782.0" y="545.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
+<text x="1795.0" y="545.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from micro-ROS → DDS</text>
+<rect x="2571.0" y="517.0" width="169.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4" stroke-dasharray="6 4"/>
 <text x="2583.0" y="538.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">/gps/fix</text>
 <circle cx="2592.0" cy="547.0" r="8" fill="#4E8A2E"/>
 <text x="2592.0" y="551.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">4</text>
@@ -126,4 +129,9 @@
 <circle cx="1526.0" cy="389.0" r="8" fill="#4E8A2E"/>
 <text x="1526.0" y="393.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">5</text>
 <text x="1539.0" y="393.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from ros2_lidar_slam</text>
+<rect x="1403.0" y="424.0" width="269.0" height="45.0" rx="6" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="1415.0" y="445.0" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="bold">firmware of jetowl_fc and jetowl_vision</text>
+<circle cx="1424.0" cy="454.0" r="8" fill="#4E8A2E"/>
+<text x="1424.0" y="458.0" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">20</text>
+<text x="1437.0" y="458.0" font-size="11" fill="#5B6573" text-anchor="start" font-weight="normal">from Gazebo Harmonic simulation</text>
 </svg>

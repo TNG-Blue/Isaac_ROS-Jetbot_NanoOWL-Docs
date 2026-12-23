@@ -74,7 +74,14 @@
 <path d="M 1180 429.0 L 1600 429.0" fill="none" stroke="#5B6573" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#link-e)"/>
 <text x="1405.0" y="422.0" font-size="11" fill="#555555" text-anchor="middle" font-weight="normal">ota start / apply</text>
 <text x="30" y="482" font-size="14" fill="#C8364A" text-anchor="start" font-weight="bold">Closed loops through this node (System Node Graph, section 2)</text>
-<text x="30" y="506" font-size="12.5" fill="#555555" text-anchor="start" font-weight="normal">None: the node is part of an estimation or data path only.</text>
+<rect x="30" y="492" width="880" height="114" rx="8" fill="#FFFFFF" stroke="#C8364A" stroke-width="1.4"/>
+<rect x="30" y="492" width="880" height="30" rx="8" fill="#F9E0E4"/>
+<rect x="30" y="514" width="880" height="8" fill="#F9E0E4"/>
+<text x="41" y="512" font-size="13.5" fill="#5A0F1A" text-anchor="start" font-weight="bold">Loop 3 · Position / trajectory, 50 Hz (Jetson ↔ FC)</text>
+<text x="41" y="542" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">/imu/data → uav_state_estimator (ESKF) → /odometry/filtered → uav_trajectory_controller (MPC) → /control/attitude_setpoint +</text>
+<text x="41" y="558" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   /control/thrust → jetowl_fc → loop 2 → IMU → /imu/data; the position error is bounded by /gps/fix and /baro/pressure, its</text>
+<text x="41" y="574" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">   drift by the LiDAR height /range and the optical flow /jetowl_vision/flow</text>
+<text x="41" y="590" font-size="12" fill="#5A0F1A" text-anchor="start" font-weight="normal">Status: Closed, over micro-ROS/UDP; the flow over UDP 9874</text>
 <rect x="960" y="472" width="930" height="220" rx="14" fill="#F4F4F4" fill-opacity="0.55" stroke="#6B6B6B" stroke-width="1.6"/>
 <text x="976" y="498" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
 <rect x="980" y="512" width="30" height="18" rx="4" fill="#FFFFFF" stroke="#4E8A2E" stroke-width="1.4"/>

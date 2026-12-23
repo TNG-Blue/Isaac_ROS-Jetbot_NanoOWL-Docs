@@ -1,11 +1,11 @@
 {
-  "build_time": "2026-12-22T10:43:11Z",
+  "build_time": "2026-12-23T08:05:04Z",
   "source_repository": "TNG-Blue/Isaac_ROS-Jetbot_NanoOWL",
   "source_branch": "master",
-  "source_commit": "738e43d8986455c21559925607d7887e4807f62b",
-  "commit_message": "Merge pull request #151 from TNG-Blue/claude/determined-heisenberg-gpvme0\n\ndocs(site): add research method and references",
-  "workflow_run_id": "51036735292",
-  "workflow_run_number": "186",
+  "source_commit": "5727e6b32e07dc69a390ac8d0a78a3c0acdb8956",
+  "commit_message": "Merge pull request #152 from TNG-Blue/claude/elegant-wozniak-ebdb10\n\nfeat(uav)!: fly the real firmware in simulation, hold the hover",
+  "workflow_run_id": "51282185995",
+  "workflow_run_number": "191",
   "python_version": "3.10",
   "mkdocs_version": "9.7.7",
   "deployment_type": "automatic_push",
@@ -13,6 +13,6 @@
   "triggered_by": "TNG-Blue",
   "filtered_content": true,
   "excluded_directories": ["flowcharts", "datasheet"],
-  "svg_count": 128,
+  "svg_count": 129,
   "git_lfs_enabled": true
 }
