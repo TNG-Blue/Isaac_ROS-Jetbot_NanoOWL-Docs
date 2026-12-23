@@ -4,6 +4,6 @@
   "mode": "static-preview",
   "live_api": false,
   "demo_endpoints": ["/api/stats", "/api/health", "/api/firmware/list"],
-  "source_commit": "5727e6b32e07dc69a390ac8d0a78a3c0acdb8956",
-  "build_time": "2026-12-23T08:03:36Z"
+  "source_commit": "bd3b76dd82d019302a789112c61ead80b1b3d666",
+  "build_time": "2026-12-23T08:21:55Z"
 }

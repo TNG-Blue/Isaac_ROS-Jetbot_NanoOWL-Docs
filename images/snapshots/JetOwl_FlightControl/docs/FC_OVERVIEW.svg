@@ -453,7 +453,7 @@
 <text x="315" y="1380" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">0x28 BNO055 + 0x76 BMP280</text>
 <text x="315" y="1395" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">    (DFRobot SEN0253), RESET PD5</text>
 <text x="315" y="1410" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">0x20 TEL0157 GNSS (L76K)</text>
-<text x="315" y="1425" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">0x40 INA260 power monitor</text>
+<text x="315" y="1425" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">0x41 INA228, 0x40 INA260 battery</text>
 <text x="315" y="1440" font-size="11" font-weight="normal" fill="#2b3340" text-anchor="start" xml:space="preserve">mutex sensor_bus</text>
 </g>
 <g class="box">
