@@ -23,15 +23,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Professional OTA Server - Enterprise Grade Firmware Management">
-    <title>Professional OTA Server v3.0.0</title>
+    <title>Professional OTA Server v4.1.0</title>
 
     <!-- Font & Icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"
+          integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- Animations -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
     <!-- Stylesheets -->
     <link href="static/css/style.css" rel="stylesheet">
@@ -53,7 +52,7 @@
                 </svg>
             </div>
             <div class="loading-text">Professional OTA Server</div>
-            <div class="loading-subtext">v3.0.0 - Enterprise Edition</div>
+            <div class="loading-subtext">v4.1.0 - Enterprise Edition</div>
         </div>
     </div>
 
@@ -73,7 +72,7 @@
                 </div>
                 <div class="brand-text">
                     <span class="brand-title">OTA Server Pro</span>
-                    <span class="brand-version">v3.0.0</span>
+                    <span class="brand-version">v4.1.0</span>
                 </div>
             </div>
 
@@ -141,7 +140,7 @@
     <!-- Main Content -->
     <main class="main-container">
         <!-- Hero Section with CTA -->
-        <section class="hero-section" data-aos="fade-up">
+        <section class="hero-section">
             <div class="hero-wrapper">
                 <div class="hero-content">
                     <h1 class="hero-title">
@@ -173,7 +172,7 @@
                             <i class="fas fa-cloud-upload-alt"></i>
                             Upload Firmware
                         </button>
-                        <button class="btn btn-secondary btn-large" onclick="refreshDashboard()">
+                        <button class="btn btn-secondary btn-large" data-action="refresh">
                             <i class="fas fa-sync-alt"></i>
                             Refresh Dashboard
                         </button>
@@ -201,7 +200,7 @@
         </section>
 
         <!-- Dashboard Stats -->
-        <section class="dashboard-section" data-aos="fade-up" data-aos-delay="100">
+        <section class="dashboard-section">
             <div class="section-title">
                 <h2>System Overview</h2>
                 <p>Real-time server metrics and performance indicators</p>
@@ -276,7 +275,7 @@
         </section>
 
         <!-- Upload Section with Drag & Drop -->
-        <section class="upload-section" data-aos="fade-up" data-aos-delay="200">
+        <section class="upload-section">
             <div class="section-card">
                 <div class="card-header">
                     <div class="header-content">
@@ -288,6 +287,12 @@
                             <p>Drag files here or click to browse from your computer</p>
                         </div>
                     </div>
+                </div>
+
+                <div class="upload-token">
+                    <label for="uploadToken"><i class="fas fa-key"></i> Upload token</label>
+                    <input type="password" id="uploadToken" autocomplete="off" spellcheck="false"
+                           placeholder="Required to store firmware; not saved by this page">
                 </div>
 
                 <div class="upload-zone" id="uploadZone">
@@ -338,18 +343,18 @@
                 <div class="upload-hints">
                     <div class="hint-item">
                         <i class="fas fa-info-circle"></i>
-                        <span>Files are automatically scanned and validated before storage</span>
+                        <span>.fw packages are checked (header, SHA-256, name) before storage; other files are stored as they are</span>
                     </div>
                     <div class="hint-item">
                         <i class="fas fa-shield-alt"></i>
-                        <span>All transfers are secure and encrypted</span>
+                        <span>Encrypted only when this page is opened over https://</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Firmware Management -->
-        <section class="files-section" data-aos="fade-up" data-aos-delay="300">
+        <section class="files-section">
             <div class="section-card">
                 <div class="card-header">
                     <div class="header-content">
@@ -461,7 +466,7 @@
         </section>
 
         <!-- Quick Actions Section -->
-        <section class="quick-actions-section" data-aos="fade-up" data-aos-delay="400">
+        <section class="quick-actions-section">
             <div class="section-title">
                 <h2>System Management</h2>
             </div>
@@ -584,14 +589,14 @@
                     <div class="tab-content" id="security-tab">
                         <div class="alert alert-info">
                             <i class="fas fa-info-circle"></i>
-                            <span>All uploads are validated and scanned</span>
+                            <span>Uploads need the upload token. SHA-256 detects a damaged package, not a forged one.</span>
                         </div>
                     </div>
 
                     <div class="tab-content" id="about-tab">
                         <div class="about-content">
                             <p><strong>Professional OTA Server</strong></p>
-                            <p>Version: 3.0.0 - Enterprise Edition</p>
+                            <p>Version: 4.1.0 - Enterprise Edition</p>
                             <p>Built for embedded systems and IoT devices</p>
                         </div>
                     </div>
@@ -639,7 +644,7 @@
             </div>
             <div class="footer-stats">
                 <div class="footer-stat">
-                    <span class="stat-value">v3.0.0</span>
+                    <span class="stat-value">v4.1.0</span>
                     <span class="stat-label">Version</span>
                 </div>
                 <div class="footer-stat">
@@ -658,7 +663,6 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script>window.OTA_PREVIEW_MODE = true;</script>
     <script src="static/js/preview-demo.js"></script>
     <script src="static/js/script.js"></script>

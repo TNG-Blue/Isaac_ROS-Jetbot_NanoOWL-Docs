@@ -46,7 +46,7 @@
    by contrast, carry exactly the version, device_type and description the
    server's own metadata derivation would produce for those file names.
 
-   Write paths (upload / download / delete) have no static equivalent, so they
+   Write paths (upload / download) have no static equivalent, so they
    are replaced by an explanatory notification instead of a failing request.
    ════════════════════════════════════════════════════════════════════════════ */
 
@@ -130,7 +130,7 @@
                 return sum + file.size;
             }, 0),
             downloads: DEMO_DOWNLOAD_COUNT,
-            server_version: '3.0.0'
+            server_version: '4.1.0'
         };
     }
 
@@ -229,7 +229,7 @@
         banner.innerHTML =
             '<span class="ota-preview-banner__badge">PREVIEW</span>' +
             '<span class="ota-preview-banner__text">Static UI preview with demo ' +
-            'data &mdash; read-only. Upload, download and delete need a running ' +
+            'data &mdash; read-only. Upload and download need a running ' +
             'OTA server.</span>' +
             '<a class="ota-preview-banner__link" href="' + DOCS_URL + '">' +
             'How to run it locally</a>';
@@ -308,13 +308,9 @@
                 'there is no firmware binary to download.');
         };
 
-        window.deleteFile = function (filename) {
-            notify('Preview mode: "' + filename + '" cannot be deleted, the ' +
-                'dataset is static.');
-        };
     }
 
-    // script.js assigns its public helpers (downloadFile, deleteFile, …) while
+    // script.js assigns its public helpers (downloadFile, refreshFiles, …) while
     // it is parsed and starts the app on DOMContentLoaded. The `load` event
     // fires after both, so the overrides below always win.
     window.addEventListener('load', function () {

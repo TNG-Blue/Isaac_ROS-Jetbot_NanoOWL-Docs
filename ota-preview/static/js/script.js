@@ -18,7 +18,7 @@
  */
 
 /* ════════════════════════════════════════════════════════════════════════════
-   Professional OTA Server v3.0.0 - Professional Edition JavaScript
+   Professional OTA Server v4.1.0 - Professional Edition JavaScript
    Advanced UI & Functionality Management
    ════════════════════════════════════════════════════════════════════════════ */
 
@@ -86,10 +86,11 @@ function showNotification(message, type = 'info', duration = CONFIG.NOTIFICATION
     const container = document.getElementById('notifications');
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
-    notification.innerHTML = `
-        <i class="fas fa-${getNotificationIcon(type)}"></i>
-        <span>${message}</span>
-    `;
+    const icon = document.createElement('i');
+    icon.className = `fas fa-${getNotificationIcon(type)}`;
+    const text = document.createElement('span');
+    text.textContent = message; // may hold a local file name: never markup
+    notification.append(icon, text);
 
     container.appendChild(notification);
 
@@ -190,6 +191,14 @@ async function checkHealth() {
 }
 
 /**
+ * Upload token typed by the operator. Read from the field each time and never
+ * stored: closing the page forgets it.
+ */
+function uploadToken() {
+    return document.getElementById('uploadToken').value.trim();
+}
+
+/**
  * Upload file to server
  */
 async function uploadFile(file, onProgress) {
@@ -215,7 +224,13 @@ async function uploadFile(file, onProgress) {
                     reject(new Error('Invalid response'));
                 }
             } else {
-                reject(new Error('Upload failed'));
+                let reason = `HTTP ${xhr.status}`;
+                try {
+                    reason = JSON.parse(xhr.responseText).message || reason;
+                } catch {
+                    // not JSON: keep the status
+                }
+                reject(new Error(reason));
             }
         });
 
@@ -223,6 +238,7 @@ async function uploadFile(file, onProgress) {
         xhr.addEventListener('abort', () => reject(new Error('Upload aborted')));
 
         xhr.open('POST', CONFIG.UPLOAD_ENDPOINT);
+        xhr.setRequestHeader('Authorization', `Bearer ${uploadToken()}`);
         xhr.send(formData);
     });
 }
@@ -331,14 +347,11 @@ function renderGridView(files) {
                 </div>
             </div>
             <div class="file-actions">
-                <button class="file-btn" onclick="downloadFile('${file.name}')" title="Download">
+                <button class="file-btn" data-action="download" data-file="${file.name}" title="Download">
                     <i class="fas fa-download"></i>
                 </button>
-                <button class="file-btn" onclick="showFileDetails('${file.name}')" title="Details">
+                <button class="file-btn" data-action="details" data-file="${file.name}" title="Details">
                     <i class="fas fa-info-circle"></i>
-                </button>
-                <button class="file-btn" onclick="deleteFile('${file.name}')" title="Delete">
-                    <i class="fas fa-trash-alt"></i>
                 </button>
             </div>
         </div>
@@ -369,10 +382,10 @@ function renderListView(files) {
                     </div>
                 </div>
                 <div class="file-actions">
-                    <button class="file-btn" onclick="downloadFile('${file.name}')">
+                    <button class="file-btn" data-action="download" data-file="${file.name}">
                         <i class="fas fa-download"></i>
                     </button>
-                    <button class="file-btn" onclick="showFileDetails('${file.name}')">
+                    <button class="file-btn" data-action="details" data-file="${file.name}">
                         <i class="fas fa-info-circle"></i>
                     </button>
                 </div>
@@ -398,10 +411,10 @@ function renderTableView(files) {
             <td>${formatFileSize(file.size)}</td>
             <td>${formatDate(file.mod_time)}</td>
             <td>
-                <button class="file-btn" onclick="downloadFile('${file.name}')" title="Download">
+                <button class="file-btn" data-action="download" data-file="${file.name}" title="Download">
                     <i class="fas fa-download"></i>
                 </button>
-                <button class="file-btn" onclick="showFileDetails('${file.name}')" title="Details">
+                <button class="file-btn" data-action="details" data-file="${file.name}" title="Details">
                     <i class="fas fa-info-circle"></i>
                 </button>
             </td>
@@ -508,10 +521,10 @@ function showFileDetails(filename) {
                 <p>${file.description}</p>
             </div>
             <div class="modal-actions">
-                <button class="btn btn-primary" onclick="downloadFile('${file.name}')">
+                <button class="btn btn-primary" data-action="download" data-file="${file.name}">
                     <i class="fas fa-download"></i> Download
                 </button>
-                <button class="btn btn-secondary" onclick="closeModal('fileModal')">
+                <button class="btn btn-secondary" data-action="close-details">
                     <i class="fas fa-times"></i> Close
                 </button>
             </div>
@@ -519,16 +532,6 @@ function showFileDetails(filename) {
     `;
 
     openModal('fileModal');
-}
-
-/**
- * Delete file (placeholder)
- */
-function deleteFile(filename) {
-    if (confirm(`Are you sure you want to delete ${filename}?`)) {
-        showNotification(`Deleted ${filename}`, 'success');
-        fetchFirmwareList();
-    }
 }
 
 // ============================================
@@ -585,6 +588,12 @@ async function handleFiles(files) {
     });
 
     if (fileArray.length === 0) return;
+
+    if (!uploadToken()) {
+        showNotification('Enter the upload token first', 'warning');
+        document.getElementById('uploadToken').focus();
+        return;
+    }
 
     STATE.uploading = true;
     const uploadProgress = document.getElementById('uploadProgress');
@@ -815,14 +824,26 @@ function setupEventListeners() {
         document.getElementById('fileInput').click();
     });
 
-    // Refresh button
-    const refreshBtn = document.querySelector('[onclick="refreshFiles()"]');
-    if (!refreshBtn) {
-        const navRefresh = document.querySelector('[onclick="refreshFiles()"]');
-        if (navRefresh) {
-            navRefresh.addEventListener('click', refreshDashboard);
+    // Buttons of the page and of the rendered file list. One listener instead
+    // of onclick attributes, which the Content-Security-Policy forbids.
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-action]');
+        if (!button) return;
+        switch (button.dataset.action) {
+            case 'refresh':
+                window.refreshDashboard();
+                break;
+            case 'download':
+                window.downloadFile(button.dataset.file);
+                break;
+            case 'details':
+                window.showFileDetails(button.dataset.file);
+                break;
+            case 'close-details':
+                closeModal('fileModal');
+                break;
         }
-    }
+    });
 
     // Action buttons
     document.getElementById('downloadAllBtn')?.addEventListener('click', () => {
@@ -830,9 +851,7 @@ function setupEventListeners() {
     });
 
     document.getElementById('cleanupBtn')?.addEventListener('click', () => {
-        if (confirm('This will remove old files. Continue?')) {
-            showNotification('Cleanup started', 'info');
-        }
+        showNotification('Not available here: delete files in data/firmware on the server', 'info');
     });
 
     document.getElementById('logsBtn')?.addEventListener('click', () => {
@@ -855,24 +874,6 @@ function hideLoadingScreen() {
     const loadingScreen = document.getElementById('loadingScreen');
     if (loadingScreen) {
         loadingScreen.classList.add('hidden');
-    }
-}
-
-// ============================================
-// AOS Animation
-// ============================================
-
-/**
- * Initialize AOS animations
- */
-function initAOS() {
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 100
-        });
     }
 }
 
@@ -909,7 +910,6 @@ async function initializeApp() {
         setupUploadZone();
         setupFilters();
         setupEventListeners();
-        initAOS();
 
         // Fetch data
         await Promise.all([
@@ -923,7 +923,7 @@ async function initializeApp() {
         // Hide loading screen
         setTimeout(hideLoadingScreen, 500);
 
-        console.log('✅ Professional OTA Server v3.0.0 initialized');
+        console.log('✅ Professional OTA Server v4.1.0 initialized');
 
     } catch (error) {
         console.error('Initialization error:', error);
@@ -946,11 +946,10 @@ if (document.readyState === 'loading') {
 }
 
 // ============================================
-// Global utility function for onclick handlers
+// Helpers the static preview replaces (preview-demo.js)
 // ============================================
 window.downloadFile = downloadFile;
 window.showFileDetails = showFileDetails;
-window.deleteFile = deleteFile;
 window.refreshFiles = refreshFiles;
 window.refreshDashboard = refreshDashboard;
 window.toggleTheme = toggleTheme;

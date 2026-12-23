@@ -18,7 +18,7 @@
  */
 
 /* ════════════════════════════════════════════════════════════════════════════
-   Professional OTA Server v3.0.0 - Professional Edition CSS
+   Professional OTA Server v4.1.0 - Professional Edition CSS
    Enhanced Styling for Enterprise Use
    ════════════════════════════════════════════════════════════════════════════ */
 
@@ -986,6 +986,36 @@ a:hover {
     justify-content: space-between;
     font-size: 0.875rem;
     color: var(--text-tertiary);
+}
+
+.upload-token {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem 0;
+}
+
+.upload-token label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.upload-token input {
+    flex: 1;
+    min-width: 16rem;
+    padding: 0.6rem 0.9rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+}
+
+.upload-token input:focus {
+    outline: none;
+    border-color: var(--primary);
 }
 
 .upload-hints {

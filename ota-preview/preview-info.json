@@ -1,9 +1,9 @@
 {
   "component": "Server_OTA web interface",
-  "server_version": "3.0.0",
+  "server_version": "4.1.0",
   "mode": "static-preview",
   "live_api": false,
   "demo_endpoints": ["/api/stats", "/api/health", "/api/firmware/list"],
-  "source_commit": "90c39b16653973aa954eba9d6cf719b58fd61d82",
-  "build_time": "2026-12-23T09:23:40Z"
+  "source_commit": "ac088bcd45cb680e0d7f707135e022b6a679739c",
+  "build_time": "2026-12-23T12:28:50Z"
 }
