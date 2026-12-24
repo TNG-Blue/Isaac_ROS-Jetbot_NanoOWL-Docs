@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="956" viewBox="0 0 2000 956" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"><title>OpenMV vision node — OpenMV_Vision.py</title><desc>Frame loop, estimator, link to the Jetson and commands of the OpenMV camera script.</desc><defs><marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4a5c"/></marker><marker id="data-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#3d4a5c"/></marker><marker id="loop" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="loopopt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loopopt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="opt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7d8590"/></marker><marker id="opt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7d8590"/></marker></defs><rect width="2000" height="956" fill="#ffffff"/>
+<text x="24" y="40" font-size="24" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">OpenMV vision node — OpenMV_Vision.py</text>
+<text x="24" y="64" font-size="14.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Isaac_ROS(ROS2) - Jetson - Robot - Nano - OWL</text>
+<text x="24" y="84" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">version 3.0.0 · any OpenMV Cam (RT1062, N6, …) · MicroPython, ml and csi API · detection and tracking on the camera; it drives no actuator</text>
+<rect x="24" y="100" width="1952" height="374" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="122" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Frame loop · VisionNode.step(), one pass per camera frame</text>
+<g class="box">
+<rect x="40" y="166" width="242" height="134" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="50" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Image sensor</text>
+<text x="50" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">QVGA 320 × 240, RGB565</text>
+<text x="50" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure, gain and white balance:</text>
+<text x="50" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    closed loops of the sensor</text>
+<text x="50" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">2 s to settle at start-up</text>
+<text x="50" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">csi API, sensor API as fallback</text>
+</g>
+<g class="box">
+<rect x="319" y="166" width="242" height="134" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="329" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">1 Sense: detector</text>
+<text x="329" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ml.Model.predict()</text>
+<text x="329" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">trained.tflite, decoder fomo</text>
+<text x="329" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">score ≥ 0.5, NMS IoU 0.3</text>
+<text x="329" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">second gate: confidence ≥ 0.4</text>
+<text x="329" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">at most 10 detections</text>
+</g>
+<g class="box">
+<rect x="598" y="166" width="242" height="134" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="608" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">2 Estimate: assignment</text>
+<text x="608" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">cost 1 − IoU, only inside the gate:</text>
+<text x="608" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">d² = |r|²/σ_g² ≤ χ²₂(0.99) = 9.21</text>
+<text x="608" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">IoU ≥ 0.20, σ_g = 24 px</text>
+<text x="608" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Jonker–Volgenant: minimum cost,</text>
+<text x="608" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    independent of the order</text>
+</g>
+<g class="box">
+<rect x="877" y="166" width="242" height="134" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="887" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">2 Estimate: α-β tracker</text>
+<text x="887" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">predict  p⁻ = p + T·v</text>
+<text x="887" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">update  p = p⁻ + α·r</text>
+<text x="887" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">              v = v⁻ + (β/T)·r,  r = z − p⁻</text>
+<text x="887" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">box size: first-order lag, τ = 0.25 s</text>
+<text x="887" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">new after 2 hits, gone after 10 misses</text>
+</g>
+<g class="box">
+<rect x="1156" y="166" width="242" height="134" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1166" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">3 Publish: JSON line</text>
+<text x="1166" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">detection: seq, timestamp, frame</text>
+<text x="1166" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">objects: id, label, confidence,</text>
+<text x="1166" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    rect, center, velocity, hits</text>
+<text x="1166" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">on change, at least every 1 s</text>
+<text x="1166" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">hello line on every connection</text>
+</g>
+<g class="box">
+<rect x="1435" y="166" width="242" height="134" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1445" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">LinkManager</text>
+<text x="1445" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LAN → Wi-Fi → USB CDC, first that</text>
+<text x="1445" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    works; the choice is kept</text>
+<text x="1445" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">TCP server 192.168.10.5:8080</text>
+<text x="1445" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">a lost cable is waited for</text>
+<text x="1445" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">never blocks the frame loop</text>
+</g>
+<g class="box">
+<rect x="1714" y="166" width="242" height="134" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1724" y="185" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Jetson: jetowl_bridge</text>
+<text x="1724" y="204" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">vision link, TCP client or /dev/ttyACM*</text>
+<text x="1724" y="219.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ target (PointStamped)</text>
+<text x="1724" y="235" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ target_velocity (Vector3Stamped)</text>
+<text x="1724" y="250.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ openmv_out_topic (String)</text>
+<text x="1724" y="266" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">silent for 5 s → /diagnostics WARN</text>
+</g>
+<g class="box">
+<rect x="1435" y="350" width="242" height="108" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1445" y="369" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">CommandHandler</text>
+<text x="1445" y="388" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">one reply line per command</text>
+<text x="1445" y="403.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">GET_STATS, RESET_STATS, HELLO</text>
+<text x="1445" y="419" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LED_ON, LED_OFF, SET_THRESHOLD</text>
+<text x="1445" y="434.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">OTA_CHECK, _DOWNLOAD, _APPLY</text>
+</g>
+<g class="box">
+<rect x="1156" y="350" width="242" height="108" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1166" y="369" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">OTAManager</text>
+<text x="1166" y="388" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">off by default (ENABLE_OTA)</text>
+<text x="1166" y="403.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Server_OTA: list, newest version</text>
+<text x="1166" y="419" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">staging .part, size check</text>
+<text x="1166" y="434.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">swap keeps a .bak, then reboot</text>
+</g>
+<g class="box">
+<rect x="1714" y="350" width="242" height="108" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1724" y="369" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Jetson: openmv_in_topic</text>
+<text x="1724" y="388" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">std_msgs/String, forwarded as a line</text>
+<text x="1724" y="403.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">through the same link</text>
+</g>
+<g class="box">
+<rect x="598" y="350" width="521" height="108" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="608" y="369" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">4 Housekeeping</text>
+<text x="608" y="388" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">frame period T measured every frame; FPS and latency smoothed with τ = 1 s</text>
+<text x="608" y="403.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">status line every 30 frames, gc.collect() every 100 frames</text>
+<text x="608" y="419" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">an exception is counted, the red LED flashes, the loop goes on</text>
+<text x="608" y="434.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">optional hardware watchdog (WATCHDOG_MS, off by default)</text>
+</g>
+<g class="box">
+<rect x="24" y="490" width="960" height="232" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="509" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">The estimator as a transfer function (one axis, input Z = detected centre)</text>
+<text x="34" y="528" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Constant-velocity model with the steady-state gains of its Riccati equation (Kalata 1984):</text>
+<text x="34" y="545.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">λ = σ_a T²/σ_m,   r = (4 + λ − √(8λ + λ²))/4,   α = 1 − r²,   β = 2(1 − r)²;   σ_a = 400 px/s²,  σ_m = 6 px</text>
+<text x="34" y="563.2" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="34" y="580.8" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">position   P(z)/Z(z) = z(αz + β − α) / (z² + (α + β − 2)z + 1 − α)      gain 1 at z = 1: no offset on a target at rest</text>
+<text x="34" y="598.4" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">velocity   V(z)/Z(z) = (β/T) z(z − 1) / (z² + (α + β − 2)z + 1 − α)      filtered derivative, exact at low frequency</text>
+<text x="34" y="616" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="34" y="633.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Stability (Jury): |1 − α| = r² &lt; 1,  χ(1) = β &gt; 0,  χ(−1) = 4 − 2α − β = 4r &gt; 0: true for every λ &gt; 0, where 0 &lt; r &lt; 1.</text>
+<text x="34" y="651.2" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">The gains are computed again in every frame from the measured T, so they follow the frame rate of each board.</text>
+<text x="34" y="668.8" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">The bridge sends position and velocity on: a controller takes target_velocity as feed-forward and never</text>
+<text x="34" y="686.4" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">differentiates target. Checked by Microcontroller/OpenMV/tests: gains, transfer function, optimal assignment,</text>
+<text x="34" y="704" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">velocity estimate and identity, link choice, JSON lines, commands.</text>
+</g>
+<g class="box">
+<rect x="1000" y="490" width="976" height="232" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1010" y="509" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Gains and bandwidth of the tracker against the frame rate</text>
+</g>
+<text x="1012" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">frame rate</text>
+<text x="1150" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">λ</text>
+<text x="1290" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">α</text>
+<text x="1430" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">β</text>
+<text x="1570" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">largest |pole|</text>
+<text x="1740" y="528" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">−3 dB of P(z)/Z(z)</text>
+<rect x="1005" y="532.5" width="966" height="18.5" fill="#eceef1"/>
+<text x="1012" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">10 Hz</text>
+<text x="1150" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.667</text>
+<text x="1290" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.680</text>
+<text x="1430" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.377</text>
+<text x="1570" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.566</text>
+<text x="1740" y="546.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">2.23 Hz</text>
+<text x="1012" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">20 Hz</text>
+<text x="1150" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.167</text>
+<text x="1290" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.437</text>
+<text x="1430" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.125</text>
+<text x="1570" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.750</text>
+<text x="1740" y="565" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">2.40 Hz</text>
+<rect x="1005" y="569.5" width="966" height="18.5" fill="#eceef1"/>
+<text x="1012" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">30 Hz</text>
+<text x="1150" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.074</text>
+<text x="1290" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.319</text>
+<text x="1430" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.061</text>
+<text x="1570" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.825</text>
+<text x="1740" y="583.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">2.48 Hz</text>
+<text x="1012" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">60 Hz</text>
+<text x="1150" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.019</text>
+<text x="1290" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.175</text>
+<text x="1430" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.017</text>
+<text x="1570" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.908</text>
+<text x="1740" y="602" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">2.57 Hz</text>
+<text x="1010" y="624.5" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Computed by this generator with alpha_beta_gains() of the script and its σ_a, σ_m. The frame rate itself</text>
+<text x="1010" y="641.4" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">depends on the board and the model: the script measures it and reports it in stats and in the status line.</text>
+<text x="1010" y="658.2" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve"></text>
+<text x="1010" y="675.1" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">A faster camera averages more detections (smaller α), a slower one trusts each detection more.</text>
+<g class="box">
+<rect x="24" y="738" width="960" height="162" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="757" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Boards and links</text>
+</g>
+<text x="36" y="776" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">board</text>
+<text x="274" y="776" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">wired</text>
+<text x="624" y="776" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">other links</text>
+<rect x="29" y="780.5" width="950" height="18.5" fill="#eceef1"/>
+<text x="36" y="794.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">OpenMV Cam RT1062</text>
+<text x="274" y="794.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Gigabit PoE Shield or PoE Shield (LAN)</text>
+<text x="624" y="794.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Wi-Fi (CYW43), USB CDC</text>
+<text x="36" y="813" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">OpenMV N6 (STM32N657)</text>
+<text x="274" y="813" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Gigabit PoE Shield (LAN)</text>
+<text x="624" y="813" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Wi-Fi (CYW43439), USB CDC</text>
+<rect x="29" y="817.5" width="950" height="18.5" fill="#eceef1"/>
+<text x="36" y="831.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">any other OpenMV Cam</text>
+<text x="274" y="831.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">none</text>
+<text x="624" y="831.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Wi-Fi if fitted, USB CDC</text>
+<text x="34" y="854" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Robot switch 192.168.10.0/24: Jetson #1 .1, FC .2, JetOwl Vision .3, Jetson #2 .4, this camera .5 (static, no DHCP).</text>
+<text x="34" y="870.9" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">auto mode waits 10 s for a cable, then 15 s for Wi-Fi if an SSID is set, then uses USB.</text>
+<g class="box">
+<rect x="1000" y="738" width="976" height="162" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1010" y="757" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Measurement for ROS 2, limits</text>
+<text x="1010" y="776" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">The bridge takes the object with the highest confidence and normalises it with the frame size W × H:</text>
+<text x="1010" y="793.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">x = 2·cx/W − 1,   y = 2·cy/H − 1,   z = √(w·h/(W·H)),   vx = 2·vcx/W,   vy = 2·vcy/H</text>
+<text x="1010" y="811.2" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">z is only a stand-in for the range: a pinhole camera images a size S at distance Z with s = f·S/Z, so Z ∝ 1/z.</text>
+<text x="1010" y="828.8" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1010" y="846.4" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Log lines start with # and are never JSON, so they do not disturb the stream when both share the USB port.</text>
+<text x="1010" y="864" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Output waiting above 8 KiB is dropped as whole lines; a line is never cut.</text>
+<text x="1010" y="881.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Tested on the host (python3 -m pytest Microcontroller/OpenMV/tests); no measurement on a board is recorded here.</text>
+</g>
+<rect x="24" y="923" width="26" height="15" rx="4" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="57" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">code on this board</text>
+<rect x="177.67" y="923" width="26" height="15" rx="4" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="210.67" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">sensor, radio, actuator</text>
+<rect x="352.04" y="923" width="26" height="15" rx="4" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="385.04" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">other board, Jetson, person</text>
+<rect x="553.78" y="923" width="26" height="15" rx="4" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="586.78" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">design data</text>
+<path d="M670.995,931 h38" fill="none" stroke="#3d4a5c" stroke-width="1.5" marker-end="url(#data)"/>
+<text x="716.995" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">data</text>
+<path d="M761.88,931 h38" fill="none" stroke="#d0303b" stroke-width="2.0" stroke-dasharray="6 4" marker-end="url(#loopopt)"/>
+<text x="807.88" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">loop closed outside this board</text>
+<path d="M991.455,931 h38" fill="none" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#opt)"/>
+<text x="1037.46" y="935" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">optional or maintenance</text>
+<polyline points="282,225 319,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="561,225 598,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="840,225 877,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1119,225 1156,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1398,225 1435,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1677,225 1714,225" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1835,166 1835,142 161,142 161,166" fill="none" stroke="#d0303b" stroke-width="2.0" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#loopopt)"/>
+<polyline points="1714,404 1677,404" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1435,404 1398,404" fill="none" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#opt)"/>
+<polyline points="1495,350 1495,326 440,326 440,300" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<rect x="732.145" y="133" width="535.71" height="18" rx="4" fill="#ffffff" stroke="#d0303b" stroke-width="0.8"/>
+<text x="1000" y="146" font-size="11" fill="#d0303b" text-anchor="middle" xml:space="preserve">closed outside the camera: a controller that uses target moves the vehicle, the next frame measures it</text>
+<rect x="800.61" y="317" width="198.78" height="18" rx="4" fill="#ffffff" stroke="#5f6670" stroke-width="0.8"/>
+<text x="900" y="330" font-size="11" fill="#5f6670" text-anchor="middle" xml:space="preserve">SET_THRESHOLD: confidence gate</text>
+</svg>

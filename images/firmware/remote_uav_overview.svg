@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1560" viewBox="0 0 2000 1560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"><title>Remote_UAV — ground controller of the JetOwl aircraft</title><desc>Stick signal chain, radio link, telemetry, missions from the phone, photo downlink and real-time tasks of the Remote_UAV firmware.</desc><defs><marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4a5c"/></marker><marker id="data-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#3d4a5c"/></marker><marker id="loop" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="loopopt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loopopt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="opt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7d8590"/></marker><marker id="opt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7d8590"/></marker></defs><rect width="2000" height="1560" fill="#ffffff"/>
+<text x="24" y="40" font-size="24" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Remote_UAV — ground controller of the JetOwl aircraft</text>
+<text x="24" y="64" font-size="14.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Isaac_ROS(ROS2) - Jetson - Robot - Nano - OWL</text>
+<text x="24" y="84" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Arduino GIGA R1 WiFi (STM32H747) · Display Shield · 2 × LR1121 · full-duplex LoRa link, protocol v5 · RTX5 (the same code is tested on FreeRTOS) · the pilot closes the outer loop</text>
+<rect x="24" y="100" width="1952" height="410" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="122" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Pilot loop · stick → filter → radio → aircraft → telemetry → screen → pilot</text>
+<g class="box">
+<rect x="40" y="140" width="170" height="354" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="50" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Pilot</text>
+<text x="50" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">moves the sticks</text>
+<text x="50" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ANGLE: tilt ≤ 35°,</text>
+<text x="50" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    yaw rate, thrust</text>
+<text x="50" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">AUTO: Jetson flies</text>
+<text x="50" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ARM: press</text>
+<text x="50" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">KILL: hold, disarms</text>
+<text x="50" y="271" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    at once</text>
+<text x="50" y="286.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">RTH: request, only</text>
+<text x="50" y="302" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    in AUTO</text>
+<text x="50" y="317.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="50" y="333" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">sees the measured</text>
+<text x="50" y="348.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">state of the aircraft</text>
+</g>
+<g class="box">
+<rect x="240" y="140" width="262" height="156" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="250" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Sticks and buttons</text>
+<text x="250" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">roll, pitch, yaw, throttle on A0–A3</text>
+<text x="250" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">12-bit ADC, 500 Hz hardware timer</text>
+<text x="250" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ARM, KILL, MODE, RTH, AUX: 20 ms</text>
+<text x="250" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    debounce</text>
+<text x="250" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">stuck at a rail for 100 ms → fault flag,</text>
+<text x="250" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the FC ignores the sticks</text>
+<text x="250" y="271" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">battery on A4, warning below 7.0 V</text>
+</g>
+<g class="box">
+<rect x="532" y="140" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="542" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Filter</text>
+<rect x="717.145" y="146" width="69.855" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="752.072" y="157.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">input · rank 6</text>
+<text x="542" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">median of 3: any single spike removed</text>
+<text x="542" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Butterworth, 2nd order, f_c = 7.93 Hz</text>
+<text x="542" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">bilinear transform, pre-warped</text>
+<text x="542" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">≤ −20 dB at 25 Hz: anti-alias filter</text>
+<text x="542" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    of the 50 Hz frames</text>
+<text x="542" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">group delay 28 ms</text>
+</g>
+<g class="box">
+<rect x="824" y="140" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="834" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Calibration, curve</text>
+<rect x="1009.14" y="146" width="69.855" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1044.07" y="157.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">input · rank 6</text>
+<text x="834" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">min / centre / max of every axis</text>
+<text x="834" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">deadband 3σ, σ measured at rest:</text>
+<text x="834" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    a centred stick sends exactly 0</text>
+<text x="834" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">y = tan(αx)/tan α, centre gain 0.5</text>
+<text x="834" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">throttle stays linear</text>
+<text x="834" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">changed only while disarmed</text>
+</g>
+<g class="box">
+<rect x="1116" y="140" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1126" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Command frame</text>
+<rect x="1317.67" y="146" width="53.325" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1344.34" y="157.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">uplink · 5</text>
+<text x="1126" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">every 20 ms: RC 21 B; RCX 37 B, at</text>
+<text x="1126" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    most 1 in 5, + mission or photo data</text>
+<text x="1126" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">AES-CMAC (4 B) over the nonce of the</text>
+<text x="1126" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    receiver, sequence number: no replay</text>
+<text x="1126" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ARM refused above 20 % throttle, and</text>
+<text x="1126" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    checked again by the FC</text>
+</g>
+<g class="box">
+<rect x="1408" y="140" width="262" height="156" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="1418" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">LR1121 #1 · 2.4 GHz</text>
+<text x="1418" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">sends commands: SF6, 812 kHz, 13 dBm</text>
+<text x="1418" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">5.22 ms on air, 50 Hz</text>
+<text x="1418" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">hops over 20 channels, 2402–2478 MHz</text>
+<text x="1418" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">adaptive: a set of ≥ 15 channels that</text>
+<text x="1418" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the FC announces (HOPMAP page)</text>
+<text x="1418" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">then receives one photo frame</text>
+</g>
+<g class="box">
+<rect x="1724" y="140" width="236" height="354" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1734" y="159" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Aircraft: JetOwl FC</text>
+<text x="1734" y="178" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">rc_input → cmd_guard</text>
+<text x="1734" y="193.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">attitude loop 250 Hz</text>
+<text x="1734" y="209" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">rate loop 1 kHz</text>
+<text x="1734" y="224.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">mixer → ESC → 12 rotors</text>
+<text x="1734" y="240" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">feedback: IMU, rotor speed</text>
+<text x="1734" y="255.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1734" y="271" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ANGLE: only these sticks</text>
+<text x="1734" y="286.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">AUTO: only the Jetson</text>
+<text x="1734" y="302" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1734" y="317.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">no command for 0.1 s → the FC</text>
+<text x="1734" y="333" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">descends, lands and disarms</text>
+<text x="1734" y="348.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">on its own</text>
+<text x="1734" y="364" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1734" y="379.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">stick → set-point: 46 ms mean</text>
+<text x="1734" y="395" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">(28 filter + 10 wait + 5 air</text>
+<text x="1734" y="410.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">+ &lt; 1 code + ≤ 4 loop tick)</text>
+</g>
+<g class="box">
+<rect x="1408" y="338" width="262" height="156" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="1418" y="357" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">LR1121 #2 · 921.4 MHz</text>
+<text x="1418" y="376" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">receives telemetry only, all the time</text>
+<text x="1418" y="391.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">SF7, 250 kHz, 41.08 ms on air, 10 Hz</text>
+<text x="1418" y="407" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">one 24 B page per frame:</text>
+<text x="1418" y="422.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    POWER, RPM, DIAG, GNSS,</text>
+<text x="1418" y="438" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    GNSS_AUX, NAV, MISSION, HOPMAP</text>
+<text x="1418" y="453.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">second band: commands never wait</text>
+<text x="1418" y="469" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    for telemetry</text>
+</g>
+<g class="box">
+<rect x="1116" y="338" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1126" y="357" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Telemetry</text>
+<rect x="1304.09" y="344" width="66.91" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1337.55" y="355.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">downlink · 4</text>
+<text x="1126" y="376" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">RX interrupt + 20 ms poll</text>
+<text x="1126" y="391.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">CMAC and replay check first</text>
+<text x="1126" y="407" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LQ: received share of 64 frames</text>
+<text x="1126" y="422.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">RSSI, SNR: low-pass, τ = 0.5 s</text>
+<text x="1126" y="438" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">grade from the Rayleigh outage:</text>
+<text x="1126" y="453.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    GOOD ≥ 20 dB, FAIR ≥ 9.8 dB</text>
+<text x="1126" y="469" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">3 pages missing → link down</text>
+</g>
+<g class="box">
+<rect x="824" y="338" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="834" y="357" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Shared state</text>
+<text x="834" y="376" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">InputState, LinkState: mutex with</text>
+<text x="834" y="391.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    priority inheritance, whole copies</text>
+<text x="834" y="407" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">RtReport, MissionView</text>
+<text x="834" y="422.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">screen → input, net: FIFO queues</text>
+<text x="834" y="438" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">task statistics: sequence lock,</text>
+<text x="834" y="453.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the writer never waits</text>
+</g>
+<g class="box">
+<rect x="532" y="338" width="262" height="156" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="542" y="357" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">User interface</text>
+<rect x="752.58" y="344" width="34.42" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="769.79" y="355.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">ui · 1</text>
+<text x="542" y="376" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LVGL 9, refreshed at 10 Hz</text>
+<text x="542" y="391.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">dashboard with artificial horizon</text>
+<text x="542" y="407" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">pages Joystick, System, Mission,</text>
+<text x="542" y="422.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    Camera; Wi-Fi / Bluetooth drawer</text>
+<text x="542" y="438" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">shows measured values, never the</text>
+<text x="542" y="453.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    commands that were sent</text>
+</g>
+<g class="box">
+<rect x="240" y="338" width="262" height="156" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="250" y="357" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Screen, LED, buzzer</text>
+<text x="250" y="376" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Display Shield 800 × 480 with touch</text>
+<text x="250" y="391.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LED: green good, yellow poor, red lost</text>
+<text x="250" y="407" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LED blinks: public default link key</text>
+<text x="250" y="422.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">buzzer at 2 Hz: telemetry lost while</text>
+<text x="250" y="438" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the aircraft is armed</text>
+</g>
+<rect x="24" y="526" width="1952" height="184" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="548" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Mission from the phone · the phone never commands the aircraft, the pilot confirms on this screen</text>
+<g class="box">
+<rect x="40" y="562" width="242" height="104" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="50" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">JetbotNanoOWL app</text>
+<text x="50" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">satellite map, path planner</text>
+<text x="50" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">USB-C (preferred) or Bluetooth LE</text>
+<text x="50" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">BEGIN, items, END + CRC-32</text>
+<text x="50" y="646.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">heartbeat 2 Hz</text>
+</g>
+<g class="box">
+<rect x="319" y="562" width="242" height="104" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="329" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Phone link</text>
+<rect x="501.245" y="568" width="52.755" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="527.622" y="579.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">phone · 0</text>
+<text x="329" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">COBS frames with CRC-16</text>
+<text x="329" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">sends STATUS 10 Hz, POSITION</text>
+<text x="329" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    5 Hz, MISSION 2 Hz</text>
+<text x="329" y="646.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">phone silent 1.5 s → absent</text>
+</g>
+<g class="box">
+<rect x="598" y="562" width="242" height="104" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="608" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Checks</text>
+<rect x="771.98" y="568" width="61.02" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="802.49" y="579.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">relay_logic</text>
+<text x="608" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">every item there, CRC-32 equal</text>
+<text x="608" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">0–120 m above take-off</text>
+<text x="608" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">legs ≤ 2 km, ≤ 32 waypoints</text>
+</g>
+<g class="box">
+<rect x="877" y="562" width="242" height="104" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="887" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Pilot confirms</text>
+<text x="887" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Accept: sent to the aircraft</text>
+<text x="887" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Start: a START of the phone only</text>
+<text x="887" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    asks this question</text>
+<text x="887" y="646.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ABORT passes directly</text>
+</g>
+<g class="box">
+<rect x="1156" y="562" width="242" height="104" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1166" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Upload</text>
+<rect x="1327.04" y="568" width="63.965" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1359.02" y="579.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">mission_ctl</text>
+<text x="1166" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ITEM, COMMIT, START on the</text>
+<text x="1166" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    auxiliary channel of RCX</text>
+<text x="1166" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">new mission id each time</text>
+</g>
+<g class="box">
+<rect x="1435" y="562" width="242" height="104" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1445" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">JetOwl FC</text>
+<text x="1445" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">acknowledges the items on the</text>
+<text x="1445" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    MISSION page</text>
+<text x="1445" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ /jetowl/mission/geo</text>
+</g>
+<g class="box">
+<rect x="1714" y="562" width="242" height="104" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1724" y="581" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Jetson: geo_mission_node</text>
+<text x="1724" y="600" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">WGS-84 → local ENU metres</text>
+<text x="1724" y="615.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">flown only with MODE on AUTO</text>
+<text x="1724" y="631" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ /jetowl/mission/progress</text>
+</g>
+<rect x="24" y="726" width="1952" height="200" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="748" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Photo from the aircraft · selective repeat until the CRC-32 of the whole file is right</text>
+<g class="box">
+<rect x="40" y="762" width="242" height="120" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="50" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Camera page</text>
+<rect x="240.58" y="768" width="34.42" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="257.79" y="779.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">ui · 1</text>
+<text x="50" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">CAPTURE, four sizes:</text>
+<text x="50" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">160 × 120 … 640 × 480,</text>
+<text x="50" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">3, 8, 14 or 24 KiB</text>
+<text x="50" y="846.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">last 6 photos, full screen</text>
+</g>
+<g class="box">
+<rect x="319" y="762" width="242" height="120" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="329" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Request</text>
+<rect x="498.3" y="768" width="55.7" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="526.15" y="779.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">image_ctl</text>
+<text x="329" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">IMG_REQ on the auxiliary channel,</text>
+<text x="329" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    repeated until STATUS answers</text>
+<text x="329" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">no answer in 3 s → reported</text>
+</g>
+<g class="box">
+<rect x="598" y="762" width="242" height="120" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="608" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">FC → Jetson</text>
+<text x="608" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">/jetowl/camera/request</text>
+<text x="608" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">IMX477, JPEG on the GPU (CUDA)</text>
+<text x="608" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">/jetowl/camera/jpeg, 384 B parts</text>
+<text x="608" y="846.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">the FC resends what is missing</text>
+</g>
+<g class="box">
+<rect x="877" y="762" width="242" height="120" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="887" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Image slot · 2.4 GHz</text>
+<text x="887" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">one frame after each command, on</text>
+<text x="887" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the same channel, SF5</text>
+<text x="887" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">63 B, 47 B of photo: 2115 B/s</text>
+<text x="887" y="846.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">own CMAC key and counter</text>
+</g>
+<g class="box">
+<rect x="1156" y="762" width="242" height="120" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1166" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">or photo boost</text>
+<rect x="1329.98" y="768" width="61.02" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1360.49" y="779.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">rflink_band</text>
+<text x="1166" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">commands move to 921.4 MHz</text>
+<text x="1166" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">162 B frames, 8 dBm: 6815 B/s</text>
+<text x="1166" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">both bands while changing over</text>
+<text x="1166" y="846.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">leaves when a band gets weak</text>
+<text x="1166" y="862" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">24 KB: 13.1 s → 4.0 s (simulated)</text>
+</g>
+<g class="box">
+<rect x="1435" y="762" width="242" height="120" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1445" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Reassembly</text>
+<rect x="1614.3" y="768" width="55.7" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1642.15" y="779.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">image_ctl</text>
+<text x="1445" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">bitmap of the 47 B chunks</text>
+<text x="1445" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">IMG_ACK: window of 80 chunks</text>
+<text x="1445" y="831" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">CRC-32 over the whole file</text>
+</g>
+<g class="box">
+<rect x="1714" y="762" width="242" height="120" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1724" y="781" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Decoder → screen</text>
+<rect x="1896.82" y="768" width="52.185" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1922.91" y="779.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">jpeg_dec</text>
+<text x="1724" y="800" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">baseline JPEG, fixed point</text>
+<text x="1724" y="815.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">top-down preview while receiving</text>
+</g>
+<g class="box">
+<rect x="24" y="942" width="1180" height="250" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="961" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Tasks · deadline-monotonic ranks, response times checked while running</text>
+</g>
+<text x="36" y="980" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">task</text>
+<text x="164" y="980" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">rank</text>
+<text x="219" y="980" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">release</text>
+<text x="444" y="980" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">deadline</text>
+<text x="554" y="980" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">work</text>
+<rect x="29" y="984.5" width="1170" height="18" fill="#eceef1"/>
+<text x="36" y="998" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">input</text>
+<text x="164" y="998" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">6</text>
+<text x="219" y="998" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">hardware timer, 2 ms</text>
+<text x="444" y="998" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">2 ms</text>
+<text x="554" y="998" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ADC, filter, calibration, curve, buttons, battery</text>
+<text x="36" y="1016" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">uplink</text>
+<text x="164" y="1016" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">5</text>
+<text x="219" y="1016" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">hardware timer, 20 ms</text>
+<text x="444" y="1016" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">3 ms to TX</text>
+<text x="554" y="1016" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">command frame, CMAC, hop, transmit; then the photo frame</text>
+<rect x="29" y="1020.5" width="1170" height="18" fill="#eceef1"/>
+<text x="36" y="1034" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">downlink</text>
+<text x="164" y="1034" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">4</text>
+<text x="219" y="1034" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">RX interrupt + 20 ms poll</text>
+<text x="444" y="1034" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">10.37 ms</text>
+<text x="554" y="1034" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">telemetry, authentication, link quality</text>
+<text x="36" y="1052" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">supervisor</text>
+<text x="164" y="1052" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">3</text>
+<text x="219" y="1052" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">250 ms</text>
+<text x="444" y="1052" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">250 ms</text>
+<text x="554" y="1052" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">watchdog (2 s), LED, buzzer, response-time analysis</text>
+<rect x="29" y="1056.5" width="1170" height="18" fill="#eceef1"/>
+<text x="36" y="1070" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ui</text>
+<text x="164" y="1070" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">1</text>
+<text x="219" y="1070" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">next LVGL timer</text>
+<text x="444" y="1070" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">33 ms, soft</text>
+<text x="554" y="1070" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">screen and touch, the only task that calls LVGL</text>
+<text x="36" y="1088" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">phone, net, store</text>
+<text x="164" y="1088" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">0</text>
+<text x="219" y="1088" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">20 ms, queue, notification</text>
+<text x="444" y="1088" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">—</text>
+<text x="554" y="1088" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">phone link; Wi-Fi / Bluetooth; flash writes</text>
+<text x="34" y="1110" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">Analysis (Joseph &amp; Pandya; Audsley et al.):  w = C_i + B_i + Σ ⌈(w + J_j)/T_j⌉·C_j over the higher ranks,  R_i = w + J_i ≤ D_i,</text>
+<text x="34" y="1126.2" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">with the largest measured C and mutex hold times, every second. The watchdog is served only while every task meets its deadline.</text>
+<text x="34" y="1142.4" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">All tasks, stacks, mutexes and queues are static. While the aircraft is armed no new Wi-Fi or Bluetooth activity starts (2.4 GHz).</text>
+<g class="box">
+<rect x="1220" y="942" width="756" height="250" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1230" y="961" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">The stick filter as a transfer function</text>
+<text x="1230" y="980" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">H(s) = ω_c² / (s² + √2·ω_c·s + ω_c²),   ω_c = 2π·7.93 rad/s</text>
+<text x="1230" y="996.9" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">f_c = f_N/(10^(A/10) − 1)^(1/4) = 25/99^(1/4) Hz: the Nyquist rate of the frames, A = 20 dB</text>
+<text x="1230" y="1013.8" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">K = tan(π f_c/f_s), f_s = 500 Hz, pre-warped bilinear transform:</text>
+<text x="1230" y="1030.7" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">H(z) = 2.318·10⁻³·(1 + 2z⁻¹ + z⁻²) / (1 − 1.8593z⁻¹ + 0.8686z⁻²)</text>
+<text x="1230" y="1047.6" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">|H(0)| = 0 dB,  |H(7.93 Hz)| = −3.01 dB,  |H(25 Hz)| = −20.1 dB,  delay √2/ω_c = 28 ms</text>
+<text x="1230" y="1064.5" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1230" y="1081.4" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Response curve y = tan(αx)/tan α: strictly increasing, 0 → 0, ±1 → ±1; centre gain g₀ = α/tan α</text>
+<text x="1230" y="1098.3" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">g₀ = 0.5 ⇒ α = 1.166 rad. It has the least mean-square command error when the pilot's commands</text>
+<text x="1230" y="1115.2" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">follow p(y) ∝ (1 + tan²α·y²)⁻³ (Bennett, Panter &amp; Dite); the Joystick page fits α to the flight</text>
+<text x="1230" y="1132.1" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">by maximum likelihood. Tests: test_stick_dsp, test_stick_curve.</text>
+<text x="1230" y="1149" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">In the aircraft the loops of the FC are closed on the IMU and the rotor speed; here the pilot</text>
+<text x="1230" y="1165.9" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">closes the outer loop on the telemetry.</text>
+</g>
+<g class="box">
+<rect x="24" y="1208" width="1180" height="296" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="1227" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Radio plan</text>
+</g>
+<text x="44" y="1254" font-size="12" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">One period of the 2.4 GHz modules, to scale [ms]</text>
+<rect x="44.0" y="1266" width="268.1" height="26" rx="3" fill="#f9d7dc" stroke="#c94a5a"/>
+<text x="178.059" y="1283" font-size="11" fill="#2b3340" text-anchor="middle" xml:space="preserve">command, 5.22</text>
+<rect x="363.5" y="1266" width="316.2" height="26" rx="3" fill="#dbe8fa" stroke="#5b7fb5"/>
+<text x="521.605" y="1283" font-size="11" fill="#2b3340" text-anchor="middle" xml:space="preserve">image frame, 6.16</text>
+<rect x="1071.3" y="1266" width="102.7" height="26" rx="3" fill="#f9d7dc" stroke="#c94a5a"/>
+<text x="1122.64" y="1283" font-size="11" fill="#2b3340" text-anchor="middle" xml:space="preserve">next</text>
+<text x="876.091" y="1283" font-size="11" fill="#5f6670" text-anchor="middle" xml:space="preserve">free</text>
+<path d="M44,1298 h1130" stroke="#8b9099" fill="none"/>
+<path d="M44.0,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="44" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">0</text>
+<path d="M146.7,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="146.727" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">2</text>
+<path d="M249.5,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="249.455" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">4</text>
+<path d="M352.2,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="352.182" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">6</text>
+<path d="M454.9,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="454.909" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">8</text>
+<path d="M557.6,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="557.636" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">10</text>
+<path d="M660.4,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="660.364" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">12</text>
+<path d="M763.1,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="763.091" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">14</text>
+<path d="M865.8,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="865.818" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">16</text>
+<path d="M968.5,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="968.545" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">18</text>
+<path d="M1071.3,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="1071.27" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">20</text>
+<path d="M1174.0,1298 v4" stroke="#8b9099" fill="none"/>
+<text x="1174" y="1314" font-size="10" fill="#5f6670" text-anchor="middle" xml:space="preserve">22</text>
+<text x="36" y="1346" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Why it always fits</text>
+<text x="36" y="1367" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Hop margin of the FC: T − ToA − g = 20 − 5.22 − 5 = 9.78 ms &gt; 0, with the guard g ≥ jitter 3 ms + 1.97 ms (the longer RCX frame).</text>
+<text x="36" y="1385" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Photo frame: 1 + 6.16 + 0.5 = 7.66 ms ≤ 20 − 3 − 5.22 = 11.78 ms, and ≤ 9.81 ms after an RCX frame: every period has a slot.</text>
+<text x="36" y="1403" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Search after a loss: the receiver waits on channel π[0], which every permutation visits once in 20 frames: found again in ≤ 0.4 s.</text>
+<text x="36" y="1421" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Failsafe: five frames in a row lost start the descent; with 10 % independent loss that is 0.1⁵ = 10⁻⁵ per frame.</text>
+<text x="36" y="1439" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Photo boost: at most 3 periods = 60 ms without a command if a band dies, below the 100 ms limit of the FC (host test).</text>
+<text x="36" y="1457" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Adaptive hopping: the Jetson proposes the channel set, the FC checks and announces it, both ends switch at the same frame number.</text>
+<text x="36" y="1483" font-size="12" fill="#5f6670" text-anchor="start" xml:space="preserve">Both firmwares share src/rflink/ byte for byte (RFLINK_PLAN, RFLINK_REGION); keys: tools/rflink_keygen.py of JetOwl_FlightControl, never committed.</text>
+<g class="box">
+<rect x="1220" y="1208" width="756" height="296" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1230" y="1227" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Pins</text>
+</g>
+<text x="1232" y="1246" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">signal</text>
+<text x="1470" y="1246" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">pins of the GIGA R1</text>
+<rect x="1225" y="1250.5" width="746" height="18" fill="#eceef1"/>
+<text x="1232" y="1264" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LR1121 #1 (2.4 GHz)</text>
+<text x="1470" y="1264" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">SPI1 D11–D13, NSS D10, BUSY D9, DIO9 D8, RESET D7</text>
+<text x="1232" y="1282" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">LR1121 #2 (921.4 MHz)</text>
+<text x="1470" y="1282" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">SPI D89–D91, NSS D6, BUSY D5, DIO9 D4, RESET D3</text>
+<rect x="1225" y="1286.5" width="746" height="18" fill="#eceef1"/>
+<text x="1232" y="1300" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">sticks R / P / Y / T</text>
+<text x="1470" y="1300" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">A0 / A1 / A2 / A3</text>
+<text x="1232" y="1318" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">battery, 20 k / 10 k divider</text>
+<text x="1470" y="1318" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">A4</text>
+<rect x="1225" y="1322.5" width="746" height="18" fill="#eceef1"/>
+<text x="1232" y="1336" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">ARM / KILL / MODE / RTH / AUX</text>
+<text x="1470" y="1336" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">D2 / D14 / D15 / D16 / D17, to GND</text>
+<text x="1232" y="1354" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">buzzer</text>
+<text x="1470" y="1354" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">D18</text>
+<rect x="1225" y="1358.5" width="746" height="18" fill="#eceef1"/>
+<text x="1232" y="1372" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">D22–D53</text>
+<text x="1470" y="1372" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">not free: Display Shield</text>
+<text x="1230" y="1394" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">Host tests: test_stick_dsp, test_stick_curve, test_rt_sched, test_rflink, test_ui_logic,</text>
+<text x="1230" y="1410.2" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">test_phone_link, test_relay_logic, test_jpeg_dec; tests/rtos (FreeRTOS kernel);</text>
+<text x="1230" y="1426.4" font-size="12.0" fill="#5f6670" text-anchor="start" xml:space="preserve">tests/sim (the LVGL screens). Not yet measured on hardware: README §5.</text>
+<rect x="24" y="1527" width="26" height="15" rx="4" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="57" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">code on this board</text>
+<rect x="177.67" y="1527" width="26" height="15" rx="4" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="210.67" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">sensor, radio, actuator</text>
+<rect x="352.04" y="1527" width="26" height="15" rx="4" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="385.04" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">other board, Jetson, person</text>
+<rect x="553.78" y="1527" width="26" height="15" rx="4" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="586.78" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">design data</text>
+<path d="M670.995,1535 h38" fill="none" stroke="#3d4a5c" stroke-width="1.5" marker-end="url(#data)"/>
+<text x="716.995" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">data</text>
+<path d="M761.88,1535 h38" fill="none" stroke="#d0303b" stroke-width="2.2" marker-end="url(#loop)"/>
+<text x="807.88" y="1539" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">closed loop</text>
+<polyline points="210,210 240,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="502,210 532,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="794,210 824,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1086,210 1116,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1378,210 1408,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1670,210 1724,210" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1724,418 1670,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1408,418 1378,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1116,418 1086,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="824,418 794,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="532,418 502,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="240,418 210,418" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="955,296 955,338" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="282,614 319,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="561,614 598,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="840,614 877,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1119,614 1156,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1398,614 1435,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1677,614 1714,614" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1556,666 1556,688 440,688 440,666" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="282,822 319,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="561,822 598,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="840,822 877,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1119,822 1156,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1398,822 1435,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1677,822 1714,822" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1556,882 1556,904 719,904 719,882" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<rect x="881.525" y="679" width="236.95" height="18" rx="4" fill="#ffffff" stroke="#5f6670" stroke-width="0.8"/>
+<text x="1000" y="692" font-size="11" fill="#5f6670" text-anchor="middle" xml:space="preserve">MISSION page: items held, active waypoint</text>
+<rect x="1026.97" y="895" width="226.06" height="18" rx="4" fill="#ffffff" stroke="#5f6670" stroke-width="0.8"/>
+<text x="1140" y="908" font-size="11" fill="#5f6670" text-anchor="middle" xml:space="preserve">IMG_ACK: missing chunks are sent again</text>
+</svg>

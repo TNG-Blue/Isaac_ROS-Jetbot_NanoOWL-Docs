@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1456" viewBox="0 0 2000 1456" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"><title>JetOwl Vision — camera firmware overview</title><desc>Image control loop, frame path, micro-ROS node, optical flow, update and black box of the JetOwl_Vision firmware.</desc><defs><marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d4a5c"/></marker><marker id="data-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#3d4a5c"/></marker><marker id="loop" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="loopopt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d0303b"/></marker><marker id="loopopt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#d0303b"/></marker><marker id="opt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7d8590"/></marker><marker id="opt-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7d8590"/></marker></defs><rect width="2000" height="1456" fill="#ffffff"/>
+<text x="24" y="40" font-size="24" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">JetOwl Vision — camera firmware overview</text>
+<text x="24" y="64" font-size="14.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Isaac_ROS(ROS2) - Jetson - Robot - Nano - OWL</text>
+<text x="24" y="84" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">STM32N657X0 (Cortex-M55, TrustZone) · FreeRTOS · Sony IMX335 · 192.168.10.3 on the robot switch · closed image-control loops in red</text>
+<rect x="24" y="100" width="1952" height="252" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="122" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Image control · one step per frame, T = 1/30 s, in the logarithm of the brightness</text>
+<g class="box">
+<rect x="40" y="192" width="291" height="144" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="50" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">IMX335 image sensor</text>
+<text x="50" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">2592 × 1944, RAW10, 30 fps</text>
+<text x="50" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">CSI-2, 2 lanes</text>
+<text x="50" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">brightness = light · exposure · gain</text>
+<text x="50" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">actuators: exposure in lines of 7 µs,</text>
+<text x="50" y="292" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    analogue gain in steps of 0.3 dB</text>
+</g>
+<g class="box">
+<rect x="365" y="192" width="291" height="144" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="375" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">DCMIPP pipe 1 · ISP</text>
+<text x="375" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">black level → white-balance gain →</text>
+<text x="375" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    demosaicing → statistics</text>
+<text x="375" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ 640 × 480 → gamma → RGB565</text>
+<text x="375" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">clock 200 MHz, writes by itself</text>
+</g>
+<g class="box">
+<rect x="690" y="192" width="291" height="144" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="700" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Measurement</text>
+<rect x="910.035" y="198" width="63.965" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="942.018" y="209.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">camera · 40</text>
+<text x="700" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">mean R, G, B of the centre of the image</text>
+<text x="700" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">z = ln(mean G) for the exposure</text>
+<text x="700" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">z = ln(R/G), ln(B/G) for the white</text>
+<text x="700" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    balance: the loops do not interact</text>
+<text x="700" y="292" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">mean G outside 2…240: only a bound</text>
+</g>
+<g class="box">
+<rect x="1015" y="192" width="291" height="144" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1025" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Scene estimate · Kalman filter</text>
+<text x="1025" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">z[k] = u[k − D] + d[k] + v[k]</text>
+<text x="1025" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">the scene d is the disturbance,</text>
+<text x="1025" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    a random walk</text>
+<text x="1025" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">d̂ ← d̂ + K(z − u[k − D] − d̂)</text>
+<text x="1025" y="292" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">K = 0.3904 exposure, 0.2702 balance</text>
+</g>
+<g class="box">
+<rect x="1340" y="192" width="291" height="144" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1350" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Control law</text>
+<text x="1350" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">u = z_ref − d̂ (certainty equivalence)</text>
+<text x="1350" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">integral action: no steady error</text>
+<text x="1350" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure: at most ×2 per frame</text>
+<text x="1350" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">the filter uses the u really applied:</text>
+<text x="1350" y="292" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    no wind-up at the limits</text>
+</g>
+<g class="box">
+<rect x="1665" y="192" width="291" height="144" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1675" y="211" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Actuator allocation</text>
+<text x="1675" y="230" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure first, then gain (less noise)</text>
+<text x="1675" y="245.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure 7 µs … 31.4 ms</text>
+<text x="1675" y="261" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">gain 0 … 72 dB, balance 1 … 3.5</text>
+<text x="1675" y="276.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">rounded to the steps of the hardware,</text>
+<text x="1675" y="292" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    then written over I2C / ISP</text>
+</g>
+<rect x="24" y="368" width="1952" height="372" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="390" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Frames · preview, optical flow</text>
+<g class="box">
+<rect x="40" y="408" width="291" height="132" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="50" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Never a torn frame</text>
+<text x="50" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">the interrupt picks the next buffer</text>
+<text x="50" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    outside {capturing} ∪ {held}</text>
+<text x="50" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">none free → the frame is dropped</text>
+<text x="50" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    and counted</text>
+<text x="50" y="508" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">proof: CAMERA_CSI_RTOS.md §3</text>
+</g>
+<g class="box">
+<rect x="365" y="408" width="291" height="132" rx="8" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="375" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Frame buffers</text>
+<text x="375" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">2 × 614 400 B in AXISRAM3–6</text>
+<text x="375" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">frame interrupt wakes the camera</text>
+<text x="375" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    thread and the reader</text>
+<text x="375" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">CAM_AcquireFrame, CAM_ReleaseFrame</text>
+</g>
+<g class="box">
+<rect x="690" y="408" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="700" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Frame reader</text>
+<rect x="889.8" y="414" width="84.2" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="931.9" y="425.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">defaultTask · 24</text>
+<text x="700" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">takes the newest frame</text>
+<text x="700" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">UrosApp_OfferFrame: preview</text>
+<text x="700" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">FlowApp_OfferFrame: optical flow</text>
+<text x="700" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">gives the buffer back</text>
+</g>
+<g class="box">
+<rect x="1015" y="408" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1025" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Preview</text>
+<rect x="1227.34" y="414" width="71.66" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1263.17" y="425.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">cam_preview</text>
+<text x="1025" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">D × D box filter, then decimation by D:</text>
+<text x="1025" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    zeros exactly where it would alias</text>
+<text x="1025" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">rgb8 160 × 120, 5 Hz (D = 4)</text>
+<text x="1025" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">or mono8 320 × 240, up to 14.9 Hz</text>
+<text x="1025" y="508" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">rounded once: error ≤ 0.5 LSB</text>
+</g>
+<g class="box">
+<rect x="1340" y="408" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1350" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">micro-ROS node jetowl_vision</text>
+<rect x="1573.62" y="414" width="50.38" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1598.81" y="425.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">uros · 24</text>
+<text x="1350" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">10 ms cycle, XRCE-DDS over UDP :8888</text>
+<text x="1350" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ /jetowl_vision/image_preview</text>
+<text x="1350" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ /jetowl_vision/status, 1 Hz</text>
+<text x="1350" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">← /jetowl_vision/preview_mode</text>
+<text x="1350" y="508" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">services ota/start, ota/apply</text>
+</g>
+<g class="box">
+<rect x="1665" y="408" width="291" height="132" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1675" y="427" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Jetson 192.168.10.1</text>
+<text x="1675" y="446" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">micro-ROS agent, UDP :8888</text>
+<text x="1675" y="461.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">jetowl_bridge: checks size, rate,</text>
+<text x="1675" y="477" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    age, counts lost images</text>
+<text x="1675" y="492.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">→ jetowl_vision/image, /diagnostics</text>
+<text x="1675" y="508" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">chooses the preview mode</text>
+</g>
+<g class="box">
+<rect x="40" y="584" width="291" height="140" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="50" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Pyramid</text>
+<rect x="273.05" y="590" width="50.95" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="298.525" y="601.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">flow · 16</text>
+<text x="50" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">mono8 160 × 120, up to 30 Hz</text>
+<text x="50" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">3 levels, 2 × 2 box per level</text>
+<text x="50" y="653" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    (anti-alias for each halving)</text>
+<text x="50" y="668.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">reach about 48 px per frame</text>
+</g>
+<g class="box">
+<rect x="365" y="584" width="291" height="140" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="375" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Features · Shi–Tomasi</text>
+<text x="375" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">best corner in each cell of 8 × 6</text>
+<text x="375" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">λ_min ≥ 2: 0.1 px at 1 grey of noise</text>
+<text x="375" y="653" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">λ_min ≥ 0.3 λ_max: no straight edge</text>
+<text x="375" y="668.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    (aperture problem)</text>
+<text x="375" y="684" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">at 4 × 4 sub-pixel positions</text>
+</g>
+<g class="box">
+<rect x="690" y="584" width="291" height="140" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="700" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Tracking · Lucas–Kanade</text>
+<text x="700" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">window 7 × 7, up to 20 iterations</text>
+<text x="700" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Δ = G⁻¹ Σ ∇I·δI,  G = Σ ∇I ∇Iᵀ</text>
+<text x="700" y="653" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">forward and backward: dropped when</text>
+<text x="700" y="668.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    it does not return within 0.5 px</text>
+</g>
+<g class="box">
+<rect x="1015" y="584" width="291" height="140" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1025" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Plane fit, outliers</text>
+<text x="1025" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">undistortion (Brown–Conrady)</text>
+<text x="1025" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">8-parameter flow of a moving plane</text>
+<text x="1025" y="653" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Hampel test at 3σ on the residuals</text>
+<text x="1025" y="668.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">then: mean flow, 5 moments and the</text>
+<text x="1025" y="684" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    measured variance Σe²/(N − 4)/N</text>
+</g>
+<g class="box">
+<rect x="1340" y="584" width="291" height="140" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1350" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Datagram</text>
+<text x="1350" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">72 B, CRC-32, UDP :9874</text>
+<text x="1350" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">one per frame pair, up to 30 Hz</text>
+<text x="1350" y="653" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">age on this clock: no clock sync</text>
+<text x="1350" y="668.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">the flight controller's copy goes first,</text>
+<text x="1350" y="684" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    without the Jetson in the path</text>
+</g>
+<g class="box">
+<rect x="1665" y="584" width="291" height="67" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1675" y="603" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Flight controller .2 · nav_dr</text>
+<text x="1675" y="622" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">flow + height + gyro → ground speed</text>
+<text x="1675" y="637.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    in its Kalman filter (ESKF)</text>
+</g>
+<g class="box">
+<rect x="1665" y="657" width="291" height="67" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1675" y="676" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Jetson .1 · uav_state_estimator</text>
+<text x="1675" y="695" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">/jetowl_vision/flow: holds the hover</text>
+<text x="1675" y="710.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    against the slow GNSS error</text>
+</g>
+<rect x="24" y="756" width="1952" height="188" rx="10" fill="#fffaf2" stroke="#cf9440" stroke-width="1.5"/>
+<text x="38" y="778" font-size="14" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Start, update, record</text>
+<g class="box">
+<rect x="40" y="796" width="291" height="132" rx="8" fill="#f1ebfb" stroke="#7b62b0" stroke-width="1.3"/>
+<text x="50" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Server_OTA</text>
+<text x="50" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">192.168.1.101:8080, over HTTP</text>
+<text x="50" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">manifest, download with resume</text>
+<text x="50" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">upload: token, signed .fw package</text>
+</g>
+<g class="box">
+<rect x="365" y="796" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="375" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Update task</text>
+<rect x="603.94" y="802" width="45.06" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="626.47" y="813.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">ota · 16</text>
+<text x="375" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">checks SHA-256 and the Ed25519</text>
+<text x="375" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    signature, writes the idle slot of</text>
+<text x="375" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the XSPI2 flash, reads it back</text>
+<text x="375" y="880.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">healthy for 30 s → confirmed</text>
+</g>
+<g class="box">
+<rect x="690" y="796" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="700" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">FSBL · boot loader</text>
+<text x="700" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">clocks, chooses slot A or B</text>
+<text x="700" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">signature and SHA-256 again</text>
+<text x="700" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">new image: watchdog 8 s, back to</text>
+<text x="700" y="880.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    the old one after 3 failed starts</text>
+</g>
+<g class="box">
+<rect x="1015" y="796" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1025" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">AppliSecure → AppliNonSecure</text>
+<text x="1025" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">divides the RAM (RISAF), hands over</text>
+<text x="1025" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    camera, Ethernet, flash, SPI5 (RIF)</text>
+<text x="1025" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">reports every forbidden access</text>
+<text x="1025" y="880.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">then starts FreeRTOS, non-secure</text>
+</g>
+<g class="box">
+<rect x="1340" y="796" width="291" height="132" rx="8" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="1350" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Black box</text>
+<rect x="1581.88" y="802" width="42.115" height="16" rx="8" fill="#ffffff" stroke="#cf9440" stroke-width="1"/>
+<text x="1602.94" y="813.5" font-size="9.5" fill="#6d4c10" text-anchor="middle" xml:space="preserve">bbx · 8</text>
+<text x="1350" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">FRAM MB85RS4MT 512 KB on SPI5</text>
+<text x="1350" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">every flow packet, exposure; counters</text>
+<text x="1350" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    2 Hz; state changes</text>
+<text x="1350" y="880.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">survives a power cut at any byte</text>
+</g>
+<g class="box">
+<rect x="1665" y="796" width="291" height="132" rx="8" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="1675" y="815" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Reader · tools/blackbox.py</text>
+<text x="1675" y="834" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">python3 tools/blackbox.py --vision</text>
+<text x="1675" y="849.5" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">UDP :9876, one request, one reply,</text>
+<text x="1675" y="865" font-size="11.5" fill="#2b3340" text-anchor="start" xml:space="preserve">    CRC-32; it cannot change the memory</text>
+</g>
+<g class="box">
+<rect x="24" y="960" width="1000" height="246" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="979" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Loop gain and margins, computed from camera_conf.h</text>
+</g>
+<text x="36" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">loop</text>
+<text x="254" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">delay D</text>
+<text x="354" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">K</text>
+<text x="464" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">crossover</text>
+<text x="594" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">phase margin</text>
+<text x="734" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">gain margin</text>
+<text x="874" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">extra delay allowed</text>
+<rect x="29" y="1002.5" width="990" height="18.5" fill="#eceef1"/>
+<text x="36" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure · gain</text>
+<text x="254" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">3</text>
+<text x="354" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.3904</text>
+<text x="464" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">1.07 Hz</text>
+<text x="594" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">66.4°</text>
+<text x="734" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">9.24 dB</text>
+<text x="874" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">5.19 frames</text>
+<text x="36" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">white balance R/G, B/G</text>
+<text x="254" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">1</text>
+<text x="354" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">0.2702</text>
+<text x="464" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">1.29 Hz</text>
+<text x="594" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">82.2°</text>
+<text x="734" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">17.39 dB</text>
+<text x="874" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">5.30 frames</text>
+<text x="34" y="1057.5" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve"></text>
+<text x="34" y="1074.4" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">plant P(z) = α z⁻ᴰ  (α = 1: exact model)        steady Kalman gain: P⁻ = (Q + √(Q² + 4QR))/2,  K = P⁻/(P⁻ + R)</text>
+<text x="34" y="1091.2" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">filter F(z) = K z/(z − (1 − K))        controller C(z) = F/(1 − F z⁻ᴰ): contains 1/(z − 1), the integral action</text>
+<text x="34" y="1108.1" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">loop L(z) = αK/(zᴰ − (1 − K)zᴰ⁻¹ − K)        scene → image S(z) = 1 − z⁻ᴰF(z),  S(1) = 0: no steady error</text>
+<text x="34" y="1125" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">closed-loop poles at α = 1: 1 − K and D − 1 poles at 0: the loop is as fast as its filter (separation principle).</text>
+<text x="34" y="1141.9" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Limits asked for: gain margin ≥ 6 dB, phase margin ≥ 45°: tools/control_model/vision_control_model.py --check.</text>
+<text x="34" y="1158.8" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Rate limit, saturation, rounding and clipped measurements are outside this linear model: host tests and</text>
+<text x="34" y="1175.6" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">docs/camera/logloop_analysis.py §4 cover them. Derivation: docs/camera/CAMERA_CSI_RTOS.md §4.</text>
+<g class="box">
+<rect x="1040" y="960" width="936" height="246" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1050" y="979" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">Tasks (CMSIS-RTOS2 priority)</text>
+</g>
+<text x="1052" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">task</text>
+<text x="1200" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">priority</text>
+<text x="1290" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">wakes up</text>
+<text x="1510" y="998" font-size="10.5" font-weight="bold" fill="#5f6670" text-anchor="start" xml:space="preserve">work</text>
+<rect x="1045" y="1002.5" width="926" height="18.5" fill="#eceef1"/>
+<text x="1052" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">camera</text>
+<text x="1200" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">40</text>
+<text x="1290" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">frame interrupt, 30 Hz</text>
+<text x="1510" y="1016.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">exposure and white-balance loops</text>
+<text x="1052" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">eth_rx, tcpip</text>
+<text x="1200" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">34, 33</text>
+<text x="1290" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Ethernet interrupt, messages</text>
+<text x="1510" y="1035" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">lwIP</text>
+<rect x="1045" y="1039.5" width="926" height="18.5" fill="#eceef1"/>
+<text x="1052" y="1053.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">defaultTask</text>
+<text x="1200" y="1053.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">24</text>
+<text x="1290" y="1053.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">new frame</text>
+<text x="1510" y="1053.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">preview filter, hand-over to the flow task</text>
+<text x="1052" y="1072" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">uros</text>
+<text x="1200" y="1072" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">24</text>
+<text x="1290" y="1072" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">10 ms</text>
+<text x="1510" y="1072" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">ROS node: publish, services, time sync 10 s</text>
+<rect x="1045" y="1076.5" width="926" height="18.5" fill="#eceef1"/>
+<text x="1052" y="1090.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">flow</text>
+<text x="1200" y="1090.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">16</text>
+<text x="1290" y="1090.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">new frame</text>
+<text x="1510" y="1090.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">optical flow and its datagram</text>
+<text x="1052" y="1109" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">ota</text>
+<text x="1200" y="1109" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">16</text>
+<text x="1290" y="1109" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">request, timer</text>
+<text x="1510" y="1109" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">download, flash, confirmation</text>
+<rect x="1045" y="1113.5" width="926" height="18.5" fill="#eceef1"/>
+<text x="1052" y="1127.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">bbx</text>
+<text x="1200" y="1127.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">8</text>
+<text x="1290" y="1127.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">queue</text>
+<text x="1510" y="1127.5" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">black box; the control loop never waits for it</text>
+<text x="1050" y="1150" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">Without the agent the node waits and pings; image control and optical flow go on.</text>
+<text x="1050" y="1166.9" font-size="12.5" fill="#5f6670" text-anchor="start" xml:space="preserve">If the network cannot start, the camera keeps running.</text>
+<g class="box">
+<rect x="24" y="1222" width="1000" height="178" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="34" y="1241" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">What the flow measures</text>
+<text x="34" y="1260" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">Image motion of a point m = (x, y) on the ground at depth Z, camera velocity v and rate ω (Longuet-Higgins &amp; Prazdny):</text>
+<text x="34" y="1277.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">x′ = (−v_x + x·v_z)/Z + xy·ω_x − (1 + x²)·ω_y + y·ω_z,     y′ = (−v_y + y·v_z)/Z + (1 + y²)·ω_x − xy·ω_y − x·ω_z</text>
+<text x="34" y="1295.2" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">On a plane 1/Z is linear in x and y, so the mean over the features depends on them only through five moments.</text>
+<text x="34" y="1312.8" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">This board sends the mean and the moments; the flight controller evaluates the exact model with its own height,</text>
+<text x="34" y="1330.4" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">gyro and attitude inside its navigation filter. This is a measurement, no loop is closed on this board.</text>
+<text x="34" y="1348" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="34" y="1365.6" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">The variance is measured on the residuals, not assumed. Needs texture on the ground and a height measurement:</text>
+<text x="34" y="1383.2" font-size="13" fill="#2b3340" text-anchor="start" xml:space="preserve">over water or a uniform floor no packet is valid. Details: docs/flow/OPTICAL_FLOW.md.</text>
+</g>
+<g class="box">
+<rect x="1040" y="1222" width="936" height="178" rx="8" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="1050" y="1241" font-size="12.5" font-weight="bold" fill="#2b3340" text-anchor="start" xml:space="preserve">State of the tests</text>
+<text x="1050" y="1260" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Host tests (make -C tests/host): Kalman gain against the Riccati iteration, stability, saturation, rounding,</text>
+<text x="1050" y="1276.9" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">preview filter, optical flow against exact motion, OTA, boot loader, black box with a power cut at every byte.</text>
+<text x="1050" y="1293.8" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">The unmodified firmware flies in the Gazebo simulation (ros2_jetowl_sil).</text>
+<text x="1050" y="1310.7" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve"></text>
+<text x="1050" y="1327.6" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">Not yet run on hardware: camera pins, Ethernet PHY, TrustZone windows, flash and FRAM wiring are board</text>
+<text x="1050" y="1344.5" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">items to check first (README, Status).</text>
+<text x="1050" y="1361.4" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">X-CUBE-AI is prepared, but no network is included: there is no inference on this board yet.</text>
+<text x="1050" y="1378.3" font-size="12.5" fill="#2b3340" text-anchor="start" xml:space="preserve">The lens values of the flow are nominal until the calibration (camcal, camimu) has been done.</text>
+</g>
+<rect x="24" y="1423" width="26" height="15" rx="4" fill="#fdf0dc" stroke="#cf9440" stroke-width="1.3"/>
+<text x="57" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">code on this board</text>
+<rect x="177.67" y="1423" width="26" height="15" rx="4" fill="#f3f4f6" stroke="#8b9099" stroke-width="1.3"/>
+<text x="210.67" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">sensor, radio, actuator</text>
+<rect x="352.04" y="1423" width="26" height="15" rx="4" fill="#eaf2fc" stroke="#5b7fb5" stroke-width="1.3"/>
+<text x="385.04" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">other board, Jetson, person</text>
+<rect x="553.78" y="1423" width="26" height="15" rx="4" fill="#f1ebfb" stroke="#7b62b0" stroke-width="1.3"/>
+<text x="586.78" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">server</text>
+<rect x="641.67" y="1423" width="26" height="15" rx="4" fill="#f7f7f8" stroke="#a3a7ad" stroke-width="1.3"/>
+<text x="674.67" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">design data</text>
+<path d="M758.885,1431 h38" fill="none" stroke="#3d4a5c" stroke-width="1.5" marker-end="url(#data)"/>
+<text x="804.885" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">data</text>
+<path d="M849.77,1431 h38" fill="none" stroke="#d0303b" stroke-width="2.2" marker-end="url(#loop)"/>
+<text x="895.77" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">closed loop</text>
+<path d="M979.985,1431 h38" fill="none" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#opt)"/>
+<text x="1025.99" y="1435" font-size="11.5" fill="#5f6670" text-anchor="start" xml:space="preserve">optional or maintenance</text>
+<polyline points="331,264 365,264" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="656,264 690,264" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="981,264 1015,264" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1306,264 1340,264" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1631,264 1665,264" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1865,192 1865,143 185,143 185,192" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="1755,192 1755,168 510,168 510,192" fill="none" stroke="#d0303b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#loop)"/>
+<polyline points="510,336 510,408" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="656,474 690,474" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="981,474 1015,474" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1306,474 1340,474" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1631,474 1665,474" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)" marker-start="url(#data-s)"/>
+<polyline points="331,654 365,654" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="656,654 690,654" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="981,654 1015,654" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1306,654 1340,654" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="835,540 835,562 185,562 185,584" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1631,618 1665,618" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1631,690 1665,690" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="331,862 365,862" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="656,862 690,862" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="981,862 1015,862" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1485,724 1485,796" fill="none" stroke="#3d4a5c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data)"/>
+<polyline points="1631,862 1665,862" fill="none" stroke="#7d8590" stroke-width="1.4" stroke-dasharray="6 4" stroke-linejoin="round" marker-end="url(#opt)" marker-start="url(#opt-s)"/>
+<rect x="747.7" y="134" width="304.6" height="18" rx="4" fill="#ffffff" stroke="#d0303b" stroke-width="0.8"/>
+<text x="900" y="147" font-size="11" fill="#d0303b" text-anchor="middle" xml:space="preserve">exposure and gain: visible in the statistics 3 frames later</text>
+<rect x="1044.36" y="159" width="171.28" height="18" rx="4" fill="#ffffff" stroke="#d0303b" stroke-width="0.8"/>
+<text x="1130" y="172" font-size="11" fill="#d0303b" text-anchor="middle" xml:space="preserve">red and blue gain: 1 frame later</text>
+<rect x="510.22" y="553" width="99.56" height="18" rx="4" fill="#ffffff" stroke="#5f6670" stroke-width="0.8"/>
+<text x="560" y="566" font-size="11" fill="#5f6670" text-anchor="middle" xml:space="preserve">mono8 160 × 120</text>
+</svg>

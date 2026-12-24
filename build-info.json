@@ -1,11 +1,12 @@
 {
-  "build_time": "2026-12-24T05:01:34Z",
+  "build_time": "2026-12-24T14:01:55Z",
   "source_repository": "TNG-Blue/Isaac_ROS-Jetbot_NanoOWL",
   "source_branch": "master",
-  "source_commit": "5647f6f5fda3e46f96d1ed5cc79a1f2370acd6fc",
-  "commit_message": "Merge pull request #160 from TNG-Blue/claude/affectionate-mccarthy-5aipms\n\ntest(jetowl_sil): fly incidents with the black box",
-  "workflow_run_id": "51513801188",
-  "workflow_run_number": "207",
+  "source_commit": "bcf102db73a208089ab47bff607f5de612d29731",
+  "latest_release": "none yet",
+  "commit_message": "Merge pull request #161 from TNG-Blue/claude/optimistic-hawking-r517on\n\nfeat(helm)!: run every node, refresh docs",
+  "workflow_run_id": "51600054751",
+  "workflow_run_number": "209",
   "python_version": "3.10",
   "mkdocs_version": "9.7.7",
   "deployment_type": "automatic_push",
@@ -13,6 +14,6 @@
   "triggered_by": "TNG-Blue",
   "filtered_content": true,
   "excluded_directories": ["flowcharts", "datasheet"],
-  "svg_count": 129,
+  "svg_count": 133,
   "git_lfs_enabled": true
 }

@@ -164,6 +164,15 @@
   color: var(--brand);
 }
 
+/* The project name spelled out, directly below the title */
+.md-typeset .hero-name {
+  margin: 0 0 0.9em;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
 .md-typeset .hero-subtitle {
   max-width: 34em;
   margin: 0 0 0.9em;
@@ -907,6 +916,7 @@
   }
 
   .md-typeset .hero-title,
+  .md-typeset .hero-name,
   .md-typeset .hero-subtitle,
   .md-typeset .hero-spec dd,
   .md-typeset .cta-banner h2,

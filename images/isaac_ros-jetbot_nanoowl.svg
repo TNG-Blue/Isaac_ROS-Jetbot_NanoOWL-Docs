@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1280 640" width="1280" height="640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
   <!-- SPDX-License-Identifier: Apache-2.0 · Copyright (c) 2025 TNG-Blue -->
-  <title id="t">Isaac ROS Jetbot NanoOWL</title>
+  <title id="t">Isaac ROS Jetbot NanoOWL: Isaac_ROS(ROS2) - Jetson - Robot - Nano - OWL</title>
   <desc id="d">Open-vocabulary perception with NanoOWL on a Jetson, closed-loop flight control of a
     coaxial X12 hexacopter on the JetOwl FC, and the links between the phone, the Remote UAV, the FC, the Jetson and JetOwl Vision.</desc>
   <defs>
@@ -46,11 +46,15 @@
 
   <!-- ───────────── Title ───────────── -->
   <g font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-weight="900">
-    <text x="60" y="104" font-size="52" fill="#ffffff" letter-spacing="5">ISAAC ROS</text>
-    <text x="56" y="182" font-size="76" fill="url(#nv)" letter-spacing="1">JETBOT</text>
-    <text x="56" y="258" font-size="76" fill="url(#nv)" letter-spacing="1">NanoOWL</text>
+    <text x="60" y="88" font-size="52" fill="#ffffff" letter-spacing="5">ISAAC ROS</text>
+    <text x="56" y="162" font-size="76" fill="url(#nv)" letter-spacing="1">JETBOT</text>
+    <text x="56" y="234" font-size="76" fill="url(#nv)" letter-spacing="1">NanoOWL</text>
   </g>
-  <text x="60" y="302" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="23" fill="#c9d1d9">
+  <text x="60" y="272" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff"
+        textLength="590" lengthAdjust="spacingAndGlyphs">
+    Isaac_ROS(ROS2) - Jetson - Robot - Nano - OWL
+  </text>
+  <text x="60" y="306" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="21" fill="#c9d1d9">
     Open-vocabulary perception · closed-loop autonomy
   </text>
   <g font-family="'Courier New', monospace" font-size="17" font-weight="700" fill="#97d700">

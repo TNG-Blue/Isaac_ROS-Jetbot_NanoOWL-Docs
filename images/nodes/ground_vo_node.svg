@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="783" viewBox="0 0 1920 783" font-family="Helvetica, Arial, sans-serif">
 <title>ground_vo_node — ROS 2 node diagram</title>
 <defs>
-<marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
-<marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
+<marker id="link-e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6573"/></marker><marker id="link-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#5B6573"/></marker>
+<marker id="loop-e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C8364A"/></marker><marker id="loop-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#C8364A"/></marker>
+<marker id="radio-e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2F6DB5"/></marker><marker id="radio-s" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#2F6DB5"/></marker>
 </defs>
 <rect width="1920" height="783" fill="#FFFFFF"/>
 <text x="30" y="46" font-size="28" fill="#1B1B1B" text-anchor="start" font-weight="bold">ground_vo_node</text>
@@ -22,8 +23,7 @@
 <text x="754" y="298" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal"></text>
 <text x="754" y="314" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Package: ros2_gnss_denied_nav</text>
 <text x="754" y="330" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Directory: Source/ROS2_Gnss_Denied_Nav</text>
-<text x="754" y="346" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Pod gnss-denied-nav: high · 400m / 384Mi · GPU · master ·</text>
-<text x="754" y="362" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">   off by default</text>
+<text x="754" y="346" font-size="12.5" fill="#1E3A10" text-anchor="start" font-weight="normal">Pod gnss-denied-nav: high · 400m / 384Mi · GPU · master</text>
 <rect x="350" y="150" width="330" height="84" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
 <text x="362" y="169" font-size="12.5" fill="#0F172A" text-anchor="start" font-weight="bold">/camera/color/camera_info</text>
 <text x="362" y="186" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal">CameraInfo every frame: size · K (0 =</text>

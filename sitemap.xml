@@ -305,6 +305,10 @@
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
+         <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/firmware/openmv/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
          <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/firmware/remote-uav/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
@@ -462,6 +466,10 @@
     </url>
     <url>
          <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/ros2/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://tng-blue.github.io/Isaac_ROS-Jetbot_NanoOWL-Docs/documentation/ros2/battery-monitor/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
